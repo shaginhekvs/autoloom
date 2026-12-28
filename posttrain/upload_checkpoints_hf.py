@@ -26,18 +26,23 @@ CHECKPOINTS = [
     ("babylm/tokenizers/babylm_bpe8192.json", "data/babylm_10m/babylm_bpe8192.json"),
     ("babylm/tokenizers/babylm_bpe16384.json", "data/babylm_10m/babylm_bpe16384.json"),
 
-    # Track 1: End-to-End TinyStoriesInstruct (Pretrain -> SFT -> Verifiable GRPO, 6.83M, 62.0% vs HF 33.0%)
+    # Track 1: End-to-End TinyStoriesInstruct (Pretrain -> SFT -> GRPO / DAPO / GSPO / Weight Soup)
     ("tinystories_instruct/stage1_base.safetensors", "research/posttrain-benchmarks/tinystories_instruct/stage1_base.safetensors"),
     ("tinystories_instruct/stage2_sft.safetensors", "research/posttrain-benchmarks/tinystories_instruct/stage2_sft.safetensors"),
     ("tinystories_instruct/stage3_grpo_best.safetensors", "research/posttrain-benchmarks/tinystories_instruct/stage3_grpo_best.safetensors"),
+    ("tinystories_instruct/lambert_rlvr/ts_dapo_best.safetensors", "research/posttrain-benchmarks/lambert_rlvr_suite/ts_dapo_best.safetensors"),
+    ("tinystories_instruct/lambert_rlvr/ts_gspo_best.safetensors", "research/posttrain-benchmarks/lambert_rlvr_suite/ts_gspo_best.safetensors"),
+    ("tinystories_instruct/lambert_rlvr/ts_rlvr_weight_soup.safetensors", "research/posttrain-benchmarks/lambert_rlvr_suite/ts_rlvr_weight_soup.safetensors"),
     ("tinystories_instruct/tokenizer/ts_hf_bpe4096.json", "data/tinystories_hf/ts_hf_bpe4096.json"),
 
     # Track 2: End-to-End UltraFeedback (BabyLM Looped 17.90M -> LS-SimPO + EMA, 63.20% vs SmolLM2-135M-Instruct 53.20%)
     ("ultrafeedback/v4_looped_18M_L384_ema_1200s_best.safetensors", "research/posttrain-benchmarks/ultrafeedback/v4_looped_18M_L384_ema_1200s_best.safetensors"),
     ("ultrafeedback/v3_looped_18M_ls_simpo_600s_best.safetensors", "research/posttrain-benchmarks/ultrafeedback/v3_looped_18M_ls_simpo_600s_best.safetensors"),
 
-    # Architecture source + provenance
+    # Architecture & Direct Weight-Space Programming source + provenance
     ("code/mlx_architectures.py", "candidates/mlx_architectures.py"),
+    ("code/weight_space_compiler.py", "candidates/weight_space_compiler.py"),
+    ("code/rlhf_algorithms.py", "posttrain/rlhf_algorithms.py"),
     ("paper/claims.json", "paper/claims.json"),
 ]
 

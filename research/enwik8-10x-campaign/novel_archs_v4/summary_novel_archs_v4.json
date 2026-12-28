@@ -1,0 +1,62 @@
+{
+  "v4_std_diffattn": {
+    "params": 3285770,
+    "val_bpb": 1.8117118345980998,
+    "sealed_test_bpb": 1.772089485777542,
+    "sealed_test_ci": null,
+    "speedup_conservative": null,
+    "speedup_interpolated": 36.35,
+    "tokens_per_sec": null,
+    "feasible": true
+  },
+  "v4_std_mhc2": {
+    "params": 3285066,
+    "val_bpb": 1.8775117552140728,
+    "sealed_test_bpb": 1.8335561835265253,
+    "sealed_test_ci": null,
+    "speedup_conservative": null,
+    "speedup_interpolated": 14.61,
+    "tokens_per_sec": null,
+    "feasible": true
+  },
+  "v4_std_deltanet31": {
+    "params": 3487583,
+    "val_bpb": 1.9041527325753123,
+    "sealed_test_bpb": 1.8714295428362675,
+    "sealed_test_ci": null,
+    "speedup_conservative": null,
+    "speedup_interpolated": 24.59,
+    "tokens_per_sec": null,
+    "feasible": true
+  },
+  "v4_looped_mhc2": {
+    "params": 2497724,
+    "val_bpb": 2.035838821902871,
+    "sealed_test_bpb": 1.992816490936093,
+    "sealed_test_ci": null,
+    "speedup_conservative": null,
+    "speedup_interpolated": 25.43,
+    "tokens_per_sec": null,
+    "feasible": true
+  },
+  "v4_looped_diffattn": {
+    "params": 2498252,
+    "val_bpb": 1.9250906933448277,
+    "sealed_test_bpb": 1.8903293322655372,
+    "sealed_test_ci": null,
+    "speedup_conservative": null,
+    "speedup_interpolated": 43.31,
+    "tokens_per_sec": null,
+    "feasible": true
+  },
+  "v4_std_diffattn_mhc2": {
+    "params": 3285834,
+    "val_bpb": 2.0505216600140557,
+    "sealed_test_bpb": 2.0062429937534034,
+    "sealed_test_ci": null,
+    "speedup_conservative": null,
+    "speedup_interpolated": 30.44,
+    "tokens_per_sec": null,
+    "feasible": true
+  }
+}

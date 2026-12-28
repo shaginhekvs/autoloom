@@ -144,6 +144,36 @@
         "research/posttrain-benchmarks/ultrafeedback/summary_track2_v5.json",
         "research/posttrain-benchmarks/ultrafeedback/summary_track2_v6.json"
       ]
+    },
+    {
+      "id": "C14_novel_archs_v4",
+      "statement": "On 180s byte-level enwik8 (seed 1337, all anti-cheat guards passing), Differential Attention reaches 1.7721 sealed test BPB (-0.2066 vs Standard Hybrid 1.9787, 43.5k tok/s), mHC-2 reaches 1.8336, Gated DeltaNet 3:1 reaches 1.8714 at 51.0k tok/s, and Looped+DiffAttn reaches 1.8903 (43.3x interp speedup)",
+      "status": "verified",
+      "sources": [
+        "research/enwik8-10x-campaign/novel_archs_v4/summary_novel_archs_v4.json",
+        "research/enwik8-10x-campaign/novel_archs_v4/v4_std_diffattn.json",
+        "research/enwik8-10x-campaign/novel_archs_v4/v4_std_mhc2.json",
+        "research/enwik8-10x-campaign/novel_archs_v4/v4_std_deltanet31.json",
+        "research/enwik8-10x-campaign/novel_archs_v4/v4_looped_diffattn.json"
+      ]
+    },
+    {
+      "id": "C15_lambert_rlvr_suite",
+      "statement": "In a controlled 4-way 360s RLVR benchmark on TinyStoriesInstruct from the identical 6.83M SFT base, DAPO reaches 73.0% exact all-words (+121.2% rel. / 2.21x HF 33.0%, 90.0% recall, 0.4991 BPB), GSPO reaches 69.0%, GRPO 56.0%, Dr. GRPO 48.0% (best 0.4931 BPB, 0.062 rep), and Top-3 Weight-Space Souping retains 72.0% while recovering 0.4947 BPB at zero extra inference cost",
+      "status": "verified",
+      "sources": [
+        "research/posttrain-benchmarks/lambert_rlvr_suite/summary_lambert_rlvr.json",
+        "research/posttrain-benchmarks/hf_posttrain_baselines.json"
+      ]
+    },
+    {
+      "id": "C16_direct_weight_space_programming",
+      "statement": "Analytically compiled pure neural WSP Looped Transformers (522-1,099 params, 0.43-8.43ms compile, 0 gradient steps) achieve 100.0% exact accuracy on 16-digit addition, 64-bit parity, and Dyck-1 (L<=32) vs 0.0%/49.0%/51.0% for 134.5M SmolLM2-135M-Instruct (122k-257k x smaller, 443-842x faster inference)",
+      "status": "verified",
+      "sources": [
+        "research/wsp-benchmarks/summary_wsp_vs_hf.json",
+        "candidates/weight_space_compiler.py"
+      ]
     }
   ]
 }

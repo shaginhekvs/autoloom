@@ -459,7 +459,8 @@
       <p class="sec-sub">All 6 publication figures are generated directly from immutable JSON logs under <code>research/</code> and independently audited to 0 CRITICAL / 0 MAJOR parity findings.</p>
     </div>
     <div class="gallery-tabs">
-      <button class="g-tab active" data-fig="posttrain">Post-Training (SFT/SimPO/GRPO)</button>
+      <button class="g-tab active" data-fig="v4">v4 Frontier (WSP / DAPO / DiffAttn)</button>
+      <button class="g-tab" data-fig="posttrain">Post-Training (SFT/SimPO/GRPO)</button>
       <button class="g-tab" data-fig="hf">1h Scale &amp; HF Benchmarks</button>
       <button class="g-tab" data-fig="arch">AutoLoom Architecture</button>
       <button class="g-tab" data-fig="curves">enwik8 3-Seed Speedup</button>
@@ -467,7 +468,7 @@
       <button class="g-tab" data-fig="long">30-Min Apertus Horizon</button>
     </div>
     <div class="gallery-frame">
-      <img id="galleryImg" src="assets/fig6_posttrain_sft_rl.png" alt="AutoLoom benchmark figure">
+      <img id="galleryImg" src="assets/fig7_v4_frontier.png" alt="AutoLoom benchmark figure">
     </div>
     <p class="gallery-cap" id="galleryCap"></p>
   </div>
@@ -569,6 +570,10 @@ python posttrain/evolve_tinystories_instruct_grpo.py <span class="cmt"># E2E SFT
 };
 
 const FIGURES = {
+  v4: {
+    src: "assets/fig7_v4_frontier.png",
+    cap: "Figure 7: AutoLoom v4 — (A) Differential Attention (1.772 BPB), mHC-2 (1.834), and Gated DeltaNet 3:1 (1.871 @ 51k tok/s) on 180 s enwik8; (B) Nathan Lambert 4-way RLVR benchmark where DAPO reaches 73.0% exact all-words (2.21× HF) and Weight-Space Souping retains 72.0% at 0.4947 BPB; (C) Direct Weight-Space Programming compiles 522–1,099-param Looped Transformers (0 grad steps) hitting 100% on 16-digit addition, 64-bit parity, and Dyck-1 vs. 0%–51% for 134.5M SmolLM2-135M-Instruct."
+  },
   posttrain: {
     src: "assets/fig6_posttrain_sft_rl.png",
     cap: "Figure 6: End-to-end AutoLoom post-training from our own from-scratch bases beats public HF instruct checkpoints on both TinyStoriesInstruct (62.0% vs. 33.0% exact all-words, +87.9% rel., 17.5% smaller) and UltraFeedback (63.2% vs. 53.2% sealed test, +21.4% error reduction, 7.5× smaller, at 11.8×–17.3× SmolLM2-135M PyTorch MPS DPO throughput)."
@@ -681,7 +686,7 @@ function renderFig(key) {
   document.querySelectorAll(".g-tab").forEach(b => b.classList.toggle("active", b.dataset.fig === key));
 }
 document.querySelectorAll(".g-tab").forEach(btn => btn.addEventListener("click", () => renderFig(btn.dataset.fig)));
-renderFig("posttrain");
+renderFig("v4");
 
 function renderDoc(key) {
   document.getElementById("docContent").innerHTML = DOCS[key];

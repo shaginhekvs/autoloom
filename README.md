@@ -3,8 +3,8 @@
 **AutoLoom** *(named for weaving recurrent architectural loops, optimization dynamics, and systems kernels together under a self-improving memory)* is a portable, anti-cheat-verified research harness for autonomously discovering faster pretraining loops and stronger small language model (SLM) architectures on a single consumer laptop (Apple M1 Pro, 16 GB unified RAM).
 
 - **Project Website:** [shaginhekvs.github.io/autoloom](https://shaginhekvs.github.io/autoloom/) (`docs/index.html`)
-- **Hugging Face Checkpoints:** [huggingface.co/shaginhekvs/autoloom-slm-checkpoints](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints) (9 verified `.safetensors` weights + tokenizers + Model Card)
-- **Manuscript (15-page compiled PDF):** [`paper/AutoLoom_Pretraining_SLM_Paper.pdf`](paper/AutoLoom_Pretraining_SLM_Paper.pdf)
+- **Hugging Face Checkpoints:** [huggingface.co/shaginhekvs/autoloom-slm-checkpoints](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints) (12 verified `.safetensors` weights incl. DAPO/GSPO/Weight-Soup + tokenizers + WSP compiler + Model Card)
+- **Manuscript (17-page compiled PDF):** [`paper/AutoLoom_Pretraining_SLM_Paper.pdf`](paper/AutoLoom_Pretraining_SLM_Paper.pdf)
 - **Offline HTML Paper:** [`paper/index.html`](paper/index.html)
 - **Claim Provenance & Figure Manifest:** [`paper/claims.json`](paper/claims.json), [`paper/manifest.json`](paper/manifest.json)
 
@@ -106,9 +106,9 @@ flowchart TD
 - [`research/enwik8-10x-campaign/`](research/enwik8-10x-campaign/): All raw trial JSONs (`trials/`), SIM memory (`sim_memory.json`), baseline logs (`baselines/`), confirmation summaries, 30-min Apertus runs (`long_horizon_1800s/`), Harness v3 (`harness_v3_bpe4096/`), and 2-hour scaled runs (`scale_3600s/`).
 - [`research/hf-benchmarks/`](research/hf-benchmarks/): All raw JSON evaluations, curves, and saved safetensors checkpoints for `tinystories-3m/` and `babylm-strict-small/`.
 - [`paper/`](paper/):
-  - [`paper/generate_figures.py`](paper/generate_figures.py) & [`paper/generate_fig6_posttrain.py`](paper/generate_fig6_posttrain.py): Generates all 6 publication figures (`fig1_architecture.{svg,pdf,png}` through `fig6_posttrain_sft_rl.{pdf,png}`) directly from verified JSON logs and records `paper/manifest.json`.
-  - [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib): Two-column conference-style LaTeX manuscript (36 primary citations).
-  - [`paper/AutoLoom_Pretraining_SLM_Paper.pdf`](paper/AutoLoom_Pretraining_SLM_Paper.pdf) & [`paper/index.html`](paper/index.html): Compiled 15-page PDF and offline HTML export verified to 0 CRITICAL / 0 MAJOR parity findings.
+  - [`paper/generate_figures.py`](paper/generate_figures.py), [`paper/generate_fig6_posttrain.py`](paper/generate_fig6_posttrain.py), & [`paper/generate_fig7_v4_frontier.py`](paper/generate_fig7_v4_frontier.py): Generates all 7 publication figures directly from verified JSON logs and records `paper/manifest.json`.
+  - [`paper/main.tex`](paper/main.tex) & [`paper/references.bib`](paper/references.bib): Two-column conference-style LaTeX manuscript (44 primary citations).
+  - [`paper/AutoLoom_Pretraining_SLM_Paper.pdf`](paper/AutoLoom_Pretraining_SLM_Paper.pdf) & [`paper/index.html`](paper/index.html): Compiled 17-page PDF and offline HTML export verified to 0 CRITICAL / 0 MAJOR parity findings.
   - [`paper/claims.json`](paper/claims.json) & [`paper/pdf-build.json`](paper/pdf-build.json): Machine-readable claim-to-artifact provenance ledger and PDF build digest.
 
 ---
@@ -149,3 +149,8 @@ cd paper && python generate_figures.py && python generate_fig6_posttrain.py && t
 - `posttrain/eval_hf_baselines.py` — Evaluates public `roneneldan/TinyStories-Instruct-3M` (`33.0%` exact all-words, `69.3%` recall, `0.5023` response BPB) and `HuggingFaceTB/SmolLM2-135M-Instruct` (`53.20%` sealed UltraFeedback preference accuracy) on frozen held-out splits.
 - `posttrain/evolve_tinystories_instruct_grpo.py` — Full 3-stage from-scratch pipeline (`Base Pretrain → Assistant-Only SFT → Verifiable GRPO/RLVR`) on a `6.83M` model (17.5% smaller than HF), reaching **`62.0%`** exact all-words (`+87.9%` relative), **`83.7%`** recall, and **`0.4951`** response BPB in 31 min.
 - `posttrain/evolve_ultrafeedback_simpo_v3.py` & `v4.py` — End-to-end reference-free Label-Smoothed SimPO + weight EMA from our saved `17.90M` Looped BabyLM base (7.5× smaller than `SmolLM2-135M-Instruct`), reaching **`63.20%`** sealed test preference accuracy (`+10.00 pp`, `+18.80%` relative, `+21.37%` error reduction) at **`11.8×–17.3×`** `SmolLM2-135M` PyTorch MPS DPO throughput.
+
+### AutoLoom v4 Frontier Extensions (`candidates/weight_space_compiler.py`, `posttrain/rlhf_algorithms.py`)
+- **2025–2026 Novel Architectures (`harness/bench_novel_archs_v4.py`):** Differential Attention (`1.7721` sealed 180 s `enwik8` test BPB, `-0.207 BPB` vs. Standard Hybrid), Manifold-Constrained Hyper-Connections `mHC-2` (`1.8336`), Gated DeltaNet 3:1 (`1.8714` at `51.0k tok/s`), and Looped+DiffAttn (`1.8903`, `43.3×` interp speedup).
+- **Nathan Lambert 4-Way RLVR Suite (`posttrain/bench_lambert_rlvr_suite.py`):** Controlled 360 s comparison of GRPO (`56%`), Dr. GRPO (`48%`, best `0.4931` BPB / `0.062` rep), GSPO (`69%`), **DAPO** (**`73.0%`** exact all-words = `2.21×` HF, `90.0%` recall, `0.4991` BPB), and **Top-3 Weight-Space Model Souping** (**`72.0%`**, `0.4947` BPB, zero extra inference cost).
+- **Direct Weight-Space Programming (`candidates/weight_space_compiler.py`, `benchmarks/bench_wsp_vs_hf_slms.py`):** Analytically compiles `522–1,099`-param pure neural Looped Transformers in `<9 ms` (`0` grad steps) scoring **`100.0%`** on 16-digit addition, 64-bit parity, and Dyck-1 (`L≤32`) vs. `0% / 49% / 51%` for `134.5M` `SmolLM2-135M-Instruct` (`122k×–257k×` smaller, `443×–842×` faster).

@@ -75,6 +75,16 @@
         "research/posttrain-benchmarks/ultrafeedback/summary_track2_v3.json",
         "research/posttrain-benchmarks/ultrafeedback/summary_track2_v4.json"
       ]
+    },
+    "fig7_v4_frontier": {
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig7_v4_frontier.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig7_v4_frontier.png",
+      "sources": [
+        "research/enwik8-10x-campaign/novel_archs_v4/summary_novel_archs_v4.json",
+        "research/posttrain-benchmarks/lambert_rlvr_suite/summary_lambert_rlvr.json",
+        "research/wsp-benchmarks/summary_wsp_vs_hf.json",
+        "research/posttrain-benchmarks/hf_posttrain_baselines.json"
+      ]
     }
   }
 }

@@ -50,6 +50,9 @@ class ModelConfig:
     loop_input_inject: bool = True     # inject prelude state at each loop step
     loop_step_emb: bool = True         # add learnable step embedding per loop iteration
     dropout: float = 0.0               # optional residual dropout (used only when model.training is True)
+    diff_attn: bool = False            # Differential Attention (Ye et al. 2024): noise-canceling paired softmax
+    mhc_lanes: int = 0                 # Manifold-Constrained Hyper-Connections (DeepSeek 2026): 0=off, 2 or 4 lanes
+    deltanet_ratio: int = 0            # Gated DeltaNet hybrid (e.g., 3 = 2 DeltaNet + 1 Full Attn every 3 layers)
     dtype: str = "bfloat16"            # "bfloat16" | "float32"
 
     def to_dict(self):
@@ -134,6 +137,18 @@ class CausalSelfAttention(nn.Module):
         if self.use_v_res:
             self.v_lambda = mx.array([0.5])
 
+        self.diff_attn = cfg.diff_attn
+        if self.diff_attn:
+            assert self.head_dim % 2 == 0, "diff_attn requires even head_dim"
+            self.diff_dim = self.head_dim // 2
+            self.diff_scale = self.diff_dim ** -0.5
+            self.lambda_init = 0.35
+            self.lambda_q1 = mx.random.normal((self.diff_dim,)) * 0.1
+            self.lambda_k1 = mx.random.normal((self.diff_dim,)) * 0.1
+            self.lambda_q2 = mx.random.normal((self.diff_dim,)) * 0.1
+            self.lambda_k2 = mx.random.normal((self.diff_dim,)) * 0.1
+            self.diff_norm_w = mx.ones((self.head_dim,))
+
     def __call__(self, x: mx.array, v0: Optional[mx.array] = None, causal: bool = True, attn_mask: Optional[mx.array] = None):
         B, T, C = x.shape
         if self.fused_qkv:
@@ -159,13 +174,79 @@ class CausalSelfAttention(nn.Module):
             q = mx.fast.rms_norm(q, self.q_norm_w.astype(q.dtype), 1e-6)
             k = mx.fast.rms_norm(k, self.k_norm_w.astype(k.dtype), 1e-6)
 
-        q = mx.fast.rope(q, self.head_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
-        k = mx.fast.rope(k, self.head_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
-
         sdpa_mask = "causal" if (causal and attn_mask is None) else attn_mask
-        y = mx.fast.scaled_dot_product_attention(q, k, v, scale=self.scale, mask=sdpa_mask)
+        if self.diff_attn:
+            q1, q2 = q[..., : self.diff_dim], q[..., self.diff_dim :]
+            k1, k2 = k[..., : self.diff_dim], k[..., self.diff_dim :]
+            q1 = mx.fast.rope(q1, self.diff_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
+            k1 = mx.fast.rope(k1, self.diff_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
+            q2 = mx.fast.rope(q2, self.diff_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
+            k2 = mx.fast.rope(k2, self.diff_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
+            y1 = mx.fast.scaled_dot_product_attention(q1, k1, v, scale=self.diff_scale, mask=sdpa_mask)
+            y2 = mx.fast.scaled_dot_product_attention(q2, k2, v, scale=self.diff_scale, mask=sdpa_mask)
+            lam1 = mx.exp(mx.sum(self.lambda_q1 * self.lambda_k1))
+            lam2 = mx.exp(mx.sum(self.lambda_q2 * self.lambda_k2))
+            lam = (lam1 - lam2 + self.lambda_init).astype(y1.dtype)
+            y = (y1 - lam * y2) * (1.0 - self.lambda_init)
+            y = mx.fast.rms_norm(y, self.diff_norm_w.astype(y.dtype), 1e-6)
+        else:
+            q = mx.fast.rope(q, self.head_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
+            k = mx.fast.rope(k, self.head_dim, traditional=False, base=self.rope_theta, scale=1.0, offset=0)
+            y = mx.fast.scaled_dot_product_attention(q, k, v, scale=self.scale, mask=sdpa_mask)
         y = y.transpose(0, 2, 1, 3).reshape(B, T, C)
         return self.wo(y), v_first
+
+
+class GatedDeltaNetMixer(nn.Module):
+    """Fast causal Gated Delta-Rule Linear Attention (Yang et al. 2024/2025) for hybrid SLMs."""
+
+    def __init__(self, cfg: ModelConfig):
+        super().__init__()
+        self.n_head = cfg.n_head
+        self.head_dim = cfg.d_model // cfg.n_head
+        self.wq = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        self.wk = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        self.wv = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        self.w_alpha = nn.Linear(cfg.d_model, cfg.n_head, bias=True)   # forget/decay gate
+        self.w_beta = nn.Linear(cfg.d_model, cfg.n_head, bias=True)    # delta-rule write gate
+        self.w_out_gate = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        self.wo = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        self.norm_w = mx.ones((self.head_dim,))
+        self.scale = self.head_dim ** -0.5
+
+    def __call__(self, x: mx.array, v0: Optional[mx.array] = None, causal: bool = True, attn_mask: Optional[mx.array] = None):
+        B, T, C = x.shape
+        q = self.wq(x).reshape(B, T, self.n_head, self.head_dim).transpose(0, 2, 1, 3)
+        k = self.wk(x).reshape(B, T, self.n_head, self.head_dim).transpose(0, 2, 1, 3)
+        v = self.wv(x).reshape(B, T, self.n_head, self.head_dim).transpose(0, 2, 1, 3)
+        # L2-normalize q, k for delta-rule stability
+        q = q * mx.rsqrt(mx.sum(q * q, axis=-1, keepdims=True) + 1e-6)
+        k = k * mx.rsqrt(mx.sum(k * k, axis=-1, keepdims=True) + 1e-6)
+        # Parallel gated-decay causal attention form (exact O(T^2) parallel matmul for short T<=512 on Metal!)
+        # log_alpha in (-4, 0) via log_sigmoid
+        log_alpha = -nn.softplus(-self.w_alpha(x)).transpose(0, 2, 1)  # (B, H, T)
+        beta = nn.sigmoid(self.w_beta(x)).transpose(0, 2, 1)[..., None]  # (B, H, T, 1)
+        cs = mx.cumsum(log_alpha, axis=-1)  # (B, H, T)
+        # Decay matrix D[i, j] = exp(cs[i] - cs[j]) for i >= j, 0 for i < j
+        diff = cs[:, :, :, None] - cs[:, :, None, :]  # (B, H, T, T)
+        idx = mx.arange(T)
+        tril = (idx[:, None] >= idx[None, :])
+        decay = mx.where(tril[None, None, :, :], mx.exp(mx.clip(diff, -20.0, 0.0)), mx.array(0.0, dtype=diff.dtype))
+        scores = mx.matmul(q, k.transpose(0, 1, 3, 2)) * decay.astype(q.dtype)
+        y = mx.matmul(scores, v * beta.astype(v.dtype))
+        y = mx.fast.rms_norm(y, self.norm_w.astype(y.dtype), 1e-6)
+        y = y.transpose(0, 2, 1, 3).reshape(B, T, C)
+        y = y * nn.silu(self.w_out_gate(x))
+        return self.wo(y), (v if v0 is None else v0)
+
+
+def sinkhorn_doubly_stochastic(logits: mx.array, n_iters: int = 5) -> mx.array:
+    """Project (n, n) matrix onto the Birkhoff polytope (doubly stochastic) for mHC stability."""
+    m = mx.exp(logits - mx.max(logits, axis=-1, keepdims=True))
+    for _ in range(n_iters):
+        m = m / (mx.sum(m, axis=-1, keepdims=True) + 1e-6)
+        m = m / (mx.sum(m, axis=-2, keepdims=True) + 1e-6)
+    return m
 
 
 class MLP(nn.Module):
@@ -207,19 +288,66 @@ class MLP(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    def __init__(self, cfg: ModelConfig, use_conv: bool = False, conv_dilation: int = 1):
+    def __init__(self, cfg: ModelConfig, use_conv: bool = False, conv_dilation: int = 1, use_deltanet: bool = False):
         super().__init__()
         self.use_conv = use_conv
+        self.mhc_lanes = cfg.mhc_lanes
         if use_conv:
             self.conv_norm = RMSNorm(cfg.d_model)
             self.conv = CausalDepthwiseConv1d(cfg.d_model, cfg.conv_kernel, gated=cfg.conv_gated, dilation=conv_dilation)
         self.norm1 = RMSNorm(cfg.d_model)
-        self.attn = CausalSelfAttention(cfg)
+        self.attn = GatedDeltaNetMixer(cfg) if use_deltanet else CausalSelfAttention(cfg)
         self.norm2 = RMSNorm(cfg.d_model)
         self.mlp = MLP(cfg)
         self.drop = nn.Dropout(cfg.dropout) if cfg.dropout > 0.0 else None
+        if self.mhc_lanes > 1:
+            n = self.mhc_lanes
+            # Initialize near-identity doubly stochastic mixing (eye * 4.0) + uniform lane read/write
+            self.mhc_res1 = mx.eye(n) * 4.0
+            self.mhc_pre1 = mx.zeros((n,))
+            self.mhc_post1 = mx.ones((n,)) / n
+            self.mhc_res2 = mx.eye(n) * 4.0
+            self.mhc_pre2 = mx.zeros((n,))
+            self.mhc_post2 = mx.ones((n,)) / n
+
+    def _mhc_step(self, H: mx.array, res_logits: mx.array, pre_logits: mx.array, post_w: mx.array, fn):
+        # H: (B, T, n, C)
+        M = sinkhorn_doubly_stochastic(res_logits).astype(H.dtype)   # (n, n)
+        w_pre = mx.softmax(pre_logits, axis=-1).astype(H.dtype)      # (n,)
+        x_in = mx.sum(H * w_pre[None, None, :, None], axis=2)        # (B, T, C)
+        out = fn(x_in)
+        if isinstance(out, tuple):
+            y, extra = out
+        else:
+            y, extra = out, None
+        # Mix lanes along Birkhoff manifold: H_mix[b,t,i,c] = sum_j M[i,j] H[b,t,j,c]
+        H_mix = mx.einsum("ij,btjc->btic", M, H)
+        w_post = nn.sigmoid(post_w).astype(H.dtype) * 2.0
+        H_out = H_mix + y[:, :, None, :] * w_post[None, None, :, None]
+        return (H_out, extra) if extra is not None else H_out
 
     def __call__(self, x: mx.array, v0: Optional[mx.array] = None, causal: bool = True, attn_mask: Optional[mx.array] = None):
+        if self.mhc_lanes > 1:
+            # x is H: (B, T, n, C)
+            if self.use_conv:
+                # Apply causal conv on lane-0 read and broadcast back
+                x_c = mx.mean(x, axis=2)
+                c_out = self.conv(self.conv_norm(x_c))
+                x = x + c_out[:, :, None, :] / self.mhc_lanes
+            def attn_fn(xin):
+                ao, vf = self.attn(self.norm1(xin), v0=v0, causal=causal, attn_mask=attn_mask)
+                if self.drop is not None:
+                    ao = self.drop(ao)
+                return ao, vf
+            x, v_first = self._mhc_step(x, self.mhc_res1, self.mhc_pre1, self.mhc_post1, attn_fn)
+            def mlp_fn(xin):
+                mo = self.mlp(self.norm2(xin))
+                if self.drop is not None:
+                    mo = self.drop(mo)
+                return mo
+            x = self._mhc_step(x, self.mhc_res2, self.mhc_pre2, self.mhc_post2, mlp_fn)
+            return x, v_first
+
         if self.use_conv:
             x = x + self.conv(self.conv_norm(x))
         attn_out, v_first = self.attn(self.norm1(x), v0=v0, causal=causal, attn_mask=attn_mask)
@@ -250,6 +378,7 @@ class ByteLM(nn.Module):
                     cfg,
                     use_conv=(cfg.use_conv and (i == 0 or not cfg.conv_first_only)),
                     conv_dilation=(2 ** i if cfg.conv_dilated else 1),
+                    use_deltanet=(cfg.deltanet_ratio > 0 and ((i + 1) % cfg.deltanet_ratio != 0)),
                 )
                 for i in range(cfg.n_layer)
             ]
@@ -312,6 +441,9 @@ class ByteLM(nn.Module):
         x = self.emb_norm(emb)
         x0 = x
         v0 = None
+        if cfg.mhc_lanes > 1:
+            x = mx.broadcast_to(x[:, :, None, :], (x.shape[0], x.shape[1], cfg.mhc_lanes, x.shape[2]))
+            x0 = x
 
         if cfg.arch_type == "standard":
             skips = []
@@ -351,6 +483,8 @@ class ByteLM(nn.Module):
             for blk in self.coda:
                 x, _ = blk(x, v0=v0, causal=causal, attn_mask=attn_mask)
 
+        if cfg.mhc_lanes > 1:
+            x = mx.mean(x, axis=2)
         x = self.norm_f(x)
         if cfg.tie_embeddings:
             logits = (x @ self.wte.weight.T) * (1.0 / math.sqrt(cfg.d_model))
@@ -406,6 +540,8 @@ class ByteLM(nn.Module):
                 x = x + self.x0_coda_alpha.astype(x.dtype) * x0
             for blk in self.coda:
                 x, _ = blk(x, v0=v0)
+        if cfg.mhc_lanes > 1:
+            x = mx.mean(x, axis=2)
         x = self.norm_f(x)
         logits = (x @ self.wte.weight.T) * (1.0 / math.sqrt(cfg.d_model)) if cfg.tie_embeddings else self.lm_head(x)
         mtp_logits = self.mtp_proj(x)

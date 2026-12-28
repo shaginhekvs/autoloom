@@ -1,0 +1,69 @@
+{
+  "algo": "gspo",
+  "seconds": 365.0,
+  "steps": 68,
+  "rollouts": 1632,
+  "skipped_zero_var_groups": 0,
+  "causal_guard": {
+    "guard": "causality_check_bpe",
+    "cut_position": 64,
+    "prefix_max_abs_diff": 0.0,
+    "suffix_max_abs_diff": 14.272259712219238,
+    "passed": true
+  },
+  "best_eval": {
+    "num_eval_stories": 256,
+    "response_bpb": 0.5008,
+    "response_ppl": 1.415,
+    "n_gen": 100,
+    "exact_all_words_acc": 0.69,
+    "per_word_recall": 0.8733,
+    "mean_gen_words": 115.4,
+    "mean_4gram_rep": 0.1267
+  },
+  "checkpoint": "research/posttrain-benchmarks/lambert_rlvr_suite/ts_gspo_best.safetensors",
+  "curve": [
+    {
+      "t": 122.8,
+      "steps": 23,
+      "rollouts": 552,
+      "mean_r": 0.608,
+      "num_eval_stories": 256,
+      "response_bpb": 0.4967,
+      "response_ppl": 1.411,
+      "n_gen": 100,
+      "exact_all_words_acc": 0.57,
+      "per_word_recall": 0.8333,
+      "mean_gen_words": 113.3,
+      "mean_4gram_rep": 0.1154
+    },
+    {
+      "t": 243.5,
+      "steps": 45,
+      "rollouts": 1080,
+      "mean_r": 0.79,
+      "num_eval_stories": 256,
+      "response_bpb": 0.5008,
+      "response_ppl": 1.415,
+      "n_gen": 100,
+      "exact_all_words_acc": 0.69,
+      "per_word_recall": 0.8733,
+      "mean_gen_words": 115.4,
+      "mean_4gram_rep": 0.1267
+    },
+    {
+      "t": 365.0,
+      "steps": 68,
+      "rollouts": 1632,
+      "mean_r": 0.796,
+      "num_eval_stories": 256,
+      "response_bpb": 0.5005,
+      "response_ppl": 1.4148,
+      "n_gen": 100,
+      "exact_all_words_acc": 0.68,
+      "per_word_recall": 0.88,
+      "mean_gen_words": 114.9,
+      "mean_4gram_rep": 0.1073
+    }
+  ]
+}
