@@ -3,6 +3,7 @@
 **AutoLoom** *(named for weaving recurrent architectural loops, optimization dynamics, and systems kernels together under a self-improving memory)* is a portable, anti-cheat-verified research harness for autonomously discovering faster pretraining loops and stronger small language model (SLM) architectures on a single consumer laptop (Apple M1 Pro, 16 GB unified RAM).
 
 - **Project Website:** [shaginhekvs.github.io/autoloom](https://shaginhekvs.github.io/autoloom/) (`docs/index.html`)
+- **Hugging Face Checkpoints:** [huggingface.co/shaginhekvs/autoloom-slm-checkpoints](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints) (9 verified `.safetensors` weights + tokenizers + Model Card)
 - **Manuscript (15-page compiled PDF):** [`paper/AutoLoom_Pretraining_SLM_Paper.pdf`](paper/AutoLoom_Pretraining_SLM_Paper.pdf)
 - **Offline HTML Paper:** [`paper/index.html`](paper/index.html)
 - **Claim Provenance & Figure Manifest:** [`paper/claims.json`](paper/claims.json), [`paper/manifest.json`](paper/manifest.json)
