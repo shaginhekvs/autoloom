@@ -1,0 +1,14 @@
+{
+  "model_id": "roneneldan/TinyStories-3M",
+  "total_params": 8278400,
+  "non_emb_params": 1845504,
+  "vocab_size": 50257,
+  "num_stories": 512,
+  "total_predicted_bytes": 404964,
+  "bpb": 0.6065903255888173,
+  "bpb_ci95": [
+    0.5928263451804103,
+    0.6162751150822436
+  ],
+  "byte_perplexity": 1.522656297724509
+}

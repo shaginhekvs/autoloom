@@ -1,0 +1,9 @@
+{
+  "trial_id": "T035_std_d256_4L_fusedconv_gated",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.250444579636678, speedup_vs_gpt2=44.9x (interp 50.89x), speedup_vs_tinytrans=58.44x, tok/s=28408.8, params=3547146",
+  "suspected_cause": "Tests whether gated depthwise conv justifies its extra matmul FLOPs once conv itself is fused in Metal."
+}

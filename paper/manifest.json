@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "figures": {
+    "fig1_architecture": {
+      "svg": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig1_architecture.svg",
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig1_architecture.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig1_architecture.png",
+      "sources": [
+        "candidates/mlx_architectures.py",
+        "harness/sim_memory.py"
+      ]
+    },
+    "fig2_enwik8_curves": {
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig2_enwik8_curves.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig2_enwik8_curves.png",
+      "sources": [
+        "research/enwik8-10x-campaign/baselines/tinytransformer_orig.json",
+        "research/enwik8-10x-campaign/baselines/gpt2_clean.json",
+        "research/enwik8-10x-campaign/baselines/gpt2_strong_bf16.json",
+        "research/enwik8-10x-campaign/trials/C044_std_hybrid_finalist_s1337/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C045_std_hybrid_finalist_s2026/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C046_std_hybrid_finalist_s4242/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C047_looped_plc_finalist_s1337/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C048_looped_plc_finalist_s2026/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C049_looped_plc_finalist_s4242/raw_results.json"
+      ]
+    },
+    "fig3_ablation_and_transfer": {
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig3_ablation_and_transfer.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig3_ablation_and_transfer.png",
+      "sources": [
+        "research/enwik8-10x-campaign/confirmation_summary.json",
+        "research/enwik8-10x-campaign/tinystories_transfer.json",
+        "research/enwik8-10x-campaign/trials/T026_untied_6L384_ctrl/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T027_std_d256_4L_muon_curr/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T028_std_d256_4L_fp16/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T029_looped_d256_1x4_curr/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T038_looped_d256_1x4_splitopt/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T041_looped_d256_1x4_fixedL/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T042_std_d256_4L_sliceconv_silu/raw_results.json"
+      ]
+    },
+    "fig4_long_horizon": {
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig4_long_horizon.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig4_long_horizon.png",
+      "sources": [
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH01_gpt2_clean_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH02_apertus_dense_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH03_std_hybrid_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH04_looped_plc_1800s.json",
+        "research/enwik8-10x-campaign/harness_v3_bpe4096/v3_std_hybrid_bpe4096_1800s.json"
+      ]
+    },
+    "fig5_scale_and_hf": {
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig5_scale_and_hf.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig5_scale_and_hf.png",
+      "sources": [
+        "research/enwik8-10x-campaign/scale_3600s/scale_3600s_summary.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH01_gpt2_clean_1800s.json",
+        "research/enwik8-10x-campaign/harness_v3_bpe4096/v3_std_hybrid_bpe4096_1800s.json",
+        "research/hf-benchmarks/tinystories-3m/summary_v4.json",
+        "research/hf-benchmarks/tinystories-3m/summary_v8.json",
+        "research/hf-benchmarks/babylm-strict-small/summary_v4.json",
+        "research/hf-benchmarks/babylm-strict-small/v8_mlm_6L256_V8k_21ep_12600s.json",
+        "research/hf-benchmarks/babylm-strict-small/ensemble_v9_4model.json"
+      ]
+    },
+    "fig6_posttrain_sft_rl": {
+      "pdf": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig6_posttrain_sft_rl.pdf",
+      "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig6_posttrain_sft_rl.png",
+      "sources": [
+        "research/posttrain-benchmarks/hf_posttrain_baselines.json",
+        "research/posttrain-benchmarks/tinystories_instruct/summary_track1.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2_v3.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2_v4.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "label": "T035_std_d256_4L_fusedconv_gated",
+  "model_config": {
+    "arch_type": "standard",
+    "vocab_size": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "mlp_ratio": 4.0,
+    "mlp_act": "relu2",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "tie_embeddings": false,
+    "logit_cap": 30.0,
+    "use_conv": true,
+    "conv_kernel": 4,
+    "conv_gated": true,
+    "conv_in_core": false,
+    "value_residual": true,
+    "x0_residual": true,
+    "unet_skips": true,
+    "n_prelude": 1,
+    "n_loop_layers": 1,
+    "n_loops": 4,
+    "n_coda": 1,
+    "loop_input_inject": true,
+    "loop_step_emb": true,
+    "dtype": "bfloat16"
+  },
+  "train_config": {
+    "seed": 1337,
+    "budget_seconds": 60.0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "use_muon": true,
+    "lr_adam": 0.004,
+    "lr_muon": 0.035,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "muon_momentum": 0.95,
+    "ns_steps": 3,
+    "weight_decay": 0.02,
+    "grad_clip": 1.0,
+    "z_loss_coef": 0.0001,
+    "schedule": "wsd",
+    "warmup_frac": 0.03,
+    "cooldown_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "seq_curriculum": [
+      [
+        0.0,
+        128,
+        16
+      ],
+      [
+        0.1,
+        256,
+        16
+      ],
+      [
+        0.25,
+        512,
+        16
+      ]
+    ],
+    "loop_curriculum": [],
+    "use_compile": true,
+    "compile_split_opt": false,
+    "eval_marks": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      7.5,
+      10.0,
+      12.5,
+      15.0,
+      18.0,
+      25.0,
+      35.0,
+      45.0,
+      60.0
+    ]
+  },
+  "target_bpb_gpt2": 3.4168752124533057,
+  "target_bpb_tinytrans": 3.5684122862294316,
+  "baseline_gpt2_time": 180.052,
+  "baseline_tinytrans_time": 180.051
+}

@@ -1,0 +1,12 @@
+[T016_curr_seq_ramp] arch=standard params=11,617,551 step0_bpb=7.9847 init_ok=True causal_ok=True
+[T016_curr_seq_ramp] t=   2.1s step=    6 sl=128 L=None tok=   49,152 val_bpb=7.7772 tok/s=23,676
+[T016_curr_seq_ramp] t=   4.3s step=   13 sl=128 L=None tok=  106,496 val_bpb=7.0250 tok/s=24,696
+[T016_curr_seq_ramp] t=   6.2s step=   19 sl=128 L=None tok=  155,648 val_bpb=6.4559 tok/s=24,991
+[T016_curr_seq_ramp] t=   9.1s step=   28 sl=128 L=None tok=  229,376 val_bpb=5.7625 tok/s=25,124
+[T016_curr_seq_ramp] t=  12.2s step=   36 sl=256 L=None tok=  294,912 val_bpb=5.3413 tok/s=24,263
+[T016_curr_seq_ramp] t=  15.4s step=   44 sl=256 L=None tok=  360,448 val_bpb=5.0600 tok/s=23,424
+[T016_curr_seq_ramp] t=  18.1s step=   52 sl=256 L=None tok=  425,984 val_bpb=4.8737 tok/s=23,490
+[T016_curr_seq_ramp] t=  25.5s step=   72 sl=512 L=None tok=  589,824 val_bpb=4.4742 tok/s=23,154
+[T016_curr_seq_ramp] t=  35.1s step=   96 sl=512 L=None tok=  786,432 val_bpb=4.0051 tok/s=22,402
+[T016_curr_seq_ramp] t=  45.4s step=  122 sl=512 L=None tok=  999,424 val_bpb=3.7411 tok/s=22,034
+[T016_curr_seq_ramp] FINAL feasible=True val_bpb=3.7411 speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

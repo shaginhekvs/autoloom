@@ -1,0 +1,9 @@
+{
+  "trial_id": "T041_looped_d256_1x4_fixedL",
+  "family": "looping-architectures",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.32989101507701, speedup_vs_gpt2=44.89x (interp 46.83x), speedup_vs_tinytrans=59.27x, tok/s=21444.7, params=2497676",
+  "suspected_cause": "Directly measures whether progressive loop unrolling (1->2->4) beats fixed L=4 in time-to-target and final BPB."
+}

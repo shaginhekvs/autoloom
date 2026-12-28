@@ -1,0 +1,11 @@
+[T010_mlx_systems_ctrl] arch=standard params=10,720,512 step0_bpb=7.9734 init_ok=True causal_ok=True
+[T010_mlx_systems_ctrl] t=   4.5s step=    1 sl=512 L=None tok=    8,192 val_bpb=7.9727 tok/s=1,803
+[T010_mlx_systems_ctrl] t=   6.1s step=    4 sl=512 L=None tok=   32,768 val_bpb=7.7933 tok/s=5,335
+[T010_mlx_systems_ctrl] t=   9.1s step=   16 sl=512 L=None tok=  131,072 val_bpb=7.3509 tok/s=14,366
+[T010_mlx_systems_ctrl] t=  12.1s step=   28 sl=512 L=None tok=  229,376 val_bpb=6.9383 tok/s=18,957
+[T010_mlx_systems_ctrl] t=  15.1s step=   40 sl=512 L=None tok=  327,680 val_bpb=6.5981 tok/s=21,726
+[T010_mlx_systems_ctrl] t=  18.1s step=   52 sl=512 L=None tok=  425,984 val_bpb=6.3284 tok/s=23,584
+[T010_mlx_systems_ctrl] t=  25.0s step=   80 sl=512 L=None tok=  655,360 val_bpb=5.9261 tok/s=26,178
+[T010_mlx_systems_ctrl] t=  35.1s step=  120 sl=512 L=None tok=  983,040 val_bpb=5.6673 tok/s=28,041
+[T010_mlx_systems_ctrl] t=  45.1s step=  160 sl=512 L=None tok=1,310,720 val_bpb=5.6550 tok/s=29,042
+[T010_mlx_systems_ctrl] FINAL feasible=True val_bpb=5.6550 speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

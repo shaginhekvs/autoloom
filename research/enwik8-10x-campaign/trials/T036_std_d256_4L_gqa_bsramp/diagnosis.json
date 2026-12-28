@@ -1,0 +1,9 @@
+{
+  "trial_id": "T036_std_d256_4L_gqa_bsramp",
+  "family": "curriculum-scheduling",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.3594974908046424, speedup_vs_gpt2=44.8x (interp 54.76x), speedup_vs_tinytrans=59.72x, tok/s=22648.7, params=2891530",
+  "suspected_cause": "GQA reduces KV memory traffic; larger late-stage batch saturates M1 Pro GPU better during 512-seq phase."
+}

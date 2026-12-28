@@ -1,0 +1,9 @@
+{
+  "trial_id": "T011_opt_muon_wsd",
+  "family": "optimizer-dynamics",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=4.277713853865862, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=20467.8, params=10721280",
+  "suspected_cause": "Orthogonalized momentum updates condition hidden weight spectra and accelerate early descent."
+}

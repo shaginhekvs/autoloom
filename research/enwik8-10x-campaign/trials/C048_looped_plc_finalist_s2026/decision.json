@@ -1,0 +1,5 @@
+{
+  "verdict": "verified",
+  "promote_incumbent": true,
+  "reason": "Confirmed 35.84x (interp 37.96x) vs GPT-2, val_bpb=2.0044"
+}

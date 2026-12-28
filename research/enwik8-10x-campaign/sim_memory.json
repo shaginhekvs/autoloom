@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "description": "Self-Improvement Memory (SIM) grouped by problem/mechanism family",
+  "families": {
+    "systems-throughput": {
+      "trials": [
+        {
+          "trial_id": "T001_mlx_systems_ctrl",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T009_mlx_systems_ctrl",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=10720512",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T010_mlx_systems_ctrl",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 5.655039165169001,
+          "observation": "val_bpb=5.655039165169001, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=29042.2, params=10720512",
+          "suspected_cause": "MLX bfloat16 + mx.compile + fused Metal SDPA/RMSNorm/RoPE eliminates MPS fp32 overhead."
+        },
+        {
+          "trial_id": "T020_std_d256_4L_fp16",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=3547146",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T028_std_d256_4L_fp16",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": 3.9,
+          "final_val_bpb": 3.2348658507689834,
+          "observation": "val_bpb=3.2348658507689834, speedup_vs_gpt2=3.9x (interp 3.94x), speedup_vs_tinytrans=3.9x, tok/s=3770.2, params=3547146",
+          "suspected_cause": "Apple M1 Pro has native FP16 ALUs (2x rate vs emulated bf16), increasing throughput if gradients stay finite."
+        },
+        {
+          "trial_id": "T034_std_d256_4L_fusedconv_silu",
+          "verdict": "provisional-winner",
+          "speedup_vs_gpt2": 59.62,
+          "final_val_bpb": 2.2418933098670095,
+          "observation": "val_bpb=2.2418933098670095, speedup_vs_gpt2=59.62x (interp 83.43x), speedup_vs_tinytrans=88.39x, tok/s=32895.0, params=3285002",
+          "suspected_cause": "Eliminates 4 dxd gate matmuls and Python slice loops, boosting tok/s and step rate."
+        }
+      ],
+      "working_principles": [
+        "T010_mlx_systems_ctrl: MLX bfloat16 + mx.compile + fused Metal SDPA/RMSNorm/RoPE eliminates MPS fp32 overhead. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=5.6550, tok/s=29,042",
+        "T034_std_d256_4L_fusedconv_silu: Eliminates 4 dxd gate matmuls and Python slice loops, boosting tok/s and step rate. -> speedup_vs_gpt2=59.62x (interp 83.43x), val_bpb=2.2419, tok/s=32,895"
+      ],
+      "dead_ends": [
+        "T009_mlx_systems_ctrl (MLX bfloat16 + mx.compile + fused Metal SDPA/RMSNorm/RoPE eliminates MPS fp32 overhead.) failed feasibility: Failed anti-cheat guard or diverged/NaN",
+        "T020_std_d256_4L_fp16 (Apple M1 Pro has native FP16 ALUs (2x rate vs emulated bf16), increasing throughput if gradients stay finite.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+      ]
+    },
+    "optimizer-dynamics": {
+      "trials": [
+        {
+          "trial_id": "T002_opt_muon_wsd",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T011_opt_muon_wsd",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 4.277713853865862,
+          "observation": "val_bpb=4.277713853865862, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=20467.8, params=10721280",
+          "suspected_cause": "Orthogonalized momentum updates condition hidden weight spectra and accelerate early descent."
+        },
+        {
+          "trial_id": "T025_looped_d256_adamw_conv7",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=2562700",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T033_looped_d256_adamw_conv7",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 17.91,
+          "final_val_bpb": 2.298585250740871,
+          "observation": "val_bpb=2.298585250740871, speedup_vs_gpt2=17.91x (interp 19.28x), speedup_vs_tinytrans=17.91x, tok/s=38515.6, params=2562700",
+          "suspected_cause": "Eliminates Newton-Schulz overhead to test if pure high-LR AdamW + QK-Norm is faster in wall-clock for compact looped models."
+        }
+      ],
+      "working_principles": [
+        "T011_opt_muon_wsd: Orthogonalized momentum updates condition hidden weight spectra and accelerate early descent. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=4.2777, tok/s=20,468"
+      ],
+      "dead_ends": [
+        "T025_looped_d256_adamw_conv7 (Eliminates Newton-Schulz overhead to test if pure high-LR AdamW + QK-Norm is faster in wall-clock for compact looped models.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+      ]
+    },
+    "architecture-inductive-bias": {
+      "trials": [
+        {
+          "trial_id": "T003_arch_relu2_vres_unet",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T004_arch_causal_conv",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T008_compact_d256_fast",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T012_arch_relu2_vres_unet",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 4.204754680395126,
+          "observation": "val_bpb=4.204754680395126, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=20480.2, params=10721295",
+          "suspected_cause": "ReLU^2 is faster and sparser; value/x0/U-Net skips improve gradient flow from step 1."
+        },
+        {
+          "trial_id": "T013_arch_causal_conv",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 3.977112232707441,
+          "observation": "val_bpb=3.977112232707441, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=19729.5, params=11617551",
+          "suspected_cause": "Local causal conv captures UTF-8 byte n-grams and XML tags in O(T), letting attention focus on long-range structure."
+        },
+        {
+          "trial_id": "T017_compact_d256_fast",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 4.707717936486006,
+          "observation": "val_bpb=4.707717936486006, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=21343.3, params=5189391",
+          "suspected_cause": "Smaller width cuts matmul/memory traffic by >2x on M1 Pro, enabling 2x more tokens & steps per second in short budgets."
+        },
+        {
+          "trial_id": "T018_untied_6L384_ctrl",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=11715855",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T024_std_d192_6L_conv7",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=2986191",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T026_untied_6L384_ctrl",
+          "verdict": "provisional-winner",
+          "speedup_vs_gpt2": 17.79,
+          "final_val_bpb": 2.270160767948255,
+          "observation": "val_bpb=2.270160767948255, speedup_vs_gpt2=17.79x (interp 20.63x), speedup_vs_tinytrans=23.64x, tok/s=21115.9, params=11715855",
+          "suspected_cause": "Restores 19.6x stronger output-layer gradients from step 0 while keeping exact 8.0000 step-0 BPB."
+        },
+        {
+          "trial_id": "T032_std_d192_6L_conv7",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 23.82,
+          "final_val_bpb": 2.3664369916077703,
+          "observation": "val_bpb=2.3664369916077703, speedup_vs_gpt2=23.82x (interp 27.22x), speedup_vs_tinytrans=23.82x, tok/s=20779.2, params=2986191",
+          "suspected_cause": "kernel=7 captures full English words/XML tags directly in local conv; 192d runs very fast on M1 Pro."
+        },
+        {
+          "trial_id": "T035_std_d256_4L_fusedconv_gated",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 44.9,
+          "final_val_bpb": 2.250444579636678,
+          "observation": "val_bpb=2.250444579636678, speedup_vs_gpt2=44.9x (interp 50.89x), speedup_vs_tinytrans=58.44x, tok/s=28408.8, params=3547146",
+          "suspected_cause": "Tests whether gated depthwise conv justifies its extra matmul FLOPs once conv itself is fused in Metal."
+        },
+        {
+          "trial_id": "T037_std_d320_4L_fusedconv",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 44.28,
+          "final_val_bpb": 2.3075624741613865,
+          "observation": "val_bpb=2.3075624741613865, speedup_vs_gpt2=44.28x (interp 56.02x), speedup_vs_tinytrans=58.88x, tok/s=21085.8, params=5089162",
+          "suspected_cause": "Higher representational width should push 60s val_bpb well below 2.0 while staying >30x faster than GPT-2."
+        }
+      ],
+      "working_principles": [
+        "T012_arch_relu2_vres_unet: ReLU^2 is faster and sparser; value/x0/U-Net skips improve gradient flow from step 1. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=4.2048, tok/s=20,480",
+        "T013_arch_causal_conv: Local causal conv captures UTF-8 byte n-grams and XML tags in O(T), letting attention focus on long-range structure. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=3.9771, tok/s=19,730",
+        "T026_untied_6L384_ctrl: Restores 19.6x stronger output-layer gradients from step 0 while keeping exact 8.0000 step-0 BPB. -> speedup_vs_gpt2=17.79x (interp 20.63x), val_bpb=2.2702, tok/s=21,116"
+      ],
+      "dead_ends": [
+        "T018_untied_6L384_ctrl (Restores 19.6x stronger output-layer gradients from step 0 while keeping exact 8.0000 step-0 BPB.) failed feasibility: Failed anti-cheat guard or diverged/NaN",
+        "T024_std_d192_6L_conv7 (kernel=7 captures full English words/XML tags directly in local conv; 192d runs very fast on M1 Pro.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+      ]
+    },
+    "looping-architectures": {
+      "trials": [
+        {
+          "trial_id": "T005_looped_plc_2x3",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T006_looped_1x6_curr",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T014_looped_plc_2x3",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 4.338608529418707,
+          "observation": "val_bpb=4.338608529418707, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=17767.5, params=7333389",
+          "suspected_cause": "Weight-shared recurrent core fits hotter in M1 Pro SLC cache, reduces parameter count/MDL, and increases effective depth."
+        },
+        {
+          "trial_id": "T015_looped_1x6_curr",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 3.7179718669503927,
+          "observation": "val_bpb=3.7179718669503927, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=25390.8, params=5563020",
+          "suspected_cause": "Progressive loop unrolling trains ultra-fast at R=2 early to learn byte statistics, then deepens compute to R=4,6 without adding parameters."
+        },
+        {
+          "trial_id": "T021_looped_d256_1x4_curr",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=2561932",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T022_looped_d256_2x3_curr",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=3349005",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T023_looped_d320_1x4_curr",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=3960076",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T029_looped_d256_1x4_curr",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 9.86,
+          "final_val_bpb": 2.8376917601563036,
+          "observation": "val_bpb=2.8376917601563036, speedup_vs_gpt2=9.86x (interp 11.61x), speedup_vs_tinytrans=14.32x, tok/s=5737.5, params=2561932",
+          "suspected_cause": "Combines Stage 1 winner (looped progressive unrolling) with untied lm_head & M1 Pro compute-optimal d=256."
+        },
+        {
+          "trial_id": "T030_looped_d256_2x3_curr",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": 3.97,
+          "final_val_bpb": 2.916163225658238,
+          "observation": "val_bpb=2.916163225658238, speedup_vs_gpt2=3.97x (interp 4.63x), speedup_vs_tinytrans=5.12x, tok/s=6296.7, params=3349005",
+          "suspected_cause": "2-layer shared recurrent core gives richer attention+MLP composition per loop iteration than 1-layer core."
+        },
+        {
+          "trial_id": "T031_looped_d320_1x4_curr",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 17.73,
+          "final_val_bpb": 2.5976133288349956,
+          "observation": "val_bpb=2.5976133288349956, speedup_vs_gpt2=17.73x (interp 20.95x), speedup_vs_tinytrans=35.02x, tok/s=8738.9, params=3960076",
+          "suspected_cause": "Extra width (d=320) improves final 60s enwik8 BPB while looped weight-sharing keeps parameters compact."
+        },
+        {
+          "trial_id": "T038_looped_d256_1x4_splitopt",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 17.86,
+          "final_val_bpb": 2.300239719916135,
+          "observation": "val_bpb=2.300239719916135, speedup_vs_gpt2=17.86x (interp 20.0x), speedup_vs_tinytrans=17.86x, tok/s=25934.9, params=2497676",
+          "suspected_cause": "Splitting compiled fwd+bwd from Muon fixes the 6.7x looped-Muon compile bottleneck; conv_in_core gives every loop local n-gram refinement."
+        },
+        {
+          "trial_id": "T039_looped_d320_1x4_splitopt",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 17.86,
+          "final_val_bpb": 2.345108710229397,
+          "observation": "val_bpb=2.345108710229397, speedup_vs_gpt2=17.86x (interp 18.76x), speedup_vs_tinytrans=17.86x, tok/s=18907.0, params=3859276",
+          "suspected_cause": "Combines wider d=320 capacity with parameter-efficient 1x4 recurrent depth and fixed fast Muon compilation."
+        },
+        {
+          "trial_id": "T040_looped_d256_2x3_splitopt",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 14.3,
+          "final_val_bpb": 2.3767612769734114,
+          "observation": "val_bpb=2.3767612769734114, speedup_vs_gpt2=14.3x (interp 16.54x), speedup_vs_tinytrans=14.3x, tok/s=19683.4, params=3286029",
+          "suspected_cause": "8 effective layers with only 4 unique layer weights tests deeper recurrent composition on enwik8."
+        },
+        {
+          "trial_id": "T041_looped_d256_1x4_fixedL",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 44.89,
+          "final_val_bpb": 2.32989101507701,
+          "observation": "val_bpb=2.32989101507701, speedup_vs_gpt2=44.89x (interp 46.83x), speedup_vs_tinytrans=59.27x, tok/s=21444.7, params=2497676",
+          "suspected_cause": "Directly measures whether progressive loop unrolling (1->2->4) beats fixed L=4 in time-to-target and final BPB."
+        },
+        {
+          "trial_id": "T043_looped_d256_1x4_sliceconv_fixedL",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 44.38,
+          "final_val_bpb": 2.3822438423521817,
+          "observation": "val_bpb=2.3822438423521817, speedup_vs_gpt2=44.38x (interp 45.85x), speedup_vs_tinytrans=44.38x, tok/s=17733.6, params=2497676",
+          "suspected_cause": "Brings the 1.7x slice-conv speedup to the winning Looped Fixed-L=4 architecture."
+        },
+        {
+          "trial_id": "C047_looped_plc_finalist_s1337",
+          "verdict": "verified",
+          "speedup_vs_gpt2": 23.8,
+          "final_val_bpb": 1.9387722327082884,
+          "observation": "val_bpb=1.9387722327082884, speedup_vs_gpt2=23.8x (interp 34.43x), speedup_vs_tinytrans=35.98x, tok/s=21409.8, params=2497676",
+          "suspected_cause": "Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr."
+        },
+        {
+          "trial_id": "C048_looped_plc_finalist_s2026",
+          "verdict": "verified",
+          "speedup_vs_gpt2": 35.84,
+          "final_val_bpb": 2.0044351717224345,
+          "observation": "val_bpb=2.0044351717224345, speedup_vs_gpt2=35.84x (interp 37.96x), speedup_vs_tinytrans=35.84x, tok/s=22443.1, params=2497676",
+          "suspected_cause": "Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr."
+        },
+        {
+          "trial_id": "C049_looped_plc_finalist_s4242",
+          "verdict": "verified",
+          "speedup_vs_gpt2": 35.85,
+          "final_val_bpb": 1.9325399699155241,
+          "observation": "val_bpb=1.9325399699155241, speedup_vs_gpt2=35.85x (interp 37.26x), speedup_vs_tinytrans=35.85x, tok/s=24284.5, params=2497676",
+          "suspected_cause": "Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr."
+        }
+      ],
+      "working_principles": [
+        "T015_looped_1x6_curr: Progressive loop unrolling trains ultra-fast at R=2 early to learn byte statistics, then deepens compute to R=4,6 without adding parameters. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=3.7180, tok/s=25,391",
+        "C047_looped_plc_finalist_s1337: Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=23.80x (interp 34.43x), val_bpb=1.9388, tok/s=21,410",
+        "C049_looped_plc_finalist_s4242: Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=35.85x (interp 37.26x), val_bpb=1.9325, tok/s=24,284"
+      ],
+      "dead_ends": [
+        "T021_looped_d256_1x4_curr (Combines Stage 1 winner (looped progressive unrolling) with untied lm_head & M1 Pro compute-optimal d=256.) failed feasibility: Failed anti-cheat guard or diverged/NaN",
+        "T022_looped_d256_2x3_curr (2-layer shared recurrent core gives richer attention+MLP composition per loop iteration than 1-layer core.) failed feasibility: Failed anti-cheat guard or diverged/NaN",
+        "T023_looped_d320_1x4_curr (Extra width (d=320) improves final 60s enwik8 BPB while looped weight-sharing keeps parameters compact.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+      ]
+    },
+    "curriculum-scheduling": {
+      "trials": [
+        {
+          "trial_id": "T007_curr_seq_ramp",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "Runner exited with code 1",
+          "suspected_cause": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['l"
+        },
+        {
+          "trial_id": "T016_curr_seq_ramp",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": 3.741060965694487,
+          "observation": "val_bpb=3.741060965694487, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=22034.4, params=11617551",
+          "suspected_cause": "Shorter early sequences reduce quadratic attention cost and increase gradient step rate during early byte-ngram learning."
+        },
+        {
+          "trial_id": "T036_std_d256_4L_gqa_bsramp",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 44.8,
+          "final_val_bpb": 2.3594974908046424,
+          "observation": "val_bpb=2.3594974908046424, speedup_vs_gpt2=44.8x (interp 54.76x), speedup_vs_tinytrans=59.72x, tok/s=22648.7, params=2891530",
+          "suspected_cause": "GQA reduces KV memory traffic; larger late-stage batch saturates M1 Pro GPU better during 512-seq phase."
+        }
+      ],
+      "working_principles": [],
+      "dead_ends": []
+    },
+    "crossover-evolution": {
+      "trials": [
+        {
+          "trial_id": "T019_std_d256_4L_muon_curr",
+          "verdict": "rejected",
+          "speedup_vs_gpt2": null,
+          "final_val_bpb": null,
+          "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=3547146",
+          "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+        },
+        {
+          "trial_id": "T027_std_d256_4L_muon_curr",
+          "verdict": "provisional-winner",
+          "speedup_vs_gpt2": 36.0,
+          "final_val_bpb": 2.0861146082170308,
+          "observation": "val_bpb=2.0861146082170308, speedup_vs_gpt2=36.0x (interp 53.63x), speedup_vs_tinytrans=59.38x, tok/s=55539.5, params=3547146",
+          "suspected_cause": "High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s."
+        },
+        {
+          "trial_id": "T042_std_d256_4L_sliceconv_silu",
+          "verdict": "archived-promising",
+          "speedup_vs_gpt2": 59.6,
+          "final_val_bpb": 2.2472467264160514,
+          "observation": "val_bpb=2.2472467264160514, speedup_vs_gpt2=59.6x (interp 89.0x), speedup_vs_tinytrans=89.76x, tok/s=32666.1, params=3285002",
+          "suspected_cause": "Restores 1.7x faster slice-conv throughput while keeping T034 fast 3s crossing and lower FLOPs."
+        },
+        {
+          "trial_id": "C044_std_hybrid_finalist_s1337",
+          "verdict": "verified",
+          "speedup_vs_gpt2": 51.19,
+          "final_val_bpb": 2.019431009335676,
+          "observation": "val_bpb=2.019431009335676, speedup_vs_gpt2=51.19x (interp 59.52x), speedup_vs_tinytrans=51.19x, tok/s=28522.5, params=3285002",
+          "suspected_cause": "Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr."
+        },
+        {
+          "trial_id": "C045_std_hybrid_finalist_s2026",
+          "verdict": "verified",
+          "speedup_vs_gpt2": 23.6,
+          "final_val_bpb": 2.026325660699513,
+          "observation": "val_bpb=2.026325660699513, speedup_vs_gpt2=23.6x (interp 35.44x), speedup_vs_tinytrans=35.83x, tok/s=25911.0, params=3285002",
+          "suspected_cause": "Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr."
+        },
+        {
+          "trial_id": "C046_std_hybrid_finalist_s4242",
+          "verdict": "verified",
+          "speedup_vs_gpt2": 35.94,
+          "final_val_bpb": 1.99843375038472,
+          "observation": "val_bpb=1.99843375038472, speedup_vs_gpt2=35.94x (interp 38.56x), speedup_vs_tinytrans=35.94x, tok/s=29515.0, params=3285002",
+          "suspected_cause": "Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr."
+        }
+      ],
+      "working_principles": [
+        "T027_std_d256_4L_muon_curr: High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s. -> speedup_vs_gpt2=36.00x (interp 53.63x), val_bpb=2.0861, tok/s=55,540",
+        "C044_std_hybrid_finalist_s1337: Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=51.19x (interp 59.52x), val_bpb=2.0194, tok/s=28,522",
+        "C046_std_hybrid_finalist_s4242: Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=35.94x (interp 38.56x), val_bpb=1.9984, tok/s=29,515"
+      ],
+      "dead_ends": [
+        "T019_std_d256_4L_muon_curr (High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+      ]
+    }
+  },
+  "candidate_lessons": [
+    {
+      "trial_id": "T009_mlx_systems_ctrl",
+      "family": "systems-throughput",
+      "outcome": "negative",
+      "principle": "T009_mlx_systems_ctrl (MLX bfloat16 + mx.compile + fused Metal SDPA/RMSNorm/RoPE eliminates MPS fp32 overhead.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T010_mlx_systems_ctrl",
+      "family": "systems-throughput",
+      "outcome": "positive",
+      "principle": "T010_mlx_systems_ctrl: MLX bfloat16 + mx.compile + fused Metal SDPA/RMSNorm/RoPE eliminates MPS fp32 overhead. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=5.6550, tok/s=29,042"
+    },
+    {
+      "trial_id": "T011_opt_muon_wsd",
+      "family": "optimizer-dynamics",
+      "outcome": "positive",
+      "principle": "T011_opt_muon_wsd: Orthogonalized momentum updates condition hidden weight spectra and accelerate early descent. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=4.2777, tok/s=20,468"
+    },
+    {
+      "trial_id": "T012_arch_relu2_vres_unet",
+      "family": "architecture-inductive-bias",
+      "outcome": "positive",
+      "principle": "T012_arch_relu2_vres_unet: ReLU^2 is faster and sparser; value/x0/U-Net skips improve gradient flow from step 1. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=4.2048, tok/s=20,480"
+    },
+    {
+      "trial_id": "T013_arch_causal_conv",
+      "family": "architecture-inductive-bias",
+      "outcome": "positive",
+      "principle": "T013_arch_causal_conv: Local causal conv captures UTF-8 byte n-grams and XML tags in O(T), letting attention focus on long-range structure. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=3.9771, tok/s=19,730"
+    },
+    {
+      "trial_id": "T014_looped_plc_2x3",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T014_looped_plc_2x3: Weight-shared recurrent core fits hotter in M1 Pro SLC cache, reduces parameter count/MDL, and increases effective depth. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=4.3386, tok/s=17,768"
+    },
+    {
+      "trial_id": "T015_looped_1x6_curr",
+      "family": "looping-architectures",
+      "outcome": "positive",
+      "principle": "T015_looped_1x6_curr: Progressive loop unrolling trains ultra-fast at R=2 early to learn byte statistics, then deepens compute to R=4,6 without adding parameters. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=3.7180, tok/s=25,391"
+    },
+    {
+      "trial_id": "T016_curr_seq_ramp",
+      "family": "curriculum-scheduling",
+      "outcome": "neutral",
+      "principle": "T016_curr_seq_ramp: Shorter early sequences reduce quadratic attention cost and increase gradient step rate during early byte-ngram learning. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=3.7411, tok/s=22,034"
+    },
+    {
+      "trial_id": "T017_compact_d256_fast",
+      "family": "architecture-inductive-bias",
+      "outcome": "neutral",
+      "principle": "T017_compact_d256_fast: Smaller width cuts matmul/memory traffic by >2x on M1 Pro, enabling 2x more tokens & steps per second in short budgets. -> speedup_vs_gpt2=0.00x (interp 0.00x), val_bpb=4.7077, tok/s=21,343"
+    },
+    {
+      "trial_id": "T018_untied_6L384_ctrl",
+      "family": "architecture-inductive-bias",
+      "outcome": "negative",
+      "principle": "T018_untied_6L384_ctrl (Restores 19.6x stronger output-layer gradients from step 0 while keeping exact 8.0000 step-0 BPB.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T019_std_d256_4L_muon_curr",
+      "family": "crossover-evolution",
+      "outcome": "negative",
+      "principle": "T019_std_d256_4L_muon_curr (High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T020_std_d256_4L_fp16",
+      "family": "systems-throughput",
+      "outcome": "negative",
+      "principle": "T020_std_d256_4L_fp16 (Apple M1 Pro has native FP16 ALUs (2x rate vs emulated bf16), increasing throughput if gradients stay finite.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T021_looped_d256_1x4_curr",
+      "family": "looping-architectures",
+      "outcome": "negative",
+      "principle": "T021_looped_d256_1x4_curr (Combines Stage 1 winner (looped progressive unrolling) with untied lm_head & M1 Pro compute-optimal d=256.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T022_looped_d256_2x3_curr",
+      "family": "looping-architectures",
+      "outcome": "negative",
+      "principle": "T022_looped_d256_2x3_curr (2-layer shared recurrent core gives richer attention+MLP composition per loop iteration than 1-layer core.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T023_looped_d320_1x4_curr",
+      "family": "looping-architectures",
+      "outcome": "negative",
+      "principle": "T023_looped_d320_1x4_curr (Extra width (d=320) improves final 60s enwik8 BPB while looped weight-sharing keeps parameters compact.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T024_std_d192_6L_conv7",
+      "family": "architecture-inductive-bias",
+      "outcome": "negative",
+      "principle": "T024_std_d192_6L_conv7 (kernel=7 captures full English words/XML tags directly in local conv; 192d runs very fast on M1 Pro.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T025_looped_d256_adamw_conv7",
+      "family": "optimizer-dynamics",
+      "outcome": "negative",
+      "principle": "T025_looped_d256_adamw_conv7 (Eliminates Newton-Schulz overhead to test if pure high-LR AdamW + QK-Norm is faster in wall-clock for compact looped models.) failed feasibility: Failed anti-cheat guard or diverged/NaN"
+    },
+    {
+      "trial_id": "T026_untied_6L384_ctrl",
+      "family": "architecture-inductive-bias",
+      "outcome": "positive",
+      "principle": "T026_untied_6L384_ctrl: Restores 19.6x stronger output-layer gradients from step 0 while keeping exact 8.0000 step-0 BPB. -> speedup_vs_gpt2=17.79x (interp 20.63x), val_bpb=2.2702, tok/s=21,116"
+    },
+    {
+      "trial_id": "T027_std_d256_4L_muon_curr",
+      "family": "crossover-evolution",
+      "outcome": "positive",
+      "principle": "T027_std_d256_4L_muon_curr: High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s. -> speedup_vs_gpt2=36.00x (interp 53.63x), val_bpb=2.0861, tok/s=55,540"
+    },
+    {
+      "trial_id": "T028_std_d256_4L_fp16",
+      "family": "systems-throughput",
+      "outcome": "neutral",
+      "principle": "T028_std_d256_4L_fp16: Apple M1 Pro has native FP16 ALUs (2x rate vs emulated bf16), increasing throughput if gradients stay finite. -> speedup_vs_gpt2=3.90x (interp 3.94x), val_bpb=3.2349, tok/s=3,770"
+    },
+    {
+      "trial_id": "T029_looped_d256_1x4_curr",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T029_looped_d256_1x4_curr: Combines Stage 1 winner (looped progressive unrolling) with untied lm_head & M1 Pro compute-optimal d=256. -> speedup_vs_gpt2=9.86x (interp 11.61x), val_bpb=2.8377, tok/s=5,738"
+    },
+    {
+      "trial_id": "T030_looped_d256_2x3_curr",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T030_looped_d256_2x3_curr: 2-layer shared recurrent core gives richer attention+MLP composition per loop iteration than 1-layer core. -> speedup_vs_gpt2=3.97x (interp 4.63x), val_bpb=2.9162, tok/s=6,297"
+    },
+    {
+      "trial_id": "T031_looped_d320_1x4_curr",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T031_looped_d320_1x4_curr: Extra width (d=320) improves final 60s enwik8 BPB while looped weight-sharing keeps parameters compact. -> speedup_vs_gpt2=17.73x (interp 20.95x), val_bpb=2.5976, tok/s=8,739"
+    },
+    {
+      "trial_id": "T032_std_d192_6L_conv7",
+      "family": "architecture-inductive-bias",
+      "outcome": "neutral",
+      "principle": "T032_std_d192_6L_conv7: kernel=7 captures full English words/XML tags directly in local conv; 192d runs very fast on M1 Pro. -> speedup_vs_gpt2=23.82x (interp 27.22x), val_bpb=2.3664, tok/s=20,779"
+    },
+    {
+      "trial_id": "T033_looped_d256_adamw_conv7",
+      "family": "optimizer-dynamics",
+      "outcome": "neutral",
+      "principle": "T033_looped_d256_adamw_conv7: Eliminates Newton-Schulz overhead to test if pure high-LR AdamW + QK-Norm is faster in wall-clock for compact looped models. -> speedup_vs_gpt2=17.91x (interp 19.28x), val_bpb=2.2986, tok/s=38,516"
+    },
+    {
+      "trial_id": "T034_std_d256_4L_fusedconv_silu",
+      "family": "systems-throughput",
+      "outcome": "positive",
+      "principle": "T034_std_d256_4L_fusedconv_silu: Eliminates 4 dxd gate matmuls and Python slice loops, boosting tok/s and step rate. -> speedup_vs_gpt2=59.62x (interp 83.43x), val_bpb=2.2419, tok/s=32,895"
+    },
+    {
+      "trial_id": "T035_std_d256_4L_fusedconv_gated",
+      "family": "architecture-inductive-bias",
+      "outcome": "neutral",
+      "principle": "T035_std_d256_4L_fusedconv_gated: Tests whether gated depthwise conv justifies its extra matmul FLOPs once conv itself is fused in Metal. -> speedup_vs_gpt2=44.90x (interp 50.89x), val_bpb=2.2504, tok/s=28,409"
+    },
+    {
+      "trial_id": "T036_std_d256_4L_gqa_bsramp",
+      "family": "curriculum-scheduling",
+      "outcome": "neutral",
+      "principle": "T036_std_d256_4L_gqa_bsramp: GQA reduces KV memory traffic; larger late-stage batch saturates M1 Pro GPU better during 512-seq phase. -> speedup_vs_gpt2=44.80x (interp 54.76x), val_bpb=2.3595, tok/s=22,649"
+    },
+    {
+      "trial_id": "T037_std_d320_4L_fusedconv",
+      "family": "architecture-inductive-bias",
+      "outcome": "neutral",
+      "principle": "T037_std_d320_4L_fusedconv: Higher representational width should push 60s val_bpb well below 2.0 while staying >30x faster than GPT-2. -> speedup_vs_gpt2=44.28x (interp 56.02x), val_bpb=2.3076, tok/s=21,086"
+    },
+    {
+      "trial_id": "T038_looped_d256_1x4_splitopt",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T038_looped_d256_1x4_splitopt: Splitting compiled fwd+bwd from Muon fixes the 6.7x looped-Muon compile bottleneck; conv_in_core gives every loop local n-gram refinement. -> speedup_vs_gpt2=17.86x (interp 20.00x), val_bpb=2.3002, tok/s=25,935"
+    },
+    {
+      "trial_id": "T039_looped_d320_1x4_splitopt",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T039_looped_d320_1x4_splitopt: Combines wider d=320 capacity with parameter-efficient 1x4 recurrent depth and fixed fast Muon compilation. -> speedup_vs_gpt2=17.86x (interp 18.76x), val_bpb=2.3451, tok/s=18,907"
+    },
+    {
+      "trial_id": "T040_looped_d256_2x3_splitopt",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T040_looped_d256_2x3_splitopt: 8 effective layers with only 4 unique layer weights tests deeper recurrent composition on enwik8. -> speedup_vs_gpt2=14.30x (interp 16.54x), val_bpb=2.3768, tok/s=19,683"
+    },
+    {
+      "trial_id": "T041_looped_d256_1x4_fixedL",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T041_looped_d256_1x4_fixedL: Directly measures whether progressive loop unrolling (1->2->4) beats fixed L=4 in time-to-target and final BPB. -> speedup_vs_gpt2=44.89x (interp 46.83x), val_bpb=2.3299, tok/s=21,445"
+    },
+    {
+      "trial_id": "T042_std_d256_4L_sliceconv_silu",
+      "family": "crossover-evolution",
+      "outcome": "neutral",
+      "principle": "T042_std_d256_4L_sliceconv_silu: Restores 1.7x faster slice-conv throughput while keeping T034 fast 3s crossing and lower FLOPs. -> speedup_vs_gpt2=59.60x (interp 89.00x), val_bpb=2.2472, tok/s=32,666"
+    },
+    {
+      "trial_id": "T043_looped_d256_1x4_sliceconv_fixedL",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "T043_looped_d256_1x4_sliceconv_fixedL: Brings the 1.7x slice-conv speedup to the winning Looped Fixed-L=4 architecture. -> speedup_vs_gpt2=44.38x (interp 45.85x), val_bpb=2.3822, tok/s=17,734"
+    },
+    {
+      "trial_id": "C044_std_hybrid_finalist_s1337",
+      "family": "crossover-evolution",
+      "outcome": "positive",
+      "principle": "C044_std_hybrid_finalist_s1337: Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=51.19x (interp 59.52x), val_bpb=2.0194, tok/s=28,522"
+    },
+    {
+      "trial_id": "C045_std_hybrid_finalist_s2026",
+      "family": "crossover-evolution",
+      "outcome": "neutral",
+      "principle": "C045_std_hybrid_finalist_s2026: Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=23.60x (interp 35.44x), val_bpb=2.0263, tok/s=25,911"
+    },
+    {
+      "trial_id": "C046_std_hybrid_finalist_s4242",
+      "family": "crossover-evolution",
+      "outcome": "positive",
+      "principle": "C046_std_hybrid_finalist_s4242: Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=35.94x (interp 38.56x), val_bpb=1.9984, tok/s=29,515"
+    },
+    {
+      "trial_id": "C047_looped_plc_finalist_s1337",
+      "family": "looping-architectures",
+      "outcome": "positive",
+      "principle": "C047_looped_plc_finalist_s1337: Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=23.80x (interp 34.43x), val_bpb=1.9388, tok/s=21,410"
+    },
+    {
+      "trial_id": "C048_looped_plc_finalist_s2026",
+      "family": "looping-architectures",
+      "outcome": "neutral",
+      "principle": "C048_looped_plc_finalist_s2026: Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=35.84x (interp 37.96x), val_bpb=2.0044, tok/s=22,443"
+    },
+    {
+      "trial_id": "C049_looped_plc_finalist_s4242",
+      "family": "looping-architectures",
+      "outcome": "positive",
+      "principle": "C049_looped_plc_finalist_s4242: Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr. -> speedup_vs_gpt2=35.85x (interp 37.26x), val_bpb=1.9325, tok/s=24,284"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T017_compact_d256_fast",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=4.707717936486006, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=21343.3, params=5189391",
+  "suspected_cause": "Smaller width cuts matmul/memory traffic by >2x on M1 Pro, enabling 2x more tokens & steps per second in short budgets."
+}

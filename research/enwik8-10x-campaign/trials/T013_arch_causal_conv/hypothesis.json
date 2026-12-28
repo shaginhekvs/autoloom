@@ -1,0 +1,79 @@
+{
+  "reserved_at": "2026-12-24T17:22:39Z",
+  "trial_id": "T013_arch_causal_conv",
+  "parent_ids": [
+    "T012_arch_relu2_vres_unet"
+  ],
+  "optimization_target": "artifact",
+  "family": "architecture-inductive-bias",
+  "hypothesis": "Add gated strict-causal depthwise Conv1d (k=4) before attention in each block for byte-level n-gram inductive bias.",
+  "mechanism": "Local causal conv captures UTF-8 byte n-grams and XML tags in O(T), letting attention focus on long-range structure.",
+  "counterexample": "Extra conv gate projection increases FLOPs per step; could reduce tok/s enough to offset BPB gain.",
+  "model_config": {
+    "arch_type": "standard",
+    "vocab_size": 256,
+    "d_model": 384,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_kv_head": 6,
+    "mlp_ratio": 4.0,
+    "mlp_act": "relu2",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "tie_embeddings": true,
+    "logit_cap": 30.0,
+    "use_conv": true,
+    "conv_kernel": 4,
+    "value_residual": true,
+    "x0_residual": true,
+    "unet_skips": true,
+    "n_prelude": 1,
+    "n_loop_layers": 2,
+    "n_loops": 3,
+    "n_coda": 1,
+    "loop_input_inject": true,
+    "loop_step_emb": true,
+    "dtype": "bfloat16"
+  },
+  "train_config": {
+    "seed": 1337,
+    "budget_seconds": 45.0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "use_muon": true,
+    "lr_adam": 0.003,
+    "lr_muon": 0.03,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "muon_momentum": 0.95,
+    "ns_steps": 5,
+    "weight_decay": 0.02,
+    "grad_clip": 1.0,
+    "z_loss_coef": 0.0001,
+    "schedule": "wsd",
+    "warmup_frac": 0.05,
+    "cooldown_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "seq_curriculum": [
+      [
+        0.0,
+        512,
+        16
+      ]
+    ],
+    "loop_curriculum": [],
+    "use_compile": true,
+    "eval_marks": [
+      2.0,
+      4.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0,
+      18.0,
+      25.0,
+      35.0,
+      45.0
+    ]
+  }
+}

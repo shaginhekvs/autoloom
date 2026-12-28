@@ -1,0 +1,89 @@
+{
+  "label": "autoloom_v5_looped_d384_2x3_V8k_ts_6300s",
+  "params": 13382925,
+  "vocab_size": 8192,
+  "train_seconds": 6300.73,
+  "tokenizer_train_seconds": 1.524,
+  "tokens_seen": 73420800,
+  "guards": {
+    "init": {
+      "step0_bpb": 3.0911,
+      "passed": true
+    },
+    "causal_pre": {
+      "guard": "causality_check_bpe",
+      "cut_position": 41,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 0.5703125,
+      "passed": true
+    },
+    "causal_post": {
+      "guard": "causality_check_bpe",
+      "cut_position": 41,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 11.540102005004883,
+      "passed": true
+    }
+  },
+  "eval_512_official_val": {
+    "bpb": 0.5769492531536625,
+    "bpb_ci95": [
+      0.5631099283114449,
+      0.5855169951294525
+    ],
+    "byte_perplexity": 1.4916915554682553,
+    "num_stories": 512,
+    "total_predicted_bytes": 404877
+  },
+  "hf_target_bpb": 0.6065903255888173,
+  "target_20pct_bpb": 0.4853,
+  "pct_lower_bpb_vs_hf": 4.89,
+  "beat_20pct_hf_tinystories_3m": false,
+  "curve": [
+    {
+      "train_seconds": 300.4,
+      "tokens_seen": 3657728,
+      "val128_bpb": 0.8538205082688366
+    },
+    {
+      "train_seconds": 600.5,
+      "tokens_seen": 7221248,
+      "val128_bpb": 0.7768406354865972
+    },
+    {
+      "train_seconds": 1200.5,
+      "tokens_seen": 13824000,
+      "val128_bpb": 0.7352102877709372
+    },
+    {
+      "train_seconds": 1800.7,
+      "tokens_seen": 20246528,
+      "val128_bpb": 0.7096501524278797
+    },
+    {
+      "train_seconds": 2700.1,
+      "tokens_seen": 31248384,
+      "val128_bpb": 0.6865708884839489
+    },
+    {
+      "train_seconds": 3600.6,
+      "tokens_seen": 43102208,
+      "val128_bpb": 0.6759981377542607
+    },
+    {
+      "train_seconds": 4500.6,
+      "tokens_seen": 52457472,
+      "val128_bpb": 0.6726117563635517
+    },
+    {
+      "train_seconds": 5400.7,
+      "tokens_seen": 62205952,
+      "val128_bpb": 0.6119631015126779
+    },
+    {
+      "train_seconds": 6300.7,
+      "tokens_seen": 73420800,
+      "val128_bpb": 0.5804267184753059
+    }
+  ]
+}

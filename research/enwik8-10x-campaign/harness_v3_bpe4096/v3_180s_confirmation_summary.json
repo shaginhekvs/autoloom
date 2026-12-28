@@ -1,0 +1,28 @@
+{
+  "target_gpt2_1800s_val_bpb": 1.6738967349228915,
+  "target_gpt2_1800s_sealed_test": 1.6366306385898497,
+  "models": {
+    "v3_std_hybrid_bpe4096": {
+      "all_guards_passed": true,
+      "params": 5251082,
+      "val_bpb_180s_mean": 1.5488,
+      "val_bpb_180s_std": 0.0129,
+      "sealed_test_bpb_180s_mean": 1.5059,
+      "sealed_test_bpb_180s_std": 0.0132,
+      "speedup_vs_1800s_gpt2_cons_mean": 13.99,
+      "speedup_vs_1800s_gpt2_incl_tok_mean": 13.85,
+      "byte_eff_vs_1800s_gpt2_mean": 2.77
+    },
+    "v3_looped_plc_bpe4096": {
+      "all_guards_passed": true,
+      "params": 4463756,
+      "val_bpb_180s_mean": 1.636,
+      "val_bpb_180s_std": 0.0104,
+      "sealed_test_bpb_180s_mean": 1.585,
+      "sealed_test_bpb_180s_std": 0.0099,
+      "speedup_vs_1800s_gpt2_cons_mean": 11.99,
+      "speedup_vs_1800s_gpt2_incl_tok_mean": 11.89,
+      "byte_eff_vs_1800s_gpt2_mean": 4.36
+    }
+  }
+}

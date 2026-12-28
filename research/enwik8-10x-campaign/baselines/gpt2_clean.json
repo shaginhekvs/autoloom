@@ -1,0 +1,115 @@
+{
+  "name": "baseline_b_gpt2_clean",
+  "backend": "pytorch-2.16.0-mps",
+  "seed": 1337,
+  "params": 10942464,
+  "budget_seconds": 180.0,
+  "train_seconds": 180.052,
+  "steps": 641,
+  "tokens_seen": 5251072,
+  "tokens_per_sec": 29164.3,
+  "guards": {
+    "random_init": {
+      "guard": "random_init_check",
+      "step0_bpb": 8.04891444556415,
+      "expected_range": [
+        7.5,
+        9.5
+      ],
+      "passed": true
+    },
+    "causality": {
+      "guard": "causality_check",
+      "cut_position": 256,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 1.4788211584091187,
+      "tolerance": 0.0001,
+      "passed": true
+    }
+  },
+  "final_val_bpb": 3.4168752124533057,
+  "final_val_bpb_ci95": [
+    3.3806604044977577,
+    3.4560024803271516
+  ],
+  "final_val_ppl": 10.68026258496671,
+  "evaluator_sha256": "964d22a6d9dce38ff75208ab1af8b2c967c819b0920bd28509a62d5d3a087f14",
+  "curve": [
+    {
+      "train_seconds": 0.0,
+      "step": 0,
+      "tokens_seen": 0,
+      "val_bpb": 8.04891444556415
+    },
+    {
+      "train_seconds": 15.274,
+      "step": 53,
+      "tokens_seen": 434176,
+      "val_bpb": 4.040785611607134,
+      "val_bpb_ci95": [
+        3.9965831199428066,
+        4.0857269904576246
+      ]
+    },
+    {
+      "train_seconds": 30.062,
+      "step": 105,
+      "tokens_seen": 860160,
+      "val_bpb": 3.860476126894355,
+      "val_bpb_ci95": [
+        3.8251724525121973,
+        3.8963567982427776
+      ]
+    },
+    {
+      "train_seconds": 60.242,
+      "step": 212,
+      "tokens_seen": 1736704,
+      "val_bpb": 3.7428131019696593,
+      "val_bpb_ci95": [
+        3.707376170344651,
+        3.777634083805606
+      ]
+    },
+    {
+      "train_seconds": 90.155,
+      "step": 319,
+      "tokens_seen": 2613248,
+      "val_bpb": 3.632252191193402,
+      "val_bpb_ci95": [
+        3.5985173758817837,
+        3.6683707927120848
+      ]
+    },
+    {
+      "train_seconds": 120.038,
+      "step": 426,
+      "tokens_seen": 3489792,
+      "val_bpb": 3.5525328516960144,
+      "val_bpb_ci95": [
+        3.5188520332332702,
+        3.5890171961160378
+      ]
+    },
+    {
+      "train_seconds": 150.191,
+      "step": 534,
+      "tokens_seen": 4374528,
+      "val_bpb": 3.475718398578465,
+      "val_bpb_ci95": [
+        3.440284134144895,
+        3.5135754288639873
+      ]
+    },
+    {
+      "train_seconds": 180.052,
+      "step": 641,
+      "tokens_seen": 5251072,
+      "val_bpb": 3.4168752124533057,
+      "val_bpb_ci95": [
+        3.3806604044977577,
+        3.4560024803271516
+      ]
+    }
+  ]
+}

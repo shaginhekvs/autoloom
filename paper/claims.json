@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "manuscript": "AutoLoom: Self-Evolving Pretraining Harnesses and Looped Recurrent-Depth Architectures for Order-of-Magnitude Faster Small Language Models",
+  "evaluator_sha256": "964d22a6d9dce38ff75208ab1af8b2c967c819b0920bd28509a62d5d3a087f14",
+  "splits_manifest": "data/splits_manifest.json",
+  "claims": [
+    {
+      "id": "C1_baselines",
+      "status": "verified",
+      "statement": "On enwik8 (180s budget, Apple M1 Pro), Minimalist Baseline reaches 3.5684 val BPB (1.31M params, 100.2k tok/s), Clean GPT-2 reaches 3.4169 val BPB (10.94M params, 29.2k tok/s, 5.25M tokens), and BF16 Autocast GPT-2 reaches 3.6703 val BPB (12.0k tok/s).",
+      "sources": [
+        "research/enwik8-10x-campaign/baselines/tinytransformer_orig.json",
+        "research/enwik8-10x-campaign/baselines/gpt2_clean.json",
+        "research/enwik8-10x-campaign/baselines/gpt2_strong_bf16.json"
+      ]
+    },
+    {
+      "id": "C2_std_hybrid_confirmation",
+      "status": "verified",
+      "statement": "Standard Hybrid (3.29M params) achieves 36.91x +/- 11.28x conservative (44.51x interpolated) wall-clock speedup over Clean GPT-2 (180.1s -> 3.52-7.63s), 40.99x over Minimalist Baseline, 34.02x fewer training tokens, 2.0147 +/- 0.0119 val BPB, and 1.9812 +/- 0.0095 sealed test BPB across 3 independent seeds.",
+      "sources": [
+        "research/enwik8-10x-campaign/confirmation_summary.json",
+        "research/enwik8-10x-campaign/trials/C044_std_hybrid_finalist_s1337/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C045_std_hybrid_finalist_s2026/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C046_std_hybrid_finalist_s4242/raw_results.json"
+      ]
+    },
+    {
+      "id": "C3_looped_recurrent_confirmation",
+      "status": "verified",
+      "statement": "Looped Recurrent-Depth Transformer (2.50M params, Prelude 1L + Shared Core 1L x 4 + Coda 1L = 6 effective layers) achieves 31.83x +/- 5.68x conservative (36.55x interpolated) wall-clock speedup over Clean GPT-2 (180.1s -> 5.02-7.56s), 35.89x over Minimalist Baseline, 37.53x fewer training tokens, 1.9586 +/- 0.0325 val BPB, and 1.9235 +/- 0.0320 sealed test BPB (best 1.8963, 95% CI [1.871, 1.922]) across 3 independent seeds.",
+      "sources": [
+        "research/enwik8-10x-campaign/confirmation_summary.json",
+        "research/enwik8-10x-campaign/trials/C047_looped_plc_finalist_s1337/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C048_looped_plc_finalist_s2026/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C049_looped_plc_finalist_s4242/raw_results.json"
+      ]
+    },
+    {
+      "id": "C4_tinystories_transfer",
+      "status": "verified",
+      "statement": "Under zero-tuning transfer to TinyStories (60s budget), Looped Recurrent-Depth (2.50M params) crosses Clean GPT-2's 60.4s val BPB (3.3208) in 2.019s (29.72x conservative speedup, 20.15x fewer tokens) and reaches 1.4273 sealed test BPB (95% CI [1.412, 1.442], ppl 2.69) vs Clean GPT-2's 3.3331 sealed test BPB (ppl 10.08).",
+      "sources": [
+        "research/enwik8-10x-campaign/tinystories_transfer.json",
+        "data/tinystories/splits_manifest.json"
+      ]
+    },
+    {
+      "id": "C5_negative_and_ablation_findings",
+      "status": "verified",
+      "statement": "Controlled ablations established: (a) FP16 underflows under high LR (3.2349 vs 2.0861 BPB in bf16); (b) split compilation fixes a 6.7x looped-Muon fusion slowdown; (c) fixed L=4 beats progressive loop unrolling 1->2->4 by 2.5x on wall-clock (44.89x vs 17.86x); (d) explicit 4-slice elementwise depthwise conv matches grouped Metal conv1d throughput (32.7k vs 32.9k tok/s, both crossing Clean GPT-2 in 3.02s).",
+      "sources": [
+        "research/enwik8-10x-campaign/sim_memory.json",
+        "research/enwik8-10x-campaign/trials/T027_std_d256_4L_muon_curr/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T028_std_d256_4L_fp16/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T029_looped_d256_1x4_curr/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T034_std_d256_4L_fusedconv_silu/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T038_looped_d256_1x4_splitopt/raw_results.json",
+        "research/enwik8-10x-campaign/trials/T041_looped_d256_1x4_fixedL/raw_results.json"
+      ]
+    },
+    {
+      "id": "C6_long_horizon_apertus_1800s",
+      "status": "verified",
+      "statement": "Over 1,800s (30-min) enwik8 runs (D/N up to 38.9x), AutoLoom Standard Hybrid (3.29M, 113.6M tok) reaches 1.5117 val / 1.4762 sealed test BPB (PPL 2.78, 11.99x speedup & 12.65x fewer tokens vs 2.89M Apertus-Style Dense at 1.9504 val / 1.9137 test BPB), AutoLoom Looped (2.50M, 76.9M tok) reaches 1.5428 val / 1.5016 sealed test BPB (PPL 2.83, 10.00x speedup & 14.91x fewer tokens vs Apertus-Style), both beating 30-min 10.94M Clean GPT-2 (1.6739 val / 1.6366 sealed test BPB). An independent 180s WSD-cooled Standard Hybrid run reaches 1.7254 val / 1.6828 sealed test BPB in 11.24M tokens.",
+      "sources": [
+        "research/enwik8-10x-campaign/long_horizon_1800s/long_horizon_summary.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH01_gpt2_clean_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH02_apertus_dense_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH03_std_hybrid_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH04_looped_plc_1800s.json",
+        "research/enwik8-10x-campaign/long_horizon_1800s/LH05_std_hybrid_180s_cooled.json"
+      ]
+    },
+    {
+      "id": "C7_harness_v3_bpe4096_generalization",
+      "status": "verified",
+      "statement": "AutoLoom Harness v3 (100% lossless train-only Byte-Level BPE-4096 trained in 1.261s + wsd_1sqrt + Muon mom warmup + ns_steps=2 + async Metal pipelining) beats 30-min (1,800s) 10.94M Clean GPT-2 (1.6739 val / 1.6366 sealed test) across all 6/6 3-seed confirmation runs in 180s: Standard Hybrid (5.25M) achieves 13.99x (13.85x incl. tokenizer, 2.77x fewer raw bytes) and 1.5059 +/- 0.0132 sealed test BPB; Looped Recurrent-Depth (4.46M) achieves 11.99x (11.89x incl. tokenizer, 4.36x fewer raw bytes) and 1.5850 +/- 0.0099 sealed test BPB. At 1,800s (218.5M raw bytes), Harness v3 Standard Hybrid reaches 1.3755 val / 1.3452 sealed test BPB (95% CI [1.300, 1.368], PPL 2.54) and 11.99x speedup vs 30-min Clean GPT-2.",
+      "sources": [
+        "data/bpe4096_manifest.json",
+        "research/enwik8-10x-campaign/harness_v3_bpe4096/v3_180s_confirmation_summary.json",
+        "research/enwik8-10x-campaign/harness_v3_bpe4096/v3_std_hybrid_bpe4096_1800s.json"
+      ]
+    },
+    {
+      "id": "C8_scale_3600s_enwik8",
+      "status": "verified",
+      "statement": "Scaled to 3,600s (1 hour per model, BPE-4096) on enwik8, AutoLoom Standard Hybrid (6L/384d, 13.78M params, 227.65M raw bytes) achieves 1.3087 val / 1.2838 sealed test BPB (95% CI [1.242, 1.306], PPL 2.43), while AutoLoom Looped (1+1x4+1 / 384d, 8.46M params, 38.6% fewer parameters, 226.04M raw bytes) matches and slightly edges it at 1.3138 val / 1.2836 sealed test BPB (95% CI [1.240, 1.305], PPL 2.43).",
+      "sources": [
+        "research/enwik8-10x-campaign/scale_3600s/scale_3600s_summary.json",
+        "research/enwik8-10x-campaign/scale_3600s/v3_scaled_std_6L384_bpe4096_3600s.json",
+        "research/enwik8-10x-campaign/scale_3600s/v3_scaled_looped_d384_1x4_bpe4096_3600s.json"
+      ]
+    },
+    {
+      "id": "C9_hf_tinystories3m_beat",
+      "status": "verified",
+      "statement": "Evaluated on 512 deterministic official roneneldan/TinyStories validation stories (64-1,500 UTF-8 bytes, exact BPB), roneneldan/TinyStories-3M (8.28M total params, 1.85M non-emb, V=50,257) scores 0.6066 BPB (95% CI [0.593, 0.616]). Trained strictly on the disjoint official train split (first 300k stories, lossless BPE-4096) for 2,400s on M1 Pro, AutoLoom Standard Hybrid (6L/256d, 6.83M total params, 17.5% smaller) achieves 0.6050 BPB (95% CI [0.591, 0.614], BEAT=True), while AutoLoom Looped (4.46M total params, 46.1% smaller) reaches 0.6197 BPB.",
+      "sources": [
+        "research/hf-benchmarks/tinystories-3m/summary_v4.json",
+        "research/hf-benchmarks/tinystories-3m/hf_tinystories_3m_eval.json"
+      ]
+    },
+    {
+      "id": "C10_hf_babylm_blimp_beat",
+      "status": "verified",
+      "statement": "Under BabyLM Strict-Small (trained exclusively on BabyLM-community/BabyLM-2026-Strict-Small, 10,000,000 words, lossless BPE-8192) and evaluated on 67 BLiMP subtasks (200 pairs/task = 13,400 minimal pairs), public BabyLM-community/babylm-baseline-10m-gpt2 (98.43M params) achieves 63.14% macro accuracy. Trained for 2,400s (39.8M tokens, 2.31 epochs) on M1 Pro, AutoLoom Looped (1+1x4+1 / 384d, 11.61M params, 8.5x smaller) achieves 63.52% macro accuracy (+0.38 pp, BEAT=True), outperforming both HF GPT-2 and AutoLoom Standard Hybrid (16.93M params, 62.31%).",
+      "sources": [
+        "research/hf-benchmarks/babylm-strict-small/summary_v4.json",
+        "research/hf-benchmarks/babylm-strict-small/hf_babylm_10m_gpt2_blimp.json"
+      ]
+    },
+    {
+      "id": "C11_hf_extended_scaling_push",
+      "status": "verified",
+      "statement": "Extended AutoLoom evolution on public HF benchmarks on Apple M1 Pro: (a) on 512 official TinyStories validation stories, AutoLoom Wide Hybrid 4L/512d (20.99M params, V=8,192, eff_bs=64 via 2x grad accum, cosine, 16,200.7s, 329.0M tokens, all anti-cheat guards passed) reaches 0.5035 BPB (95% CI [0.491, 0.513], PPL 1.42), cutting BPB by 17.00% (-0.1031 BPB) vs roneneldan/TinyStories-3M (0.6066 BPB); (b) on BabyLM Strict-Small (10M words, 67 BLiMP subtasks / 13,400 pairs), AutoLoom 6L/256d 30%-masked MLM (9.02M params, 10.9x smaller than HF GPT-2, 35.6 epochs in 12,600.1s) reaches 65.41% macro accuracy (+2.27 pp), and an untuned 4-model diverse MLM+Causal ensemble (67.05M total params, 1.47x smaller than single 98.43M HF GPT-2) reaches 67.61% macro accuracy (+4.47 pp, +34.03% gain above random chance, +12.13% error reduction).",
+      "sources": [
+        "research/hf-benchmarks/tinystories-3m/summary_v8.json",
+        "research/hf-benchmarks/babylm-strict-small/v8_mlm_6L256_V8k_21ep_12600s.json",
+        "research/hf-benchmarks/babylm-strict-small/ensemble_v9_4model.json"
+      ]
+    },
+    {
+      "id": "C12_posttrain_tinystories_grpo",
+      "statement": "End-to-end from-scratch AutoLoom Pretrain->SFT->GRPO (6.83M, 17.5% smaller, 31 min) beats roneneldan/TinyStories-Instruct-3M (8.28M) by +87.9% relative on exact verifiable all-words accuracy (62.0% vs 33.0%) and +20.7% on per-word recall (83.7% vs 69.3%), while improving response BPB (0.4951 vs 0.5023)",
+      "status": "verified",
+      "sources": [
+        "research/posttrain-benchmarks/hf_posttrain_baselines.json",
+        "research/posttrain-benchmarks/tinystories_instruct/summary_track1.json"
+      ]
+    },
+    {
+      "id": "C13_posttrain_ultrafeedback_simpo",
+      "statement": "End-to-end from-scratch AutoLoom BabyLM Looped (17.90M, 7.5x smaller) aligned with reference-free Label-Smoothed SimPO + EMA beats SmolLM2-135M-Instruct (134.5M) on 500 sealed UltraFeedback test_prefs (63.20% vs 53.20%, +10.00 pp, +18.80% rel., +21.37% error reduction) at 11.8x-17.3x higher pairs/s than SmolLM2-135M PyTorch MPS DPO (and 1.21x over iso-size 23.3M PyTorch MPS DPO)",
+      "status": "verified",
+      "sources": [
+        "research/posttrain-benchmarks/hf_posttrain_baselines.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2_v3.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2_v4.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2_v5.json",
+        "research/posttrain-benchmarks/ultrafeedback/summary_track2_v6.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tokenizer_file": "data/enwik8_bpe4096.json",
+  "tokenizer_sha256": "2f0efe14b722d27a8d383fcd5eff1528a1b9733e752afd40a7f0b60f3c51a49a",
+  "train_seconds": 1.261,
+  "trained_on": "data/enwik8_train.bin[0:15000000] ONLY",
+  "vocab_size": 4096,
+  "exact_lossless_val": true,
+  "exact_lossless_test": true,
+  "train_tokens": 31289506,
+  "val_tokens": 1729366,
+  "test_tokens": 1758231,
+  "val_bytes_per_token": 2.891233,
+  "test_bytes_per_token": 2.843767
+}

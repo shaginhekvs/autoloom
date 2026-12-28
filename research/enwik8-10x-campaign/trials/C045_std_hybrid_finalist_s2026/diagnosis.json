@@ -1,0 +1,9 @@
+{
+  "trial_id": "C045_std_hybrid_finalist_s2026",
+  "family": "crossover-evolution",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.026325660699513, speedup_vs_gpt2=23.6x (interp 35.44x), speedup_vs_tinytrans=35.83x, tok/s=25911.0, params=3285002",
+  "suspected_cause": "Finalist 1 (Standard Hybrid): 4L/256d + fast slice-conv SiLU + ReLU^2 + QK-Norm + ValueRes + x0 + U-Net + untied lm_head + Muon(ns=3) + WSD + SeqCurr."
+}

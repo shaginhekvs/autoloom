@@ -1,0 +1,8 @@
+{
+  "tokenizer_path": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/data/tinystories_hf/ts_bpe4096.json",
+  "tokenizer_sha256": "0b5943aad852886553a7728f1f297346b4081dd90e04c349c8ff52f04e616aad",
+  "train_seconds": 0.57,
+  "vocab_size": 4096,
+  "train_tokens": 19915732,
+  "exact_lossless_val_512": true
+}

@@ -1,0 +1,11 @@
+{
+  "backend": "PyTorch MPS fp32 SFT (6L/256d)",
+  "params": 6934528,
+  "batch_size": 16,
+  "seq_len": 384,
+  "elapsed_s": 120.03,
+  "steps": 895,
+  "examples_seen": 14320,
+  "examples_per_sec": 119.3,
+  "tokens_per_sec": 45691.5
+}

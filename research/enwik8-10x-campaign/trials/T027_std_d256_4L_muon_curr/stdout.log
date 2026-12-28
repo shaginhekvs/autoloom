@@ -1,0 +1,14 @@
+[T027_std_d256_4L_muon_curr] arch=standard params=3,547,146 step0_bpb=8.0159 init_ok=True causal_ok=True
+[T027_std_d256_4L_muon_curr] t=   2.0s step=    2 sl=128 L=None tok=    4,096 val_bpb=7.6145 tok/s=1,998
+[T027_std_d256_4L_muon_curr] t=   3.0s step=   26 sl=128 L=None tok=   53,248 val_bpb=3.5073 tok/s=17,559
+[T027_std_d256_4L_muon_curr] t=   5.0s step=   75 sl=128 L=None tok=  153,600 val_bpb=2.9589 tok/s=30,713
+[T027_std_d256_4L_muon_curr] t=   7.7s step=  130 sl=256 L=None tok=  268,288 val_bpb=2.8047 tok/s=34,712
+[T027_std_d256_4L_muon_curr] t=  10.0s step=  164 sl=256 L=None tok=  407,552 val_bpb=2.6341 tok/s=40,687
+[T027_std_d256_4L_muon_curr] t=  12.6s step=  202 sl=256 L=None tok=  563,200 val_bpb=2.5931 tok/s=44,770
+[T027_std_d256_4L_muon_curr] t=  15.1s step=  239 sl=256 L=None tok=  714,752 val_bpb=2.5248 tok/s=47,439
+[T027_std_d256_4L_muon_curr] t=  18.0s step=  283 sl=256 L=None tok=  894,976 val_bpb=2.4847 tok/s=49,663
+[T027_std_d256_4L_muon_curr] t=  25.0s step=  336 sl=512 L=None tok=1,329,152 val_bpb=2.3429 tok/s=53,065
+[T027_std_d256_4L_muon_curr] t=  35.1s step=  412 sl=512 L=None tok=1,951,744 val_bpb=2.3099 tok/s=55,616
+[T027_std_d256_4L_muon_curr] t=  45.0s step=  487 sl=512 L=None tok=2,566,144 val_bpb=2.2560 tok/s=56,988
+[T027_std_d256_4L_muon_curr] t=  62.0s step=  594 sl=512 L=None tok=3,442,688 val_bpb=2.0861 tok/s=55,539
+[T027_std_d256_4L_muon_curr] FINAL feasible=True val_bpb=2.0861 speedup_vs_gpt2=36.0x (interp=53.63x) speedup_vs_tinytrans=59.38x

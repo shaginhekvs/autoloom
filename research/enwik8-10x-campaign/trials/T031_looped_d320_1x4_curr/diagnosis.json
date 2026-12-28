@@ -1,0 +1,9 @@
+{
+  "trial_id": "T031_looped_d320_1x4_curr",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.5976133288349956, speedup_vs_gpt2=17.73x (interp 20.95x), speedup_vs_tinytrans=35.02x, tok/s=8738.9, params=3960076",
+  "suspected_cause": "Extra width (d=320) improves final 60s enwik8 BPB while looped weight-sharing keeps parameters compact."
+}

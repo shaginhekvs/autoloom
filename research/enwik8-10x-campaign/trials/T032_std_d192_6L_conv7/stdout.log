@@ -1,0 +1,14 @@
+[T032_std_d192_6L_conv7] arch=standard params=2,986,191 step0_bpb=8.0132 init_ok=True causal_ok=True
+[T032_std_d192_6L_conv7] t=   2.4s step=    2 sl=128 L=None tok=    4,096 val_bpb=7.6365 tok/s=1,672
+[T032_std_d192_6L_conv7] t=   3.1s step=    7 sl=128 L=None tok=   14,336 val_bpb=4.4875 tok/s=4,668
+[T032_std_d192_6L_conv7] t=   5.0s step=   21 sl=128 L=None tok=   43,008 val_bpb=3.7596 tok/s=8,567
+[T032_std_d192_6L_conv7] t=   7.6s step=   51 sl=256 L=None tok=  108,544 val_bpb=3.2137 tok/s=14,362
+[T032_std_d192_6L_conv7] t=  10.1s step=   62 sl=256 L=None tok=  153,600 val_bpb=3.0603 tok/s=15,270
+[T032_std_d192_6L_conv7] t=  12.6s step=   78 sl=256 L=None tok=  219,136 val_bpb=2.9068 tok/s=17,366
+[T032_std_d192_6L_conv7] t=  15.1s step=   94 sl=256 L=None tok=  284,672 val_bpb=2.8266 tok/s=18,809
+[T032_std_d192_6L_conv7] t=  18.1s step=  115 sl=256 L=None tok=  370,688 val_bpb=2.7694 tok/s=20,424
+[T032_std_d192_6L_conv7] t=  25.2s step=  133 sl=512 L=None tok=  518,144 val_bpb=2.6631 tok/s=20,601
+[T032_std_d192_6L_conv7] t=  35.1s step=  159 sl=512 L=None tok=  731,136 val_bpb=2.5675 tok/s=20,854
+[T032_std_d192_6L_conv7] t=  45.2s step=  183 sl=512 L=None tok=  927,744 val_bpb=2.5099 tok/s=20,507
+[T032_std_d192_6L_conv7] t=  60.0s step=  222 sl=512 L=None tok=1,247,232 val_bpb=2.3664 tok/s=20,779
+[T032_std_d192_6L_conv7] FINAL feasible=True val_bpb=2.3664 speedup_vs_gpt2=23.82x (interp=27.22x) speedup_vs_tinytrans=23.82x

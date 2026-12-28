@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoLoom — Self-Evolving Pretraining &amp; Post-Training Harness for Small Language Models</title>
+<link rel="icon" type="image/svg+xml" href="assets/autoloom-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-soft: #F8FAFC;
+    --border: #E2E8F0;
+    --border-hover: #0E6A70;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --text-subtle: #64748B;
+    --teal: #0E6A70;
+    --blue: #1D4ED8;
+    --cyan: #0EA5E9;
+    --green: #059669;
+    --grad: linear-gradient(135deg, #0E6A70 0%, #1D4ED8 54%, #0EA5E9 100%);
+    --code-bg: #0B1120;
+    --code-header: #111827;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .hero-wrap {
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 50% -10%, rgba(14, 106, 112, 0.14), rgba(14, 165, 233, 0.06) 52%, transparent 78%),
+      radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto; padding: 0.72rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0;
+    font-weight: 800; font-size: 1.12rem; color: var(--text); letter-spacing: -0.025em;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14); }
+  .nav-links { display: flex; align-items: center; gap: 1.35rem; font-size: 0.89rem; font-weight: 500; }
+  .nav-links a { color: var(--text-muted); transition: color 0.15s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-right { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+  .nav-cta {
+    background: var(--text); color: #FFFFFF !important; font-weight: 600 !important;
+    padding: 0.46rem 0.9rem; border-radius: 8px; font-size: 0.84rem; white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--teal); text-decoration: none; }
+  .menu-btn {
+    display: none; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid var(--border); background: #FFFFFF; color: var(--text);
+    font-size: 1.15rem; cursor: pointer; line-height: 1;
+  }
+  .mobile-drawer {
+    display: none; flex-direction: column; gap: 0.25rem;
+    padding: 0.6rem 1.25rem 1rem; background: #FFFFFF;
+    border-top: 1px solid var(--border);
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer a {
+    color: var(--text); font-weight: 500; font-size: 0.95rem;
+    padding: 0.5rem 0.4rem; border-radius: 6px;
+  }
+  .mobile-drawer a:hover { background: var(--bg-soft); text-decoration: none; }
+
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+    .menu-btn { display: inline-flex; }
+  }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+  .hero {
+    padding: 3.8rem 0 3.6rem;
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 2.4rem; align-items: center;
+  }
+  @media (max-width: 940px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 2.2rem 0 2.6rem; gap: 1.8rem; }
+  }
+  h1 {
+    font-size: clamp(2rem, 4.1vw, 3.25rem);
+    line-height: 1.09; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 1rem; color: var(--text);
+  }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.02rem; color: var(--text-muted); margin: 0 0 1.55rem; max-width: 560px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+  .btn-primary {
+    background: var(--grad); color: #FFFFFF; font-weight: 600; padding: 0.72rem 1.35rem;
+    border-radius: 10px; font-size: 0.92rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    box-shadow: 0 8px 24px rgba(14, 106, 112, 0.26); transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(14, 106, 112, 0.34); text-decoration: none; }
+  .btn-secondary {
+    background: #FFFFFF; color: var(--text); font-weight: 600; padding: 0.72rem 1.2rem;
+    border-radius: 10px; font-size: 0.92rem; border: 1px solid #CBD5E1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); background: #F8FAFC; text-decoration: none; }
+  @media (max-width: 520px) {
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-secondary { width: 100%; }
+  }
+
+  .code-window {
+    width: 100%; min-width: 0;
+    background: var(--code-bg); border: 1px solid #1E293B; border-radius: 14px;
+    overflow: hidden; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+  }
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.55rem 0.75rem; background: var(--code-header); border-bottom: 1px solid #1E293B;
+    gap: 0.5rem;
+  }
+  .code-tabs {
+    display: flex; gap: 0.25rem; flex-wrap: nowrap; overflow-x: auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0;
+  }
+  .code-tabs::-webkit-scrollbar { display: none; }
+  .code-tab {
+    background: transparent; border: 1px solid transparent; color: #94A3B8;
+    font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600;
+    padding: 0.28rem 0.58rem; border-radius: 6px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .code-tab.active { background: rgba(14, 165, 233, 0.2); color: #E0F2FE; border-color: rgba(56, 189, 248, 0.45); }
+  .copy-btn {
+    background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #CBD5E1; font-size: 0.72rem; font-weight: 600; padding: 0.26rem 0.55rem;
+    border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; flex-shrink: 0;
+  }
+  .copy-btn:hover { background: rgba(148, 163, 184, 0.22); color: #FFFFFF; }
+  .code-body {
+    margin: 0; padding: 1.05rem 1.15rem; overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; line-height: 1.62; color: #E2E8F0;
+    min-height: 265px;
+  }
+  .kw { color: #C084FC; }
+  .str { color: #34D399; }
+  .cmt { color: #64748B; }
+  .fn { color: #38BDF8; }
+  .num { color: #FBBF24; }
+
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; padding: 2.2rem 0 0.8rem;
+  }
+  @media (max-width: 960px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .kpi-strip { grid-template-columns: minmax(0, 1fr); } }
+  .kpi-card {
+    background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.05rem 1rem;
+  }
+  .kpi-val {
+    font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .kpi-lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.4; }
+
+  section.block { padding: 3.2rem 0; }
+  section.soft-band { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { text-align: center; max-width: 760px; margin: 0 auto 2.1rem; }
+  .sec-eyebrow {
+    display: inline-block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--teal); font-weight: 700; margin-bottom: 0.4rem;
+  }
+  h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -0.03em; margin: 0 0 0.6rem; font-weight: 800; color: var(--text); }
+  .sec-sub { color: var(--text-muted); margin: 0; font-size: 0.98rem; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  @media (max-width: 860px) { .steps-grid { grid-template-columns: minmax(0, 1fr); } }
+  .step-card {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem;
+  }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 700;
+    color: var(--teal); background: #ECFEFF; border: 1px solid #A5F3FC;
+    display: inline-block; padding: 0.18rem 0.52rem; border-radius: 6px; margin-bottom: 0.75rem;
+  }
+  .step-card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; }
+  .step-card p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  @media (max-width: 900px) { .bento { grid-template-columns: minmax(0, 1fr); } }
+  .card {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.35rem; transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+  }
+  .card:hover { border-color: var(--border-hover); box-shadow: 0 10px 30px rgba(14, 106, 112, 0.08); transform: translateY(-2px); }
+  .card-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 0.18rem 0.52rem; border-radius: 6px;
+    background: #ECFEFF; color: #0E6A70; margin-bottom: 0.7rem;
+  }
+  .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .card p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+  .card code, .step-card code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.84em;
+    background: #F1F5F9; padding: 0.1em 0.35em; border-radius: 4px; color: #1E293B;
+  }
+
+  .gallery-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+  .g-tab {
+    background: #FFFFFF; border: 1px solid var(--border); color: var(--text-muted);
+    padding: 0.46rem 0.85rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all 0.15s;
+  }
+  .g-tab:hover { border-color: #94A3B8; color: var(--text); }
+  .g-tab.active { background: var(--text); border-color: var(--text); color: #FFFFFF; }
+  .gallery-frame {
+    background: #FFFFFF; border-radius: 14px; padding: 1rem;
+    border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    margin-bottom: 0.85rem; text-align: center;
+  }
+  .gallery-frame img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+  .gallery-cap { color: var(--text-muted); font-size: 0.9rem; text-align: center; max-width: 860px; margin: 0 auto; }
+
+  .docs-shell {
+    display: grid; grid-template-columns: 245px minmax(0, 1fr);
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06); min-height: 480px;
+  }
+  .docs-nav { background: #F8FAFC; border-right: 1px solid var(--border); padding: 1.15rem 0.8rem; }
+  .docs-nav-title {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-subtle);
+    font-weight: 700; padding: 0 0.65rem 0.45rem;
+  }
+  .docs-nav-list { display: flex; flex-direction: column; gap: 0.2rem; }
+  .doc-btn {
+    width: 100%; text-align: left; background: transparent; border: none;
+    color: var(--text-muted); padding: 0.52rem 0.72rem; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 0.86rem; font-weight: 500;
+    cursor: pointer; transition: background 0.12s; white-space: nowrap;
+  }
+  .doc-btn:hover { background: #E2E8F0; color: var(--text); }
+  .doc-btn.active { background: #ECFEFF; color: var(--teal); font-weight: 700; }
+  .docs-content { padding: 1.75rem 2rem; overflow-x: auto; min-width: 0; }
+  @media (max-width: 820px) {
+    .docs-shell { grid-template-columns: minmax(0, 1fr); }
+    .docs-nav { border-right: none; border-bottom: 1px solid var(--border); padding: 0.75rem; }
+    .docs-nav-title { display: none; }
+    .docs-nav-list { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 0.35rem; }
+    .docs-nav-list::-webkit-scrollbar { display: none; }
+    .doc-btn { width: auto; flex-shrink: 0; padding: 0.45rem 0.75rem; font-size: 0.82rem; border: 1px solid var(--border); background: #FFFFFF; }
+    .doc-btn.active { border-color: #A5F3FC; }
+    .docs-content { padding: 1.25rem 1.15rem; }
+  }
+  .docs-content h3 { margin-top: 0; font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; }
+  .docs-content h4 { font-size: 1rem; color: var(--teal); margin: 1.15rem 0 0.35rem; }
+  .docs-content p, .docs-content li { color: #334155; font-size: 0.92rem; }
+  .docs-content code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.84em;
+    background: #F1F5F9; padding: 0.12em 0.35em; border-radius: 4px; color: #0F172A;
+  }
+  .docs-content pre {
+    background: #0B1120; border: 1px solid #1E293B; border-radius: 10px;
+    padding: 0.9rem 1rem; overflow-x: auto;
+  }
+  .docs-content pre code { background: none; padding: 0; font-size: 0.78rem; color: #E2E8F0; }
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.bench-table { width: 100%; border-collapse: collapse; margin: 0.9rem 0; font-size: 0.84rem; min-width: 580px; }
+  table.bench-table th, table.bench-table td { border: 1px solid var(--border); padding: 0.5rem 0.7rem; text-align: left; }
+  table.bench-table th { background: #F1F5F9; font-weight: 700; }
+
+  footer {
+    border-top: 1px solid var(--border); background: var(--bg-soft);
+    padding: 2rem 0; color: var(--text-subtle); font-size: 0.86rem;
+  }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <img src="assets/autoloom-logo.svg" alt="AutoLoom Logo">
+      <span>AutoLoom</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#docs">Docs &amp; Guide</a>
+      <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/AutoLoom_Pretraining_SLM_Paper.pdf" target="_blank">Paper (PDF)</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-cta" href="https://github.com/shaginhekvs/autoloom" target="_blank">GitHub →</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#docs">Docs &amp; Guide</a>
+    <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/AutoLoom_Pretraining_SLM_Paper.pdf" target="_blank">Paper (PDF)</a>
+  </div>
+</nav>
+
+<div class="hero-wrap">
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1><span class="grad-text">Self-Evolving</span> Pretraining &amp; Post-Training for Order-of-Magnitude Faster SLMs.</h1>
+        <p class="hero-sub">
+          <strong>AutoLoom</strong> co-evolves recurrent-depth architectures, Newton-Schulz Muon optimization, lossless BPE representations, and end-to-end post-training (<strong>SFT, Reference-Free SimPO, and Verifiable GRPO</strong>) on a single consumer laptop&mdash;guarded by an immutable anti-cheat evaluator with <strong>zero external pretrained weights</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#docs">Get Started →</a>
+          <a class="btn-secondary" href="https://github.com/shaginhekvs/autoloom/blob/main/paper/AutoLoom_Pretraining_SLM_Paper.pdf" target="_blank">Read Research Paper</a>
+          <a class="btn-secondary" href="#benchmarks">Explore Benchmarks</a>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="code-header">
+          <div class="code-tabs">
+            <button class="code-tab active" data-tab="looped">Looped Arch</button>
+            <button class="code-tab" data-tab="sim">SIM Harness</button>
+            <button class="code-tab" data-tab="posttrain">Post-Training</button>
+            <button class="code-tab" data-tab="quickstart">Quickstart</button>
+          </div>
+          <button class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+        <pre class="code-body" id="codeDisplay"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-val">31.8×–36.9×</div>
+      <div class="kpi-lbl">Verified wall-clock speedup on <code>enwik8</code> (180.1 s → 3.5–7.6 s) with 34.0×–37.5× fewer training tokens</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">1.2836 BPB</div>
+      <div class="kpi-lbl">1-hour sealed <code>enwik8</code> test BPB (PPL 2.43) with an 8.46M Looped model matching 13.78M Standard (−38.6% params)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">−17.0% BPB</div>
+      <div class="kpi-lbl">From-scratch AutoLoom beats <code>TinyStories-3M</code> (0.5035 vs. 0.6066 BPB, PPL 1.42) &amp; beats it w/ 17.5% fewer params</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">67.61% BLiMP</div>
+      <div class="kpi-lbl">Beats 98.4M <code>babylm-baseline-10m-gpt2</code> (+4.47 pp, +34.0% above chance) using 1.47× fewer params (65.41% at 9.02M)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">+87.9% / 17.3×</div>
+      <div class="kpi-lbl">End-to-end from-scratch GRPO beats <code>TinyStories-Instruct-3M</code> (62% vs. 33%); LS-SimPO beats <code>SmolLM2-135M-Instruct</code> (63.2% vs. 53.2%)</div>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="how-it-works">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">How It Works</span>
+      <h2>Co-Evolving Architecture, Optimization, and Post-Training Under Hard Anti-Cheat Guards</h2>
+      <p class="sec-sub">Named <em>AutoLoom</em> for weaving recurrent architectural loops, optimization dynamics, and systems kernels together under a self-improving memory.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01 · Immutable Anti-Cheat Evaluator</span>
+        <h3>Tokenizer-Invariant BPB &amp; Causality Checks</h3>
+        <p>Every candidate passes step-0 random-initialization provenance (blocking weight smuggling), pre- and post-training causal perturbation checks (<code>max |Δz| = 0.0</code> on prefix), and sealed holdout isolation scored in exact Bits-Per-Byte (BPB).</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02 · SIM-Guided Co-Evolution</span>
+        <h3>Mechanism-Grouped Memory &amp; Recurrent Depth</h3>
+        <p>Self-Improvement Memory (SIM) routes single-factor ablations and multi-parent crossovers, discovering the <code>Prelude → Shared Core × 4 → Coda</code> Looped Transformer paired with Newton-Schulz Muon, WSD scheduling, and split compilation.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03 · End-to-End Post-Training</span>
+        <h3>From-Scratch Base → SFT → SimPO &amp; GRPO</h3>
+        <p>Starting strictly from our own from-scratch AutoLoom base checkpoints, assistant-only SFT, reference-free Label-Smoothed SimPO (eliminating the frozen reference pass), and critic-free Verifiable GRPO outperform 1.2×–7.5× larger public HF instruct models.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block soft-band" id="architecture">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Architecture &amp; Discoveries</span>
+      <h2>Compounding Co-Design Across Four Systems-ML Layers</h2>
+      <p class="sec-sub">Every component was isolated via controlled ablations and confirmed across multi-seed and public Hugging Face benchmarks.</p>
+    </div>
+    <div class="bento">
+      <div class="card">
+        <span class="card-tag">Recurrent Depth</span>
+        <h3>Prelude–Core–Coda Looped Transformer</h3>
+        <p>Reusing a single shared core 4 times realizes 6 effective layers in 2.50M byte-level params (8.46M at <code>d=384</code>), stabilized with learnable prelude input injection <code>α_r</code>, per-loop step embeddings <code>e_r</code>, and first-layer value residuals.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Inductive Bias</span>
+        <h3>Causal Conv1d, QK-Norm &amp; Untied Head</h3>
+        <p>Elementwise shift-and-multiply depthwise <code>Conv1d(k=4)</code> captures local n-grams in <code>O(T)</code>, QK-Norm + logit softcapping stabilize high-LR Muon updates, and untying the output head eliminates <code>1/√d</code> gradient shrinkage (−1.55 BPB).</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Optimization</span>
+        <h3>Newton-Schulz Muon + WSD Curricula</h3>
+        <p>2–3 step quintic Newton-Schulz orthogonalization on 2D hidden matrices paired with AdamW on embeddings/norms, Warmup–Stable–Decay (<code>1−√p</code>), sequence-length curricula (<code>128→256→512</code>), and 16 GB RAM-safe synchronous <code>mx.eval</code>.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Apple Silicon MLX</span>
+        <h3>Split Compilation for Looped + Muon</h3>
+        <p>Compiling forward+backward while running Muon eagerly eliminates a 6.7× fused-graph slowdown on weight-shared loops, sustaining 10×–14× speedups even over 30-minute Apertus-style and Clean GPT-2 runs.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Preference Alignment</span>
+        <h3>Reference-Free Label-Smoothed SimPO</h3>
+        <p>Replaces DPO's frozen reference model with a single batched pass over <code>[chosen; rejected]</code> plus label smoothing (<code>ε=0.05</code>) and weight EMA (<code>0.995</code>), hitting 63.20% sealed <code>UltraFeedback</code> accuracy at 11.8×–17.3× <code>SmolLM2-135M</code> DPO throughput.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Verifiable RL</span>
+        <h3>Critic-Free GRPO / RLVR</h3>
+        <p>Samples <code>G=6</code> rollouts per prompt, optimizes exact deterministic word-inclusion + anti-repetition rewards with group-normalized advantages and an SFT anchor, jumping from 24% SFT to <strong>62.0%</strong> exact accuracy in 6 minutes (vs. 33.0% HF).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="benchmarks">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Verified Evidence</span>
+      <h2>Visual Benchmarks &amp; Architecture Diagrams</h2>
+      <p class="sec-sub">All 6 publication figures are generated directly from immutable JSON logs under <code>research/</code> and independently audited to 0 CRITICAL / 0 MAJOR parity findings.</p>
+    </div>
+    <div class="gallery-tabs">
+      <button class="g-tab active" data-fig="posttrain">Post-Training (SFT/SimPO/GRPO)</button>
+      <button class="g-tab" data-fig="hf">1h Scale &amp; HF Benchmarks</button>
+      <button class="g-tab" data-fig="arch">AutoLoom Architecture</button>
+      <button class="g-tab" data-fig="curves">enwik8 3-Seed Speedup</button>
+      <button class="g-tab" data-fig="ablation">Ablations &amp; TinyStories</button>
+      <button class="g-tab" data-fig="long">30-Min Apertus Horizon</button>
+    </div>
+    <div class="gallery-frame">
+      <img id="galleryImg" src="assets/fig6_posttrain_sft_rl.png" alt="AutoLoom benchmark figure">
+    </div>
+    <p class="gallery-cap" id="galleryCap"></p>
+  </div>
+</section>
+
+<section class="block soft-band" id="docs">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">First-Principles Guide &amp; Docs</span>
+      <h2>Explore, Reproduce, and Extend AutoLoom</h2>
+      <p class="sec-sub">Organized from first principles (frozen data &amp; BPB metrics) all the way to the self-evolving harness and end-to-end post-training scripts.</p>
+    </div>
+    <div class="docs-shell">
+      <div class="docs-nav">
+        <div class="docs-nav-title">Guides</div>
+        <div class="docs-nav-list">
+          <button class="doc-btn active" data-doc="quickstart">Getting Started</button>
+          <button class="doc-btn" data-doc="layers">6-Layer Repo Map</button>
+          <button class="doc-btn" data-doc="benchmarks">Full Benchmark Table</button>
+          <button class="doc-btn" data-doc="glossary">Core Concepts (BPB, SimPO, GRPO)</button>
+          <button class="doc-btn" data-doc="repro">Reproducing Everything</button>
+        </div>
+      </div>
+      <div class="docs-content" id="docContent"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>AutoLoom</strong> · MIT License · Copyright © 2026 Keshav Singh</div>
+    <div>
+      <a href="https://github.com/shaginhekvs/autoloom" target="_blank">GitHub</a> &middot;
+      <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/AutoLoom_Pretraining_SLM_Paper.pdf" target="_blank">Research Paper (15-Page PDF)</a> &middot;
+      <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/claims.json" target="_blank">Claim Provenance</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileDrawer = document.getElementById("mobileDrawer");
+menuBtn.addEventListener("click", () => {
+  const isOpen = mobileDrawer.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+mobileDrawer.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileDrawer.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+  });
+});
+
+const CODE_TABS = {
+  looped: `<span class="cmt"># 2.50M Looped Recurrent-Depth Transformer (1 + 1x4 + 1 = 6 eff. layers)</span>
+<span class="kw">from</span> candidates.mlx_architectures <span class="kw">import</span> ByteLM, ModelConfig
+
+cfg = <span class="fn">ModelConfig</span>(
+    arch_type=<span class="str">"looped"</span>, vocab_size=<span class="num">256</span>, d_model=<span class="num">256</span>, n_head=<span class="num">4</span>,
+    n_prelude=<span class="num">1</span>, n_loop_layers=<span class="num">1</span>, n_loops=<span class="num">4</span>, n_coda=<span class="num">1</span>,
+    loop_input_inject=<span class="kw">True</span>, loop_step_emb=<span class="kw">True</span>,
+    use_conv=<span class="kw">True</span>, conv_kernel=<span class="num">4</span>, qk_norm=<span class="kw">True</span>,
+    value_residual=<span class="kw">True</span>, x0_residual=<span class="kw">True</span>, tie_embeddings=<span class="kw">False</span>,
+)
+model = <span class="fn">ByteLM</span>(cfg)  <span class="cmt"># 1.9235 sealed enwik8 BPB (31.83x speedup, 37.53x fewer tokens)</span>`,
+
+  sim: `<span class="cmt"># Anti-cheat guarded trial with Self-Improvement Memory (SIM)</span>
+<span class="kw">from</span> evaluator.eval_frozen <span class="kw">import</span> verify_random_init, verify_causality
+
+<span class="cmt"># 1. Block pretrained weight smuggling (step-0 BPB in [7.5, 9.5])</span>
+<span class="kw">assert</span> <span class="fn">verify_random_init</span>(logits_fn, val_win)[<span class="str">"passed"</span>]
+
+<span class="cmt"># 2. Strict causality perturbation guard (pre- and post-training)</span>
+guard = <span class="fn">verify_causality</span>(logits_fn, val_win)
+<span class="kw">assert</span> guard[<span class="str">"prefix_max_abs_diff"</span>] &lt;= <span class="num">1e-3</span> <span class="kw">and</span> guard[<span class="str">"suffix_max_abs_diff"</span>] &gt; <span class="num">1e-6</span>`,
+
+  posttrain: `<span class="cmt"># End-to-End From-Scratch Post-Training (Zero External Weights)</span>
+<span class="cmt"># Track 1: 6.83M Pretrain -&gt; Assistant-Only SFT -&gt; Verifiable GRPO (31 min)</span>
+<span class="cmt">#   -&gt; 62.0% exact all-words vs HF TinyStories-Instruct-3M 33.0% (+87.9% rel)</span>
+<span class="cmt">#   -&gt; 0.4951 response BPB vs HF 0.5023 (better fluency, 0.096 4-gram rep)</span>
+
+<span class="cmt"># Track 2: 17.90M Looped BabyLM Base -&gt; Reference-Free LS-SimPO + EMA</span>
+margin = beta * (r_nll - c_nll) - gamma   <span class="cmt"># zero frozen reference model!</span>
+loss = (1 - eps) * softplus(-margin) + eps * softplus(margin)
+<span class="cmt">#   -&gt; 63.20% sealed UltraFeedback vs SmolLM2-135M-Instruct 53.20% (+10.0 pp)</span>
+<span class="cmt">#   -&gt; 11.8x-17.3x higher pairs/s than SmolLM2-135M PyTorch MPS DPO</span>`,
+
+  quickstart: `<span class="cmt"># Clone and run verified benchmarks on Apple Silicon (Python 3.12 + MLX)</span>
+git clone https://github.com/shaginhekvs/autoloom.git
+cd autoloom &amp;&amp; python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install mlx torch tokenizers datasets transformers numpy matplotlib
+
+python evaluator/prepare_data.py                <span class="cmt"># Frozen enwik8 splits</span>
+python harness/run_confirmation.py              <span class="cmt"># 3-seed 180s confirmation</span>
+python posttrain/evolve_tinystories_instruct_grpo.py <span class="cmt"># E2E SFT + GRPO</span>`
+};
+
+const FIGURES = {
+  posttrain: {
+    src: "assets/fig6_posttrain_sft_rl.png",
+    cap: "Figure 6: End-to-end AutoLoom post-training from our own from-scratch bases beats public HF instruct checkpoints on both TinyStoriesInstruct (62.0% vs. 33.0% exact all-words, +87.9% rel., 17.5% smaller) and UltraFeedback (63.2% vs. 53.2% sealed test, +21.4% error reduction, 7.5× smaller, at 11.8×–17.3× SmolLM2-135M PyTorch MPS DPO throughput)."
+  },
+  hf: {
+    src: "assets/fig5_scale_and_hf.png",
+    cap: "Figure 5: AutoLoom scales to 1-hour enwik8 runs (8.46M Looped matches 13.78M Standard at 1.2836 BPB, PPL 2.43), cuts TinyStories-3M BPB by 17.00% (0.5035 vs. 0.6066 BPB), and beats 98.43M BabyLM GPT-2 on BLiMP with a 10.9× smaller 9.02M MLM (65.41%) and 1.47× smaller 4-model ensemble (67.61%, +34.0% above chance)."
+  },
+  arch: {
+    src: "assets/fig1_architecture.png",
+    cap: "Figure 1: AutoLoom couples a mechanism-grouped Self-Improvement Memory (SIM) with a non-bypassable anti-cheat evaluator (Panel A) to evolve the 2.50M-parameter Prelude–Core–Coda Looped Recurrent-Depth Transformer (Panel B)."
+  },
+  curves: {
+    src: "assets/fig2_enwik8_curves.png",
+    cap: "Figure 2: Both AutoLoom finalists cross Clean GPT-2's 180.1 s quality (3.4169 BPB) in 3.5–7.6 s (31.8×–36.9× wall-clock speedup) while consuming 34.0×–37.5× fewer training bytes across 3 independent random seeds."
+  },
+  ablation: {
+    src: "assets/fig3_ablation_and_transfer.png",
+    cap: "Figure 3: Controlled 60 s ablations isolate untied lm_head (−1.55 BPB), Muon+WSD (−1.38 BPB), FP16 underflow, split compilation, and fixed vs. progressive loop depth (Panel A); zero-tuning transfer to TinyStories preserves 29.72× speedup and cuts sealed test perplexity from 10.08 to 2.69 (Panel B)."
+  },
+  long: {
+    src: "assets/fig4_long_horizon.png",
+    cap: "Figure 4: Extended 10× longer to 30-minute (1,800 s) Apertus-style runs (D/N > 30×), AutoLoom sustains 10×–12× same-backend speedup over an Apertus-Style Dense MLX baseline (GQA, xIELU, AdEMAMix, WSD) and reaches 1.3452 sealed test BPB (PPL 2.54) with Harness v3 lossless BPE-4096."
+  }
+};
+
+const DOCS = {
+  quickstart: `<h3>Getting Started</h3>
+    <p>AutoLoom runs serially on a single Apple Silicon laptop (tested on Apple M1 Pro, 16 GB unified RAM) using Python 3.12, MLX, and PyTorch.</p>
+    <h4>Install &amp; Prepare Frozen Splits</h4>
+    <pre><code>git clone https://github.com/shaginhekvs/autoloom.git
+cd autoloom
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install mlx torch tokenizers datasets transformers numpy matplotlib
+
+python evaluator/prepare_data.py        # Immutable enwik8 90M/5M/5M splits + SHA-256
+python baselines/run_gpt2_clean_baseline.py  # Pinned Clean GPT-2 baseline (180s)</code></pre>
+    <h4>Run Pretraining Confirmation &amp; End-to-End Post-Training</h4>
+    <pre><code>python harness/run_confirmation.py                     # 3-seed sealed enwik8 confirmation
+python posttrain/evolve_tinystories_instruct_grpo.py   # From-scratch Base -&gt; SFT -&gt; GRPO
+python posttrain/evolve_ultrafeedback_simpo_v3.py      # From-scratch Looped -&gt; LS-SimPO</code></pre>`,
+
+  layers: `<h3>6-Layer First-Principles Repository Map</h3>
+    <p>Read the repository from easiest foundational concepts up to the complete self-evolving system:</p>
+    <ul>
+      <li><strong>Layer 1 — Frozen Data &amp; Anti-Cheat Evaluator (<code>evaluator/</code>):</strong> <code>prepare_data.py</code> and <code>eval_frozen.py</code> enforce step-0 random-init provenance, pre/post causal perturbation checks, and sealed holdout isolation.</li>
+      <li><strong>Layer 2 — Pinned Baselines (<code>baselines/</code>):</strong> Clean 6-layer PyTorch MPS GPT-2 (10.94M), Minimalist Educational Transformer (1.31M), and BF16 Autocast control.</li>
+      <li><strong>Layer 3 — Models &amp; Optimizers (<code>candidates/</code>):</strong> <code>mlx_architectures.py</code> (Standard Hybrid + Looped Prelude–Core–Coda <code>ByteLM</code>), <code>mlx_optimizers.py</code> (<code>HybridMuonAdamW</code> + AdEMAMix), and <code>run_mlx_trial.py</code>.</li>
+      <li><strong>Layer 4 — Self-Evolving Harness (<code>harness/</code>):</strong> <code>sim_memory.py</code>, Stage 1–7 discovery/evolution scripts, 3-seed confirmation, 30-min Apertus runs, lossless BPE-4096 Harness v3, and 2-hour scaling.</li>
+      <li><strong>Layer 5 — Public HF Pretraining &amp; Post-Training (<code>benchmarks/</code>, <code>posttrain/</code>):</strong> Head-to-head runs vs. <code>TinyStories-3M</code>, <code>babylm-baseline-10m-gpt2</code>, <code>TinyStories-Instruct-3M</code> (SFT+GRPO), and <code>SmolLM2-135M-Instruct</code> (LS-SimPO).</li>
+      <li><strong>Layer 6 — Immutable Evidence &amp; Paper (<code>research/</code>, <code>paper/</code>):</strong> Raw JSON logs, 6 figure generators, 15-page compiled PDF (36 citations), HTML export, and <code>claims.json</code> provenance.</li>
+    </ul>`,
+
+  benchmarks: `<h3>Complete Verified Benchmark Summary</h3>
+    <div class="table-scroll">
+    <table class="bench-table">
+      <thead><tr><th>Benchmark</th><th>Reference Baseline</th><th>AutoLoom Winner</th><th>Params</th><th>Verified Outcome</th></tr></thead>
+      <tbody>
+        <tr><td><code>enwik8</code> (180 s, 3 seeds)</td><td>Clean GPT-2 (10.94M, 3.4169 BPB)</td><td>Looped 1+1×4+1</td><td>2.50M (−77%)</td><td><strong>1.9235 BPB</strong>, <strong>31.83×</strong> wall / <strong>37.53×</strong> token speedup</td></tr>
+        <tr><td><code>TinyStories</code> (60 s, 0-tuning)</td><td>Clean GPT-2 (10.94M, 3.33 BPB)</td><td>Looped 1+1×4+1</td><td>2.50M (−77%)</td><td><strong>1.4273 BPB</strong> (PPL 2.69 vs. 10.08), <strong>29.72×</strong> speedup</td></tr>
+        <tr><td><code>enwik8</code> (30 min, Apertus)</td><td>Apertus Dense (2.89M, 1.91 BPB)</td><td>Harness v3 Std (BPE-4k)</td><td>5.25M</td><td><strong>1.3452 BPB</strong> (PPL 2.54), <strong>13.99×</strong> vs. 30m GPT-2</td></tr>
+        <tr><td><code>enwik8</code> (1 hr scaled)</td><td>AutoLoom Std 6L/384d (13.78M)</td><td>Looped 1+1×4+1 (384d)</td><td>8.46M (−38.6%)</td><td><strong>1.2836 BPB</strong> (matches 1.2838 Std, PPL 2.43)</td></tr>
+        <tr><td><code>TinyStories-3M</code> (HF Val)</td><td><code>TinyStories-3M</code> (8.28M, 0.6066)</td><td>Wide Hybrid 4L/512d</td><td>20.99M</td><td><strong>0.5035 BPB</strong> (<strong>−17.00%</strong>; 0.6050 at 6.83M)</td></tr>
+        <tr><td><code>BabyLM 10M</code> → BLiMP</td><td><code>babylm-10m-gpt2</code> (98.4M, 63.14%)</td><td>4-Model MLM+Causal</td><td>67.05M (−32%)</td><td><strong>67.61%</strong> (+4.47 pp, +34.0% above chance; 65.41% at 9.02M)</td></tr>
+        <tr><td><code>TinyStoriesInstruct</code></td><td><code>TinyStories-Instruct-3M</code> (8.28M, 33%)</td><td>E2E Pretrain→SFT→GRPO</td><td>6.83M (−17.5%)</td><td><strong>62.0%</strong> all-words (<strong>+87.9% rel.</strong>), 0.4951 BPB</td></tr>
+        <tr><td><code>UltraFeedback</code> (500 sealed)</td><td><code>SmolLM2-135M-Instruct</code> (134.5M, 53.2%)</td><td>E2E Looped LS-SimPO</td><td>17.90M (7.5× sm.)</td><td><strong>63.20%</strong> (<strong>+10.0 pp</strong>, +21.4% err red., <strong>11.8×–17.3×</strong> DPO speed)</td></tr>
+      </tbody>
+    </table>
+    </div>`,
+
+  glossary: `<h3>Core Concepts Explained Simply</h3>
+    <ul>
+      <li><strong>Bits-Per-Byte (BPB):</strong> Cross-entropy loss converted from nats to bits (÷ ln 2) and divided by exact raw UTF-8 bytes. Unlike per-token cross-entropy, BPB is strictly invariant to tokenizer vocabulary size (8.0 = random bytes, 1.0 = 8× lossless compression, byte PPL = 2<sup>BPB</sup>).</li>
+      <li><strong>Looped Recurrent-Depth (Prelude–Core–Coda):</strong> Reuses one shared Transformer core block <code>R = 4</code> times with learnable input injection and per-loop step embeddings, giving 6 effective layers of sequential refinement at a fraction of the parameter count.</li>
+      <li><strong>Muon (Newton-Schulz Orthogonalization):</strong> Orthogonalizes 2D hidden-layer momentum updates via 2–3 quintic Newton-Schulz iterations so weight updates spread evenly across singular directions instead of collapsing onto dominant axes.</li>
+      <li><strong>Label-Smoothed SimPO (LS-SimPO):</strong> Reference-free preference optimization using length-normalized log-probability margins computed in a single batched pass over <code>[chosen; rejected]</code> (halving memory and eliminating DPO's frozen reference pass), with label smoothing for noisy pairs.</li>
+      <li><strong>GRPO / RLVR (Group Relative Policy Optimization):</strong> Samples <code>G</code> completions per prompt, scores them with exact deterministic verifiers (e.g., word-boundary inclusion + anti-repetition), normalizes advantages within each group (no critic network), and updates with KL + SFT regularization.</li>
+    </ul>`,
+
+  repro: `<h3>Reproducing Figures, Paper &amp; Provenance</h3>
+    <p>Every number in the 15-page paper traces back to raw JSON files in <code>research/</code> and is indexed in <code>paper/claims.json</code> and <code>paper/manifest.json</code>:</p>
+    <pre><code>cd paper
+python generate_figures.py            # Figures 1–5 from research/ JSONs
+python generate_fig6_posttrain.py     # Figure 6 from posttrain JSONs
+tectonic -X compile main.tex          # Compiles 15-page PDF (36 citations)</code></pre>
+    <p>All AutoLoom models train strictly from random initialization with verified pre-/post-training causal perturbation guards and zero validation/test leakage.</p>`
+};
+
+const codeDisplay = document.getElementById("codeDisplay");
+function renderCode(tab) {
+  codeDisplay.innerHTML = CODE_TABS[tab];
+  document.querySelectorAll(".code-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+}
+document.querySelectorAll(".code-tab").forEach(btn => btn.addEventListener("click", () => renderCode(btn.dataset.tab)));
+document.getElementById("copyBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText(codeDisplay.innerText).then(() => {
+    const b = document.getElementById("copyBtn");
+    b.textContent = "Copied!";
+    setTimeout(() => b.textContent = "Copy", 1400);
+  });
+});
+renderCode("looped");
+
+function renderFig(key) {
+  document.getElementById("galleryImg").src = FIGURES[key].src;
+  document.getElementById("galleryCap").textContent = FIGURES[key].cap;
+  document.querySelectorAll(".g-tab").forEach(b => b.classList.toggle("active", b.dataset.fig === key));
+}
+document.querySelectorAll(".g-tab").forEach(btn => btn.addEventListener("click", () => renderFig(btn.dataset.fig)));
+renderFig("posttrain");
+
+function renderDoc(key) {
+  document.getElementById("docContent").innerHTML = DOCS[key];
+  document.querySelectorAll(".doc-btn").forEach(b => b.classList.toggle("active", b.dataset.doc === key));
+}
+document.querySelectorAll(".doc-btn").forEach(btn => btn.addEventListener("click", () => renderDoc(btn.dataset.doc)));
+renderDoc("quickstart");
+</script>
+</body>
+</html>

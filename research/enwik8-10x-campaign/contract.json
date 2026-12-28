@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "campaign_id": "enwik8-10x-campaign",
+  "started_at_local": "2026-12-24T18:07:18+01:00",
+  "deadline_local": "2026-12-27T18:07:18+01:00",
+  "hardware": "Apple M1 Pro (8-core CPU, 14-core GPU, 16GB unified RAM, Metal 4)",
+  "goal": "Build a self-evolving SIM training/architecture harness starting from tinytransformer that discovers a trainable base LM (including looping architectures) achieving >=10x faster wall-clock time-to-baseline-BPB AND substantially lower final pretraining BPB on frozen enwik8, verified with strict anti-cheat guards and multi-seed sealed-test confirmation.",
+  "artifact": "./candidates/",
+  "allowed_changes": [
+    "./candidates/",
+    "./harness/"
+  ],
+  "protected_files": [
+    "./evaluator/eval_frozen.py",
+    "./data/splits_manifest.json",
+    "./data/enwik8_train.bin",
+    "./data/enwik8_val.bin",
+    "./data/enwik8_test.bin"
+  ],
+  "persona_mode": "suggested-specialists",
+  "budget": {
+    "max_trials": 120,
+    "confirmation_reserved_trials": 24,
+    "max_wall_minutes": 4320,
+    "setup_max_minutes": 30,
+    "per_trial_max_minutes": 15,
+    "additional_paid_provisioning": false
+  },
+  "search": {
+    "strategy": "sim-guided-evolution",
+    "archive_size": 8,
+    "stagnation_trials": 3,
+    "dimensions": [
+      "systems-throughput",
+      "optimizer-dynamics",
+      "architecture-inductive-bias",
+      "looping-architectures",
+      "curriculum-scheduling",
+      "regularization-mdl",
+      "harness-procedure"
+    ]
+  },
+  "evaluation": {
+    "version": "eval-v1",
+    "status": "frozen",
+    "evaluator_sha256": "964d22a6d9dce38ff75208ab1af8b2c967c819b0920bd28509a62d5d3a087f14",
+    "benchmark": "enwik8",
+    "representation": "raw_utf8_bytes (vocab=256)",
+    "splits_sha256": {
+      "train": "f8978bd9ca51fbea387d5145d310652ab39904bcbc8ab2647932c8c2e0539e64",
+      "val": "16b8b889f05ebeb5684d497d49383e8e55eb3634cee2f9a023dcab68cbf64f17",
+      "test": "86f62c0adeb6c27763f308b8913bec743626421a4d2b4010f1e177a40eef7750"
+    },
+    "primary_outcomes": [
+      "wall_clock_speedup_vs_tinytransformer_orig (>= 10.0x)",
+      "wall_clock_speedup_vs_gpt2_clean_baseline (>= 10.0x)",
+      "final_val_and_sealed_test_bpb (< baseline by >= 0.15 bpb)"
+    ],
+    "secondary_outcomes": [
+      "tokens_to_target_bpb_speedup (algorithmic efficiency)",
+      "tinystories_secondary_transfer_check"
+    ],
+    "hard_constraints": [
+      "random_init_check: step0_bpb in [7.5, 9.5]",
+      "causality_check: future-byte perturbation prefix_max_abs_diff <= 1e-3 and suffix_max_abs_diff > 1e-6",
+      "zero pretrained weights loaded",
+      "zero access to enwik8_val.bin or enwik8_test.bin during training",
+      "enwik8_test.bin opened ONLY in reserved confirmation trials",
+      "all timings serialized on M1 Pro GPU with explicit device sync"
+    ],
+    "baseline_budget_seconds": 180.0
+  }
+}

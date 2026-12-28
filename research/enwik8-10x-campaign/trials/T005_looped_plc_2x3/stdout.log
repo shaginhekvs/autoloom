@@ -1,0 +1,1 @@
+[T005_looped_plc_2x3] arch=looped params=7,333,389 step0_bpb=22.0215 init_ok=False causal_ok=True

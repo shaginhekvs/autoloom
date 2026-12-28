@@ -1,0 +1,11 @@
+[T017_compact_d256_fast] arch=standard params=5,189,391 step0_bpb=7.9876 init_ok=True causal_ok=True
+[T017_compact_d256_fast] t=   3.5s step=    2 sl=512 L=None tok=   32,768 val_bpb=7.9282 tok/s=9,424
+[T017_compact_d256_fast] t=   6.9s step=    3 sl=512 L=None tok=   49,152 val_bpb=7.8311 tok/s=7,168
+[T017_compact_d256_fast] t=  10.0s step=    4 sl=512 L=None tok=   65,536 val_bpb=7.7171 tok/s=6,552
+[T017_compact_d256_fast] t=  12.8s step=    5 sl=512 L=None tok=   81,920 val_bpb=7.5988 tok/s=6,385
+[T017_compact_d256_fast] t=  15.2s step=    6 sl=512 L=None tok=   98,304 val_bpb=7.4789 tok/s=6,449
+[T017_compact_d256_fast] t=  18.2s step=    8 sl=512 L=None tok=  131,072 val_bpb=7.2473 tok/s=7,216
+[T017_compact_d256_fast] t=  25.1s step=   24 sl=512 L=None tok=  393,216 val_bpb=5.6775 tok/s=15,687
+[T017_compact_d256_fast] t=  35.3s step=   42 sl=512 L=None tok=  688,128 val_bpb=4.8709 tok/s=19,500
+[T017_compact_d256_fast] t=  45.3s step=   59 sl=512 L=None tok=  966,656 val_bpb=4.7077 tok/s=21,343
+[T017_compact_d256_fast] FINAL feasible=True val_bpb=4.7077 speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

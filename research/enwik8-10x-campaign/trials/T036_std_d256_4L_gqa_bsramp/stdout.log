@@ -1,0 +1,16 @@
+[T036_std_d256_4L_gqa_bsramp] arch=standard params=2,891,530 step0_bpb=8.0464 init_ok=True causal_ok=True
+[T036_std_d256_4L_gqa_bsramp] t=   1.0s step=    5 sl=128 L=None tok=   10,240 val_bpb=6.2067 tok/s=10,165
+[T036_std_d256_4L_gqa_bsramp] t=   2.1s step=   18 sl=128 L=None tok=   36,864 val_bpb=3.8710 tok/s=17,680
+[T036_std_d256_4L_gqa_bsramp] t=   3.0s step=   30 sl=128 L=None tok=   61,440 val_bpb=3.4832 tok/s=20,381
+[T036_std_d256_4L_gqa_bsramp] t=   4.0s step=   47 sl=128 L=None tok=   96,256 val_bpb=3.2394 tok/s=23,948
+[T036_std_d256_4L_gqa_bsramp] t=   5.1s step=   61 sl=128 L=None tok=  124,928 val_bpb=3.1315 tok/s=24,640
+[T036_std_d256_4L_gqa_bsramp] t=   7.6s step=   76 sl=256 L=None tok=  180,224 val_bpb=2.9717 tok/s=23,749
+[T036_std_d256_4L_gqa_bsramp] t=  10.1s step=   90 sl=256 L=None tok=  266,240 val_bpb=2.8218 tok/s=26,290
+[T036_std_d256_4L_gqa_bsramp] t=  12.5s step=  103 sl=256 L=None tok=  346,112 val_bpb=2.7519 tok/s=27,611
+[T036_std_d256_4L_gqa_bsramp] t=  15.4s step=  114 sl=256 L=None tok=  413,696 val_bpb=2.7128 tok/s=26,890
+[T036_std_d256_4L_gqa_bsramp] t=  18.3s step=  117 sl=512 L=None tok=  462,848 val_bpb=2.6886 tok/s=25,291
+[T036_std_d256_4L_gqa_bsramp] t=  25.5s step=  125 sl=512 L=None tok=  593,920 val_bpb=2.6040 tok/s=23,249
+[T036_std_d256_4L_gqa_bsramp] t=  35.6s step=  140 sl=512 L=None tok=  839,680 val_bpb=2.5150 tok/s=23,557
+[T036_std_d256_4L_gqa_bsramp] t=  45.1s step=  151 sl=512 L=None tok=1,019,904 val_bpb=2.4710 tok/s=22,636
+[T036_std_d256_4L_gqa_bsramp] t=  60.2s step=  172 sl=512 L=None tok=1,363,968 val_bpb=2.3595 tok/s=22,649
+[T036_std_d256_4L_gqa_bsramp] FINAL feasible=True val_bpb=2.3595 speedup_vs_gpt2=44.8x (interp=54.76x) speedup_vs_tinytrans=59.72x

@@ -1,0 +1,95 @@
+{
+  "name": "baseline_a_tinytransformer_orig",
+  "backend": "pytorch-2.16.0-mps",
+  "seed": 1337,
+  "params": 1314560,
+  "budget_seconds": 180.0,
+  "train_seconds": 180.051,
+  "steps": 1762,
+  "tokens_seen": 18042880,
+  "tokens_per_sec": 100210.1,
+  "guards": {
+    "random_init": {
+      "guard": "random_init_check",
+      "step0_bpb": 8.724203068763018,
+      "expected_range": [
+        7.5,
+        9.5
+      ],
+      "passed": true
+    },
+    "causality": {
+      "guard": "causality_check",
+      "cut_position": 256,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 5.112597942352295,
+      "tolerance": 0.0001,
+      "passed": true
+    }
+  },
+  "final_val_bpb": 3.5684122862294316,
+  "final_val_bpb_ci95": [
+    3.529272866528481,
+    3.611416220315732
+  ],
+  "final_val_ppl": 11.863125779268275,
+  "evaluator_sha256": "964d22a6d9dce38ff75208ab1af8b2c967c819b0920bd28509a62d5d3a087f14",
+  "curve": [
+    {
+      "train_seconds": 0.0,
+      "step": 0,
+      "tokens_seen": 0,
+      "val_bpb": 8.724203068763018
+    },
+    {
+      "train_seconds": 15.005,
+      "step": 147,
+      "tokens_seen": 1505280,
+      "val_bpb": 4.320976155810058,
+      "val_bpb_ci95": [
+        4.267679173266515,
+        4.373620642768219
+      ]
+    },
+    {
+      "train_seconds": 30.039,
+      "step": 288,
+      "tokens_seen": 2949120,
+      "val_bpb": 4.140526036731899,
+      "val_bpb_ci95": [
+        4.097353668324649,
+        4.1821448903298
+      ]
+    },
+    {
+      "train_seconds": 60.017,
+      "step": 579,
+      "tokens_seen": 5928960,
+      "val_bpb": 3.9710045298561454,
+      "val_bpb_ci95": [
+        3.931967663555406,
+        4.009547240915708
+      ]
+    },
+    {
+      "train_seconds": 120.005,
+      "step": 1175,
+      "tokens_seen": 12032000,
+      "val_bpb": 3.760606446303427,
+      "val_bpb_ci95": [
+        3.723885551886633,
+        3.8000960908830166
+      ]
+    },
+    {
+      "train_seconds": 180.051,
+      "step": 1762,
+      "tokens_seen": 18042880,
+      "val_bpb": 3.5684122862294316,
+      "val_bpb_ci95": [
+        3.529272866528481,
+        3.611416220315732
+      ]
+    }
+  ]
+}

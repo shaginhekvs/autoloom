@@ -1,0 +1,1 @@
+[T004_arch_causal_conv] arch=standard params=11,617,551 step0_bpb=15.7669 init_ok=False causal_ok=True

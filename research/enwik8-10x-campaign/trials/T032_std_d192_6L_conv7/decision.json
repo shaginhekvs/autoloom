@@ -1,0 +1,5 @@
+{
+  "verdict": "archived-promising",
+  "promote_incumbent": false,
+  "reason": "Did not beat frontier: speedup_vs_gpt2=23.82x, val_bpb=2.3664"
+}

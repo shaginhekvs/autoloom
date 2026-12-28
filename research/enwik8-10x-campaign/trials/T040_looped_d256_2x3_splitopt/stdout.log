@@ -1,0 +1,16 @@
+[T040_looped_d256_2x3_splitopt] arch=looped params=3,286,029 step0_bpb=8.0040 init_ok=True causal_ok=True
+[T040_looped_d256_2x3_splitopt] t=   1.0s step=   16 sl=128 L=1 tok=   32,768 val_bpb=4.9399 tok/s=31,607
+[T040_looped_d256_2x3_splitopt] t=   2.0s step=   32 sl=128 L=1 tok=   65,536 val_bpb=4.0094 tok/s=32,397
+[T040_looped_d256_2x3_splitopt] t=   3.1s step=   46 sl=128 L=1 tok=   94,208 val_bpb=3.7247 tok/s=30,736
+[T040_looped_d256_2x3_splitopt] t=   4.0s step=   59 sl=128 L=1 tok=  120,832 val_bpb=3.6028 tok/s=29,859
+[T040_looped_d256_2x3_splitopt] t=   5.0s step=   74 sl=128 L=1 tok=  151,552 val_bpb=3.5694 tok/s=30,208
+[T040_looped_d256_2x3_splitopt] t=   7.5s step=  102 sl=256 L=1 tok=  235,520 val_bpb=3.6239 tok/s=31,216
+[T040_looped_d256_2x3_splitopt] t=  10.0s step=  123 sl=256 L=1 tok=  321,536 val_bpb=3.6533 tok/s=32,079
+[T040_looped_d256_2x3_splitopt] t=  12.6s step=  140 sl=256 L=2 tok=  391,168 val_bpb=2.9502 tok/s=31,071
+[T040_looped_d256_2x3_splitopt] t=  15.1s step=  157 sl=256 L=2 tok=  460,800 val_bpb=2.9255 tok/s=30,590
+[T040_looped_d256_2x3_splitopt] t=  18.0s step=  164 sl=512 L=2 tok=  518,144 val_bpb=2.8115 tok/s=28,723
+[T040_looped_d256_2x3_splitopt] t=  25.3s step=  183 sl=512 L=3 tok=  673,792 val_bpb=2.6289 tok/s=26,598
+[T040_looped_d256_2x3_splitopt] t=  35.7s step=  201 sl=512 L=3 tok=  821,248 val_bpb=2.5543 tok/s=23,010
+[T040_looped_d256_2x3_splitopt] t=  45.4s step=  220 sl=512 L=3 tok=  976,896 val_bpb=2.4876 tok/s=21,499
+[T040_looped_d256_2x3_splitopt] t=  60.5s step=  246 sl=512 L=3 tok=1,189,888 val_bpb=2.3768 tok/s=19,683
+[T040_looped_d256_2x3_splitopt] FINAL feasible=True val_bpb=2.3768 speedup_vs_gpt2=14.3x (interp=16.54x) speedup_vs_tinytrans=14.3x

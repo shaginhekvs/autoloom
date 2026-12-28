@@ -1,0 +1,9 @@
+{
+  "trial_id": "C049_looped_plc_finalist_s4242",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=1.9325399699155241, speedup_vs_gpt2=35.85x (interp 37.26x), speedup_vs_tinytrans=35.85x, tok/s=24284.5, params=2497676",
+  "suspected_cause": "Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr."
+}

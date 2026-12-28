@@ -1,0 +1,9 @@
+{
+  "trial_id": "T010_mlx_systems_ctrl",
+  "family": "systems-throughput",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=5.655039165169001, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=29042.2, params=10720512",
+  "suspected_cause": "MLX bfloat16 + mx.compile + fused Metal SDPA/RMSNorm/RoPE eliminates MPS fp32 overhead."
+}

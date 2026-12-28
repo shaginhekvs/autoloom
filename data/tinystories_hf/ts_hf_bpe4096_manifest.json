@@ -1,0 +1,10 @@
+{
+  "source": "roneneldan/TinyStories (split=train, first 300k stories)",
+  "num_train_stories": 299954,
+  "tokenizer_path": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/data/tinystories_hf/ts_hf_bpe4096.json",
+  "tokenizer_sha256": "30d34bf4998412af804a06fc15269b21ff947816392174180394de305f929521",
+  "train_seconds": 1.053,
+  "vocab_size": 4096,
+  "train_tokens": 69715629,
+  "exact_lossless_val_512": true
+}

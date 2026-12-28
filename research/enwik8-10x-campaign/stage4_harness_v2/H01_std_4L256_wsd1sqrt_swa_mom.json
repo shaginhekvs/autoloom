@@ -1,0 +1,215 @@
+{
+  "label": "H01_std_4L256_wsd1sqrt_swa_mom",
+  "feasible": true,
+  "nan_detected": false,
+  "backend": "mlx-0.33.0-Device(gpu, 0)",
+  "params": 3285002,
+  "train_seconds": 180.002,
+  "steps": 1606,
+  "tokens_seen": 11114496,
+  "tokens_per_sec": 61746.7,
+  "guards": {
+    "random_init": {
+      "guard": "random_init_check",
+      "step0_bpb": 8.028174579143524,
+      "expected_range": [
+        7.5,
+        9.5
+      ],
+      "passed": true
+    },
+    "causality_pre": {
+      "guard": "causality_check",
+      "cut_position": 256,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 0.4814453125,
+      "tolerance": 0.001,
+      "passed": true
+    },
+    "causality_post": {
+      "guard": "causality_check",
+      "cut_position": 256,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 5.366273880004883,
+      "tolerance": 0.001,
+      "passed": true
+    }
+  },
+  "final_val_bpb": 1.7339657644042745,
+  "final_val_bpb_ci95": [
+    1.6878915445675375,
+    1.7771961832622765
+  ],
+  "final_val_ppl": 3.326409455846585,
+  "sealed_test_eval": null,
+  "target_bpb_gpt2": 1.6738967349228915,
+  "time_to_gpt2_bpb_s": null,
+  "time_to_gpt2_bpb_interp_s": null,
+  "tokens_to_gpt2_bpb": null,
+  "speedup_vs_gpt2": null,
+  "speedup_vs_gpt2_interp": null,
+  "target_bpb_tinytrans": null,
+  "time_to_tinytrans_bpb_s": null,
+  "speedup_vs_tinytrans": null,
+  "evaluator_sha256": "964d22a6d9dce38ff75208ab1af8b2c967c819b0920bd28509a62d5d3a087f14",
+  "model_config": {
+    "arch_type": "standard",
+    "vocab_size": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "mlp_ratio": 4.0,
+    "mlp_act": "relu2",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "tie_embeddings": false,
+    "logit_cap": 30.0,
+    "use_conv": true,
+    "conv_kernel": 4,
+    "conv_gated": false,
+    "conv_in_core": false,
+    "value_residual": true,
+    "x0_residual": true,
+    "unet_skips": true,
+    "n_prelude": 1,
+    "n_loop_layers": 2,
+    "n_loops": 3,
+    "n_coda": 1,
+    "loop_input_inject": true,
+    "loop_step_emb": true,
+    "dtype": "bfloat16"
+  },
+  "train_config": {
+    "seed": 1337,
+    "budget_seconds": 180.0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "use_muon": true,
+    "use_ademamix": false,
+    "lr_adam": 0.004,
+    "lr_muon": 0.035,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "muon_momentum": 0.95,
+    "muon_mom_warmup_steps": 200,
+    "ns_steps": 3,
+    "weight_decay": 0.02,
+    "grad_clip": 1.0,
+    "z_loss_coef": 0.0001,
+    "schedule": "wsd_1sqrt",
+    "warmup_frac": 0.03,
+    "cooldown_frac": 0.25,
+    "min_lr_ratio": 0.02,
+    "swa_cooldown": true,
+    "swa_every": 8,
+    "seq_curriculum": [
+      [
+        0.0,
+        128,
+        16
+      ],
+      [
+        0.05,
+        256,
+        16
+      ],
+      [
+        0.12,
+        512,
+        16
+      ]
+    ],
+    "loop_curriculum": [],
+    "use_compile": true,
+    "compile_split_opt": false,
+    "eval_marks": [
+      30.0,
+      60.0,
+      90.0,
+      120.0,
+      150.0,
+      180.0
+    ]
+  },
+  "curve": [
+    {
+      "train_seconds": 0.0,
+      "step": 0,
+      "tokens_seen": 0,
+      "val_bpb": 8.028174579143524
+    },
+    {
+      "train_seconds": 30.09,
+      "step": 452,
+      "tokens_seen": 1660928,
+      "seq_len": 512,
+      "active_loops": null,
+      "val_bpb": 2.3639196797739714,
+      "val_bpb_ci95": [
+        2.3147819523466753,
+        2.4170318209566175
+      ]
+    },
+    {
+      "train_seconds": 60.051,
+      "step": 683,
+      "tokens_seen": 3553280,
+      "seq_len": 512,
+      "active_loops": null,
+      "val_bpb": 2.2074712747707963,
+      "val_bpb_ci95": [
+        2.161662857589545,
+        2.259540578420274
+      ]
+    },
+    {
+      "train_seconds": 90.091,
+      "step": 914,
+      "tokens_seen": 5445632,
+      "seq_len": 512,
+      "active_loops": null,
+      "val_bpb": 2.0147164380177855,
+      "val_bpb_ci95": [
+        1.9673165515589062,
+        2.062774872116279
+      ]
+    },
+    {
+      "train_seconds": 120.101,
+      "step": 1145,
+      "tokens_seen": 7337984,
+      "seq_len": 512,
+      "active_loops": null,
+      "val_bpb": 1.9372927190270275,
+      "val_bpb_ci95": [
+        1.888135649979813,
+        1.9837958223186434
+      ]
+    },
+    {
+      "train_seconds": 150.113,
+      "step": 1376,
+      "tokens_seen": 9230336,
+      "seq_len": 512,
+      "active_loops": null,
+      "val_bpb": 1.8138337484560907,
+      "val_bpb_ci95": [
+        1.7692310644168174,
+        1.8582596001942875
+      ]
+    },
+    {
+      "train_seconds": 180.002,
+      "step": 1606,
+      "tokens_seen": 11114496,
+      "seq_len": 512,
+      "active_loops": null,
+      "val_bpb": 1.716522720293142,
+      "val_bpb_ci95": [
+        1.670768138236599,
+        1.7593607602844714
+      ]
+    }
+  ]
+}

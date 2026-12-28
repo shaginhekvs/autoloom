@@ -1,0 +1,39 @@
+{
+  "budget_seconds_per_model": 3600.0,
+  "models": {
+    "v3_scaled_std_6L384_bpe4096_3600s": {
+      "feasible": true,
+      "params": 13780239,
+      "tokens_seen": 78739456,
+      "raw_bytes_seen_est": 227654114,
+      "raw_bytes_per_sec": 63231.1,
+      "val_bpb_3600s": 1.3086514012518589,
+      "sealed_test_bpb_3600s": 1.2838010837317702,
+      "sealed_test_ci95": [
+        1.2420188642972068,
+        1.30611869929033
+      ],
+      "sealed_test_ppl": 2.434796308726319,
+      "speedup_vs_1800s_gpt2_cons": 5.99,
+      "speedup_vs_1800s_gpt2_incl_tok": 5.97,
+      "byte_eff_vs_1800s_gpt2": 2.78
+    },
+    "v3_scaled_looped_d384_1x4_bpe4096_3600s": {
+      "feasible": true,
+      "params": 8464908,
+      "tokens_seen": 78180352,
+      "raw_bytes_seen_est": 226037614,
+      "raw_bytes_per_sec": 62784.0,
+      "val_bpb_3600s": 1.3138035945798106,
+      "sealed_test_bpb_3600s": 1.2836181492614327,
+      "sealed_test_ci95": [
+        1.2395923094528867,
+        1.304847103300202
+      ],
+      "sealed_test_ppl": 2.4344875948798754,
+      "speedup_vs_1800s_gpt2_cons": 5.99,
+      "speedup_vs_1800s_gpt2_incl_tok": 5.97,
+      "byte_eff_vs_1800s_gpt2": 3.03
+    }
+  }
+}

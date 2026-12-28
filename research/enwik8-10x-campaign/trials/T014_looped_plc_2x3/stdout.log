@@ -1,0 +1,11 @@
+[T014_looped_plc_2x3] arch=looped params=7,333,389 step0_bpb=7.9758 init_ok=True causal_ok=True
+[T014_looped_plc_2x3] t=   2.7s step=    1 sl=512 L=3 tok=    8,192 val_bpb=7.9756 tok/s=3,046
+[T014_looped_plc_2x3] t=   6.3s step=    2 sl=512 L=3 tok=   16,384 val_bpb=7.9075 tok/s=2,602
+[T014_looped_plc_2x3] t=   9.4s step=    9 sl=512 L=3 tok=   73,728 val_bpb=7.1240 tok/s=7,869
+[T014_looped_plc_2x3] t=  12.2s step=   16 sl=512 L=3 tok=  131,072 val_bpb=6.4477 tok/s=10,757
+[T014_looped_plc_2x3] t=  15.2s step=   23 sl=512 L=3 tok=  188,416 val_bpb=5.8976 tok/s=12,421
+[T014_looped_plc_2x3] t=  18.0s step=   30 sl=512 L=3 tok=  245,760 val_bpb=5.4954 tok/s=13,632
+[T014_looped_plc_2x3] t=  25.2s step=   48 sl=512 L=3 tok=  393,216 val_bpb=4.9663 tok/s=15,611
+[T014_looped_plc_2x3] t=  35.3s step=   73 sl=512 L=3 tok=  598,016 val_bpb=4.5733 tok/s=16,952
+[T014_looped_plc_2x3] t=  45.2s step=   98 sl=512 L=3 tok=  802,816 val_bpb=4.3386 tok/s=17,768
+[T014_looped_plc_2x3] FINAL feasible=True val_bpb=4.3386 speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

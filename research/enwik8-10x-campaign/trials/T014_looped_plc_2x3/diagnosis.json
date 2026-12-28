@@ -1,0 +1,9 @@
+{
+  "trial_id": "T014_looped_plc_2x3",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=4.338608529418707, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=17767.5, params=7333389",
+  "suspected_cause": "Weight-shared recurrent core fits hotter in M1 Pro SLC cache, reduces parameter count/MDL, and increases effective depth."
+}

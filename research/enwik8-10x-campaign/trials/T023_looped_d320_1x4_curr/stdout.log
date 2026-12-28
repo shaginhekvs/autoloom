@@ -1,0 +1,2 @@
+[T023_looped_d320_1x4_curr] arch=looped params=3,960,076 step0_bpb=8.0000 init_ok=True causal_ok=False
+[T023_looped_d320_1x4_curr] FINAL feasible=False val_bpb=None speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

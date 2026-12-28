@@ -1,0 +1,1 @@
+[T001_mlx_systems_ctrl] arch=standard params=10,720,512 step0_bpb=27.0220 init_ok=False causal_ok=True

@@ -1,0 +1,5 @@
+{
+  "verdict": "rejected",
+  "promote_incumbent": false,
+  "reason": "Failed anti-cheat guard or diverged/NaN"
+}

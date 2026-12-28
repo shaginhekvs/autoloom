@@ -1,0 +1,2 @@
+[T024_std_d192_6L_conv7] arch=standard params=2,986,191 step0_bpb=8.0000 init_ok=True causal_ok=False
+[T024_std_d192_6L_conv7] FINAL feasible=False val_bpb=None speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

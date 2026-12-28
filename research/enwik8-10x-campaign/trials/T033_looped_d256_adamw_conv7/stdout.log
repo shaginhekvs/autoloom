@@ -1,0 +1,14 @@
+[T033_looped_d256_adamw_conv7] arch=looped params=2,562,700 step0_bpb=8.0372 init_ok=True causal_ok=True
+[T033_looped_d256_adamw_conv7] t=   1.5s step=   41 sl=128 L=1 tok=   83,968 val_bpb=4.8335 tok/s=55,573
+[T033_looped_d256_adamw_conv7] t=   3.0s step=   91 sl=128 L=1 tok=  186,368 val_bpb=8.0531 tok/s=61,613
+[T033_looped_d256_adamw_conv7] t=   5.0s step=  150 sl=128 L=1 tok=  307,200 val_bpb=5.9465 tok/s=61,361
+[T033_looped_d256_adamw_conv7] t=   7.5s step=  218 sl=256 L=1 tok=  456,704 val_bpb=4.4803 tok/s=60,750
+[T033_looped_d256_adamw_conv7] t=  10.1s step=  259 sl=256 L=2 tok=  624,640 val_bpb=2.9973 tok/s=62,126
+[T033_looped_d256_adamw_conv7] t=  12.5s step=  288 sl=256 L=2 tok=  743,424 val_bpb=2.8299 tok/s=59,348
+[T033_looped_d256_adamw_conv7] t=  15.0s step=  314 sl=256 L=2 tok=  849,920 val_bpb=2.7615 tok/s=56,487
+[T033_looped_d256_adamw_conv7] t=  18.0s step=  355 sl=256 L=2 tok=1,017,856 val_bpb=2.7150 tok/s=56,514
+[T033_looped_d256_adamw_conv7] t=  25.2s step=  386 sl=512 L=4 tok=1,271,808 val_bpb=2.5120 tok/s=50,428
+[T033_looped_d256_adamw_conv7] t=  35.1s step=  424 sl=512 L=4 tok=1,583,104 val_bpb=2.4537 tok/s=45,134
+[T033_looped_d256_adamw_conv7] t=  45.0s step=  460 sl=512 L=4 tok=1,878,016 val_bpb=2.4181 tok/s=41,706
+[T033_looped_d256_adamw_conv7] t=  60.2s step=  514 sl=512 L=4 tok=2,320,384 val_bpb=2.2986 tok/s=38,516
+[T033_looped_d256_adamw_conv7] FINAL feasible=True val_bpb=2.2986 speedup_vs_gpt2=17.91x (interp=19.28x) speedup_vs_tinytrans=17.91x

@@ -1,0 +1,104 @@
+{
+  "reserved_at": "2026-12-24T17:29:57Z",
+  "trial_id": "T022_looped_d256_2x3_curr",
+  "parent_ids": [
+    "T021_looped_d256_1x4_curr"
+  ],
+  "optimization_target": "artifact",
+  "family": "looping-architectures",
+  "hypothesis": "Looped Recurrent-Depth Transformer (d=256, Prelude 1L conv + Shared Core 2L x 3 loops + Coda 1L = 8 eff layers, ~3.4M params) + Joint Seq & Loop Curriculum (L=1->2->3).",
+  "mechanism": "2-layer shared recurrent core gives richer attention+MLP composition per loop iteration than 1-layer core.",
+  "counterexample": "8 effective layers may be slower per step at L=3 than 6 effective layers.",
+  "model_config": {
+    "arch_type": "looped",
+    "vocab_size": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "mlp_ratio": 4.0,
+    "mlp_act": "relu2",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "tie_embeddings": false,
+    "logit_cap": 30.0,
+    "use_conv": true,
+    "conv_kernel": 4,
+    "value_residual": true,
+    "x0_residual": true,
+    "unet_skips": true,
+    "n_prelude": 1,
+    "n_loop_layers": 2,
+    "n_loops": 3,
+    "n_coda": 1,
+    "loop_input_inject": true,
+    "loop_step_emb": true,
+    "dtype": "bfloat16"
+  },
+  "train_config": {
+    "seed": 1337,
+    "budget_seconds": 60.0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "use_muon": true,
+    "lr_adam": 0.004,
+    "lr_muon": 0.03,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "muon_momentum": 0.95,
+    "ns_steps": 3,
+    "weight_decay": 0.02,
+    "grad_clip": 1.0,
+    "z_loss_coef": 0.0001,
+    "schedule": "wsd",
+    "warmup_frac": 0.03,
+    "cooldown_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "seq_curriculum": [
+      [
+        0.0,
+        128,
+        16
+      ],
+      [
+        0.12,
+        256,
+        16
+      ],
+      [
+        0.3,
+        512,
+        16
+      ]
+    ],
+    "loop_curriculum": [
+      [
+        0.0,
+        1
+      ],
+      [
+        0.18,
+        2
+      ],
+      [
+        0.4,
+        3
+      ]
+    ],
+    "use_compile": true,
+    "eval_marks": [
+      1.5,
+      3.0,
+      5.0,
+      7.5,
+      10.0,
+      12.5,
+      15.0,
+      18.0,
+      25.0,
+      35.0,
+      45.0,
+      60.0
+    ]
+  }
+}

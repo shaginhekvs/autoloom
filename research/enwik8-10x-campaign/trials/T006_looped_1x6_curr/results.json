@@ -1,0 +1,6 @@
+{
+  "label": "T006_looped_1x6_curr",
+  "feasible": false,
+  "returncode": 1,
+  "error": "Traceback (most recent call last):\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 385, in <module>\n    main()\n  File \"/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py\", line 379, in main\n    print(f\"[{res['label']}] FINAL val_bpb={res.get('final_val_bpb'):.4f} \"\n                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unsupported format string passed to NoneType.__format__\n"
+}

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T016_curr_seq_ramp",
+  "family": "curriculum-scheduling",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=3.741060965694487, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=22034.4, params=11617551",
+  "suspected_cause": "Shorter early sequences reduce quadratic attention cost and increase gradient step rate during early byte-ngram learning."
+}

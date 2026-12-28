@@ -1,0 +1,9 @@
+{
+  "trial_id": "T040_looped_d256_2x3_splitopt",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.3767612769734114, speedup_vs_gpt2=14.3x (interp 16.54x), speedup_vs_tinytrans=14.3x, tok/s=19683.4, params=3286029",
+  "suspected_cause": "8 effective layers with only 4 unique layer weights tests deeper recurrent composition on enwik8."
+}

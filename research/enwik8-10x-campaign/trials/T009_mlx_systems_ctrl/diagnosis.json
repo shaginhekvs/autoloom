@@ -1,0 +1,9 @@
+{
+  "trial_id": "T009_mlx_systems_ctrl",
+  "family": "systems-throughput",
+  "optimization_target": "training_harness",
+  "criterion_status": "failed",
+  "failure_category": "artifact",
+  "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=10720512",
+  "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+}

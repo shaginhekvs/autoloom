@@ -1,0 +1,5 @@
+{
+  "verdict": "rejected",
+  "promote_incumbent": false,
+  "reason": "Did not beat frontier: speedup_vs_gpt2=0.00x, val_bpb=4.3386"
+}

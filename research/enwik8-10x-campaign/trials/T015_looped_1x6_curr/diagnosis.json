@@ -1,0 +1,9 @@
+{
+  "trial_id": "T015_looped_1x6_curr",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=3.7179718669503927, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=25390.8, params=5563020",
+  "suspected_cause": "Progressive loop unrolling trains ultra-fast at R=2 early to learn byte statistics, then deepens compute to R=4,6 without adding parameters."
+}

@@ -1,0 +1,8 @@
+[T028_std_d256_4L_fp16] arch=standard params=3,547,146 step0_bpb=8.0158 init_ok=True causal_ok=True
+[T028_std_d256_4L_fp16] t=  15.9s step=    1 sl=128 L=None tok=    2,048 val_bpb=8.0101 tok/s=129
+[T028_std_d256_4L_fp16] t=  22.2s step=    2 sl=256 L=None tok=    6,144 val_bpb=7.4253 tok/s=277
+[T028_std_d256_4L_fp16] t=  25.3s step=    4 sl=512 L=None tok=   22,528 val_bpb=5.6124 tok/s=891
+[T028_std_d256_4L_fp16] t=  36.4s step=   14 sl=512 L=None tok=  104,448 val_bpb=3.8119 tok/s=2,868
+[T028_std_d256_4L_fp16] t=  46.1s step=   24 sl=512 L=None tok=  186,368 val_bpb=3.3966 tok/s=4,040
+[T028_std_d256_4L_fp16] t=  64.6s step=   31 sl=512 L=None tok=  243,712 val_bpb=3.2349 tok/s=3,770
+[T028_std_d256_4L_fp16] FINAL feasible=True val_bpb=3.2349 speedup_vs_gpt2=3.9x (interp=3.94x) speedup_vs_tinytrans=3.9x

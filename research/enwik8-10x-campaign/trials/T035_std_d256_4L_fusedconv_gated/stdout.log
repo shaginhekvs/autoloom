@@ -1,0 +1,16 @@
+[T035_std_d256_4L_fusedconv_gated] arch=standard params=3,547,146 step0_bpb=8.0196 init_ok=True causal_ok=True
+[T035_std_d256_4L_fusedconv_gated] t=   1.0s step=   15 sl=128 L=None tok=   30,720 val_bpb=4.6257 tok/s=30,168
+[T035_std_d256_4L_fusedconv_gated] t=   2.1s step=   28 sl=128 L=None tok=   57,344 val_bpb=3.8386 tok/s=27,654
+[T035_std_d256_4L_fusedconv_gated] t=   3.1s step=   39 sl=128 L=None tok=   79,872 val_bpb=3.4992 tok/s=25,924
+[T035_std_d256_4L_fusedconv_gated] t=   4.0s step=   48 sl=128 L=None tok=   98,304 val_bpb=3.3318 tok/s=24,512
+[T035_std_d256_4L_fusedconv_gated] t=   5.1s step=   60 sl=128 L=None tok=  122,880 val_bpb=3.1990 tok/s=24,221
+[T035_std_d256_4L_fusedconv_gated] t=   7.6s step=   89 sl=256 L=None tok=  210,944 val_bpb=2.9032 tok/s=27,896
+[T035_std_d256_4L_fusedconv_gated] t=  10.1s step=  106 sl=256 L=None tok=  280,576 val_bpb=2.7979 tok/s=27,871
+[T035_std_d256_4L_fusedconv_gated] t=  12.6s step=  126 sl=256 L=None tok=  362,496 val_bpb=2.7408 tok/s=28,846
+[T035_std_d256_4L_fusedconv_gated] t=  15.1s step=  142 sl=256 L=None tok=  428,032 val_bpb=2.6906 tok/s=28,333
+[T035_std_d256_4L_fusedconv_gated] t=  18.2s step=  153 sl=512 L=None tok=  518,144 val_bpb=2.6073 tok/s=28,481
+[T035_std_d256_4L_fusedconv_gated] t=  25.1s step=  177 sl=512 L=None tok=  714,752 val_bpb=2.5212 tok/s=28,488
+[T035_std_d256_4L_fusedconv_gated] t=  35.1s step=  212 sl=512 L=None tok=1,001,472 val_bpb=2.4527 tok/s=28,539
+[T035_std_d256_4L_fusedconv_gated] t=  45.0s step=  245 sl=512 L=None tok=1,271,808 val_bpb=2.3976 tok/s=28,244
+[T035_std_d256_4L_fusedconv_gated] t=  60.3s step=  299 sl=512 L=None tok=1,714,176 val_bpb=2.2504 tok/s=28,409
+[T035_std_d256_4L_fusedconv_gated] FINAL feasible=True val_bpb=2.2504 speedup_vs_gpt2=44.9x (interp=50.89x) speedup_vs_tinytrans=58.44x

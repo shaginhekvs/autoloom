@@ -1,0 +1,52 @@
+{
+  "ultrafeedback_500": {
+    "smollm2_135m_base": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M",
+      "params": 134515008,
+      "arch": {
+        "n_layer": 30,
+        "d_model": 576,
+        "n_head": 9,
+        "n_kv_head": 3,
+        "intermediate_size": 1536,
+        "vocab_size": 49152,
+        "rope_theta": 10000.0,
+        "tie_word_embeddings": true
+      },
+      "num_pairs": 500,
+      "pref_acc_length_norm": 0.518,
+      "pref_acc_raw_sum": 0.512,
+      "mean_logp_margin": 0.0742
+    },
+    "smollm2_135m_instruct": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "params": 134515008,
+      "arch": {
+        "n_layer": 30,
+        "d_model": 576,
+        "n_head": 9,
+        "n_kv_head": 3,
+        "intermediate_size": 1536,
+        "vocab_size": 49152,
+        "rope_theta": 10000.0,
+        "tie_word_embeddings": true
+      },
+      "num_pairs": 500,
+      "pref_acc_length_norm": 0.532,
+      "pref_acc_raw_sum": 0.53,
+      "mean_logp_margin": 0.101
+    }
+  },
+  "tinystories_instruct_256": {
+    "tinystories_instruct_3m": {
+      "model_id": "roneneldan/TinyStories-Instruct-3M",
+      "params": 8278400,
+      "num_eval_stories": 256,
+      "response_bpb": 0.5023,
+      "response_ppl": 1.4164,
+      "n_gen": 100,
+      "exact_all_words_acc": 0.33,
+      "per_word_recall": 0.6933
+    }
+  }
+}

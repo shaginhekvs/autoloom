@@ -1,0 +1,6 @@
+{
+  "total_train_rows": 58537,
+  "zero_or_neg_ties": 7147,
+  "low_gap_below_1": 10942,
+  "kept_high_signal_pairs": 40025
+}

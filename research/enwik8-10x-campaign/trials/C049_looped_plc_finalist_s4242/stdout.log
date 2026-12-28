@@ -1,0 +1,16 @@
+[C049_looped_plc_finalist_s4242] arch=looped params=2,497,676 step0_bpb=8.0595 init_ok=True causal_ok=True
+[C049_looped_plc_finalist_s4242] t=   1.5s step=   22 sl=128 L=4 tok=   45,056 val_bpb=5.4536 tok/s=29,895
+[C049_looped_plc_finalist_s4242] t=   2.6s step=   36 sl=128 L=4 tok=   73,728 val_bpb=4.1815 tok/s=28,649
+[C049_looped_plc_finalist_s4242] t=   3.5s step=   44 sl=128 L=4 tok=   90,112 val_bpb=3.8134 tok/s=25,423
+[C049_looped_plc_finalist_s4242] t=   5.0s step=   63 sl=128 L=4 tok=  129,024 val_bpb=3.3579 tok/s=25,686
+[C049_looped_plc_finalist_s4242] t=   7.5s step=   99 sl=128 L=4 tok=  202,752 val_bpb=3.0445 tok/s=27,032
+[C049_looped_plc_finalist_s4242] t=  10.1s step=  128 sl=256 L=4 tok=  278,528 val_bpb=2.8810 tok/s=27,584
+[C049_looped_plc_finalist_s4242] t=  15.0s step=  158 sl=256 L=4 tok=  401,408 val_bpb=2.7536 tok/s=26,759
+[C049_looped_plc_finalist_s4242] t=  20.1s step=  193 sl=256 L=4 tok=  544,768 val_bpb=2.6614 tok/s=27,164
+[C049_looped_plc_finalist_s4242] t=  30.1s step=  226 sl=512 L=4 tok=  770,048 val_bpb=2.5413 tok/s=25,617
+[C049_looped_plc_finalist_s4242] t=  60.1s step=  314 sl=512 L=4 tok=1,490,944 val_bpb=2.3873 tok/s=24,797
+[C049_looped_plc_finalist_s4242] t=  90.1s step=  397 sl=512 L=4 tok=2,170,880 val_bpb=2.3049 tok/s=24,093
+[C049_looped_plc_finalist_s4242] t= 120.2s step=  485 sl=512 L=4 tok=2,891,776 val_bpb=2.2429 tok/s=24,062
+[C049_looped_plc_finalist_s4242] t= 150.2s step=  570 sl=512 L=4 tok=3,588,096 val_bpb=2.0982 tok/s=23,882
+[C049_looped_plc_finalist_s4242] t= 180.1s step=  666 sl=512 L=4 tok=4,374,528 val_bpb=1.9417 tok/s=24,284
+[C049_looped_plc_finalist_s4242] FINAL feasible=True val_bpb=1.9325 speedup_vs_gpt2=35.85x (interp=37.26x) speedup_vs_tinytrans=35.85x

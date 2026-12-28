@@ -1,0 +1,9 @@
+{
+  "trial_id": "T038_looped_d256_1x4_splitopt",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.300239719916135, speedup_vs_gpt2=17.86x (interp 20.0x), speedup_vs_tinytrans=17.86x, tok/s=25934.9, params=2497676",
+  "suspected_cause": "Splitting compiled fwd+bwd from Muon fixes the 6.7x looped-Muon compile bottleneck; conv_in_core gives every loop local n-gram refinement."
+}

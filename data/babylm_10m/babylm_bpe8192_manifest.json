@@ -1,0 +1,9 @@
+{
+  "dataset": "BabyLM-community/BabyLM-2026-Strict-Small",
+  "word_count": 10000000,
+  "tokenizer_path": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/data/babylm_10m/babylm_bpe8192.json",
+  "tokenizer_sha256": "4b9dc1e15800529b62637f8735e8f2fb7fb9f547907b08e0d5f66c67b9e43d56",
+  "train_seconds": 3.953,
+  "vocab_size": 8192,
+  "train_tokens": 17238442
+}

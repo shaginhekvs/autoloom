@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="ribbonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="ribbonTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="ribbonAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="ribbonLoop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect width="1200" height="520" fill="#FFFFFF"/>
+
+  <!-- Section Headers -->
+  <text x="36" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#64748B">A. AUTOLOOM SELF-EVOLVING HARNESS (SIM + FROZEN ANTI-CHEAT GATE)</text>
+  <line x1="36" y1="44" x2="575" y2="44" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="615" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.08em" fill="#64748B">B. EVOLVED LOOPED RECURRENT-DEPTH ARCHITECTURE (2.50M PARAMS)</text>
+  <line x1="615" y1="44" x2="1164" y2="44" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Vertical Panel Divider -->
+  <line x1="595" y1="24" x2="595" y2="496" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- ==================== PANEL A FLOW RIBBONS (UNDER CARDS) ==================== -->
+  <!-- SIM -> Proposer -->
+  <path d="M 278 130 C 315 130, 315 130, 348 130 L 348 158 C 315 158, 315 158, 278 158 Z" fill="url(#ribbonBlue)"/>
+  <!-- Proposer -> Anti-Cheat Gate -->
+  <path d="M 445 206 C 445 232, 445 236, 445 256 L 473 256 C 473 236, 473 232, 473 206 Z" fill="url(#ribbonAmber)"/>
+  <!-- Anti-Cheat Gate -> Archive/SIM Feedback -->
+  <path d="M 348 342 C 308 342, 308 342, 278 342 L 278 370 C 308 370, 308 370, 348 370 Z" fill="url(#ribbonTeal)"/>
+  <!-- Archive -> SIM upward feedback ribbon -->
+  <path d="M 142 296 C 142 268, 142 248, 142 222 L 170 222 C 170 248, 170 268, 170 296 Z" fill="url(#ribbonTeal)"/>
+
+  <!-- ==================== PANEL A CARDS ==================== -->
+  <!-- 1. Self-Improvement Memory (SIM) -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="70" width="242" height="152" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="36" y="70" width="5" height="152" rx="2" fill="#3B82F6"/>
+  </g>
+  <rect x="52" y="82" width="18" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="61" y="95" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">1</text>
+  <text x="78" y="95" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Self-Improvement Memory</text>
+  <text x="52" y="118" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">Mechanism-grouped principles &amp; dead ends:</text>
+  <rect x="52" y="128" width="96" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+  <text x="100" y="143" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E40AF">Systems / Kernels</text>
+  <rect x="154" y="128" width="110" height="22" rx="11" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="0.8"/>
+  <text x="209" y="143" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#166534">Muon + WSD Opt</text>
+  <rect x="52" y="156" width="106" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="0.8"/>
+  <text x="105" y="171" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3730A3">Looped Depth</text>
+  <rect x="164" y="156" width="100" height="22" rx="11" fill="#FEF3C7" stroke="#FDE68A" stroke-width="0.8"/>
+  <text x="214" y="171" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#92400E">Seq Curriculum</text>
+  <text x="52" y="204" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#64748B">Routes mutations &amp; crossovers by diagnosis</text>
+
+  <!-- 2. Candidate Proposer -->
+  <g filter="url(#shadow)">
+    <rect x="348" y="70" width="224" height="136" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="348" y="70" width="5" height="136" rx="2" fill="#6366F1"/>
+  </g>
+  <rect x="364" y="82" width="18" height="18" rx="9" fill="#E0E7FF"/>
+  <text x="373" y="95" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#4338CA">2</text>
+  <text x="390" y="95" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Bounded Candidate</text>
+  <text x="364" y="118" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">Single-factor ablation or</text>
+  <text x="364" y="135" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">multi-parent crossover</text>
+  <text x="364" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#64748B">• Portable design first</text>
+  <text x="364" y="174" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#64748B">• Optional Metal / MLX kernels</text>
+  <text x="364" y="190" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#64748B">• Random init from scratch</text>
+
+  <!-- 3. Immutable Anti-Cheat Evaluator -->
+  <g filter="url(#shadow)">
+    <rect x="348" y="256" width="224" height="184" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="348" y="256" width="5" height="184" rx="2" fill="#EF4444"/>
+  </g>
+  <rect x="364" y="268" width="18" height="18" rx="9" fill="#FEE2E2"/>
+  <text x="373" y="281" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#B91C1C">3</text>
+  <text x="390" y="281" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Frozen Evaluator Gate</text>
+  <text x="364" y="304" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">Strict non-bypassable checks:</text>
+  <text x="364" y="324" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">✓ Step-0 BPB ∈ [7.5, 9.5]</text>
+  <text x="364" y="342" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">✓ Pre/Post causality perturbation</text>
+  <text x="364" y="360" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">✓ Tokenizer-invariant byte BPB</text>
+  <text x="364" y="378" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">✓ Wall-clock incl. JIT &amp; sync</text>
+  <text x="364" y="396" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">✓ Sealed test locked till confirm</text>
+  <rect x="364" y="408" width="188" height="20" rx="10" fill="#FEF2F2" stroke="#FECACA" stroke-width="0.8"/>
+  <text x="458" y="422" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#991B1B">Fail any guard → Immediate Reject</text>
+
+  <!-- 4. Pareto Archive & Diagnosis -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="296" width="242" height="144" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="36" y="296" width="5" height="144" rx="2" fill="#0D9488"/>
+  </g>
+  <rect x="52" y="308" width="18" height="18" rx="9" fill="#CCFBF1"/>
+  <text x="61" y="321" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">4</text>
+  <text x="78" y="321" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Pareto Archive &amp; Ledger</text>
+  <text x="52" y="344" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">Retains behaviorally diverse winners:</text>
+  <text x="52" y="364" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">• Speedup vs. Clean GPT-2 (180s)</text>
+  <text x="52" y="381" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">• Final 180s val &amp; sealed test BPB</text>
+  <text x="52" y="398" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#334155">• Token-efficiency ratio (no HW bias)</text>
+  <text x="52" y="421" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F766E">Feeds causal lessons back to SIM ↑</text>
+
+  <!-- Panel A bottom caption strip -->
+  <rect x="36" y="458" width="536" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="304" y="478" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#475569">43 Discovery Trials → 6 Reserved 3-Seed Sealed Confirmations → 2 Zero-Tuning TinyStories Transfers</text>
+
+  <!-- ==================== PANEL B FLOW RIBBONS (UNDER CARDS) ==================== -->
+  <!-- Input -> Prelude -->
+  <path d="M 730 100 L 758 100 L 758 128 L 730 128 Z" fill="url(#ribbonBlue)"/>
+  <!-- Prelude -> Recurrent Core -->
+  <path d="M 885 162 C 885 186, 885 190, 885 206 L 913 206 C 913 190, 913 186, 913 162 Z" fill="url(#ribbonLoop)"/>
+  <!-- Recurrent self-loop ribbon on right of Core -->
+  <path d="M 1072 232 C 1138 232, 1138 318, 1072 318 L 1072 300 C 1114 300, 1114 250, 1072 250 Z" fill="url(#ribbonLoop)"/>
+  <!-- Prelude h_pre input injection ribbon on left of Core -->
+  <path d="M 758 142 C 672 142, 672 276, 758 276 L 758 260 C 694 260, 694 158, 758 158 Z" fill="url(#ribbonTeal)"/>
+  <!-- Core -> Coda -->
+  <path d="M 885 344 C 885 362, 885 368, 885 384 L 913 384 C 913 368, 913 362, 913 344 Z" fill="url(#ribbonBlue)"/>
+
+  <!-- ==================== PANEL B CARDS ==================== -->
+  <!-- Raw Bytes Input -->
+  <g filter="url(#shadow)">
+    <rect x="615" y="72" width="115" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="615" y="72" width="4" height="86" rx="2" fill="#64748B"/>
+  </g>
+  <text x="674" y="96" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">UTF-8 Bytes</text>
+  <text x="674" y="114" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#475569">Vocab = 256</text>
+  <text x="674" y="131" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">Emb (d=256)</text>
+  <text x="674" y="146" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">+ RMSNorm (x₀)</text>
+
+  <!-- Prelude Block (1L) -->
+  <g filter="url(#shadow)">
+    <rect x="758" y="70" width="314" height="92" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="758" y="70" width="5" height="92" rx="2" fill="#3B82F6"/>
+  </g>
+  <text x="774" y="93" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Prelude Block (1 Layer)</text>
+  <rect x="965" y="78" width="94" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+  <text x="1012" y="92" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">Produces h_pre, v₀</text>
+  <text x="774" y="116" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">Causal Depthwise Conv1d (k=4, SiLU)</text>
+  <text x="774" y="133" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">→ RoPE + QK-Norm Causal SDPA → ReLU² MLP</text>
+  <text x="774" y="150" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">Extracts byte n-grams &amp; first-layer value residual v₀</text>
+
+  <!-- Input Injection annotation -->
+  <text x="646" y="216" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">h_pre inject</text>
+  <text x="646" y="230" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#64748B">(r &gt; 0, αᵣ)</text>
+
+  <!-- Stacked Depth Shadow Cards for Shared Recurrent Core x 4 -->
+  <rect x="768" y="216" width="314" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="763" y="211" width="314" height="134" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <g filter="url(#shadow)">
+    <rect x="758" y="206" width="314" height="134" rx="10" fill="#FFFFFF" stroke="#818CF8" stroke-width="1.5"/>
+    <rect x="758" y="206" width="5" height="134" rx="2" fill="#6366F1"/>
+  </g>
+  <text x="774" y="229" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Shared Recurrent Core (1L × 4 Loops)</text>
+  <rect x="774" y="238" width="136" height="20" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="0.8"/>
+  <text x="842" y="252" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" fill="#4338CA">4 Shared Iterations (Fixed)</text>
+  <rect x="918" y="238" width="140" height="20" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="0.8"/>
+  <text x="988" y="252" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" fill="#166534">+ Step Emb eᵣ &amp; ValueRes</text>
+  <text x="774" y="278" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">h ← RMSNorm(h + αᵣ · h_pre) + eᵣ</text>
+  <text x="774" y="297" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">Causal Conv1d (k=4, SiLU) → QK-Norm SDPA(v₀)</text>
+  <text x="774" y="316" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">→ ReLU² MLP  (6 effective layers in 3 unique blocks)</text>
+  <text x="774" y="332" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#64748B">Split-compiled fwd/bwd + 3-step Newton-Schulz Muon</text>
+
+  <!-- Loop arrow label -->
+  <text x="1138" y="272" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#4338CA">R = 4</text>
+  <text x="1138" y="286" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#64748B">loops</text>
+
+  <!-- Coda & Untied Output Head -->
+  <g filter="url(#shadow)">
+    <rect x="758" y="384" width="314" height="106" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="758" y="384" width="5" height="106" rx="2" fill="#0D9488"/>
+  </g>
+  <text x="774" y="407" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Coda (1L) + Untied Output Head</text>
+  <text x="774" y="428" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">x₀ residual mix → Attention + ReLU² MLP → RMSNorm</text>
+  <text x="774" y="446" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#475569">→ Untied Linear (std=0.01, +65K params) → Softcap(30)</text>
+  <rect x="768" y="458" width="294" height="22" rx="11" fill="#F0FDFA" stroke="#99F6E4" stroke-width="0.8"/>
+  <text x="915" y="473" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#0F766E">enwik8 Sealed Test: 1.9235 BPB (31.8× faster, 37.5× fewer tok)</text>
+</svg>

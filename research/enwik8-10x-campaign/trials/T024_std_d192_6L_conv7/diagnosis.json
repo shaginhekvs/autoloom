@@ -1,0 +1,9 @@
+{
+  "trial_id": "T024_std_d192_6L_conv7",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "failed",
+  "failure_category": "artifact",
+  "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=2986191",
+  "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+}

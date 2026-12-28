@@ -1,0 +1,9 @@
+{
+  "trial_id": "T028_std_d256_4L_fp16",
+  "family": "systems-throughput",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=3.2348658507689834, speedup_vs_gpt2=3.9x (interp 3.94x), speedup_vs_tinytrans=3.9x, tok/s=3770.2, params=3547146",
+  "suspected_cause": "Apple M1 Pro has native FP16 ALUs (2x rate vs emulated bf16), increasing throughput if gradients stay finite."
+}

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T034_std_d256_4L_fusedconv_silu",
+  "family": "systems-throughput",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.2418933098670095, speedup_vs_gpt2=59.62x (interp 83.43x), speedup_vs_tinytrans=88.39x, tok/s=32895.0, params=3285002",
+  "suspected_cause": "Eliminates 4 dxd gate matmuls and Python slice loops, boosting tok/s and step rate."
+}

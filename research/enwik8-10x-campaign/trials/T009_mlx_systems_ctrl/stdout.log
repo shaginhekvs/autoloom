@@ -1,0 +1,2 @@
+[T009_mlx_systems_ctrl] arch=standard params=10,720,512 step0_bpb=10.6233 init_ok=False causal_ok=True
+[T009_mlx_systems_ctrl] FINAL feasible=False val_bpb=None speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

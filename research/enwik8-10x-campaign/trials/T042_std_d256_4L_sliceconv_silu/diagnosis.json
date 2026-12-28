@@ -1,0 +1,9 @@
+{
+  "trial_id": "T042_std_d256_4L_sliceconv_silu",
+  "family": "crossover-evolution",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.2472467264160514, speedup_vs_gpt2=59.6x (interp 89.0x), speedup_vs_tinytrans=89.76x, tok/s=32666.1, params=3285002",
+  "suspected_cause": "Restores 1.7x faster slice-conv throughput while keeping T034 fast 3s crossing and lower FLOPs."
+}

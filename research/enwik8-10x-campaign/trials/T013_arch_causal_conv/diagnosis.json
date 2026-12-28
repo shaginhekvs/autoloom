@@ -1,0 +1,9 @@
+{
+  "trial_id": "T013_arch_causal_conv",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=3.977112232707441, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=19729.5, params=11617551",
+  "suspected_cause": "Local causal conv captures UTF-8 byte n-grams and XML tags in O(T), letting attention focus on long-range structure."
+}

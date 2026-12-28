@@ -1,0 +1,9 @@
+{
+  "trial_id": "T022_looped_d256_2x3_curr",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "failed",
+  "failure_category": "artifact",
+  "observation": "val_bpb=None, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=None, params=3349005",
+  "suspected_cause": "Failed anti-cheat guard or diverged/NaN"
+}

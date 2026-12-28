@@ -1,0 +1,89 @@
+{
+  "label": "autoloom_v7_std_6L512_V8k_ts_28800s",
+  "params": 27286287,
+  "vocab_size": 8192,
+  "train_seconds": 28800.0,
+  "tokenizer_train_seconds": 1.524,
+  "tokens_seen": 375468032,
+  "guards": {
+    "init": {
+      "step0_bpb": 3.1097,
+      "passed": true
+    },
+    "causal_pre": {
+      "guard": "causality_check_bpe",
+      "cut_position": 41,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 0.6005859375,
+      "passed": true
+    },
+    "causal_post": {
+      "guard": "causality_check_bpe",
+      "cut_position": 41,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 11.863080978393555,
+      "passed": true
+    }
+  },
+  "eval_512_official_val": {
+    "bpb": 0.56033525202117,
+    "bpb_ci95": [
+      0.5464950369494701,
+      0.569835264039333
+    ],
+    "byte_perplexity": 1.474611846295946,
+    "num_stories": 512,
+    "total_predicted_bytes": 404877
+  },
+  "hf_target_bpb": 0.6065903255888173,
+  "target_20pct_bpb": 0.4853,
+  "pct_lower_bpb_vs_hf": 7.63,
+  "beat_20pct_hf_tinystories_3m": false,
+  "curve": [
+    {
+      "train_seconds": 300.2,
+      "tokens_seen": 3919872,
+      "val128_bpb": 0.9150538854295286
+    },
+    {
+      "train_seconds": 600.2,
+      "tokens_seen": 7839744,
+      "val128_bpb": 0.8130886625256107
+    },
+    {
+      "train_seconds": 1200.1,
+      "tokens_seen": 15675392,
+      "val128_bpb": 0.7559576085380192
+    },
+    {
+      "train_seconds": 1800.3,
+      "tokens_seen": 23527424,
+      "val128_bpb": 0.73105309064806
+    },
+    {
+      "train_seconds": 2700.1,
+      "tokens_seen": 35299328,
+      "val128_bpb": 0.7148964611037304
+    },
+    {
+      "train_seconds": 3600.3,
+      "tokens_seen": 47075328,
+      "val128_bpb": 0.7033068179353833
+    },
+    {
+      "train_seconds": 4500.3,
+      "tokens_seen": 58851328,
+      "val128_bpb": 0.6962734471602918
+    },
+    {
+      "train_seconds": 5400.0,
+      "tokens_seen": 70627328,
+      "val128_bpb": 0.6973481628927058
+    },
+    {
+      "train_seconds": 6300.0,
+      "tokens_seen": 82403328,
+      "val128_bpb": 0.6898257314438818
+    }
+  ]
+}

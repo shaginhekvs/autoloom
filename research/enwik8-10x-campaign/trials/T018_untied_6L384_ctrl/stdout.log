@@ -1,0 +1,2 @@
+[T018_untied_6L384_ctrl] arch=standard params=11,715,855 step0_bpb=8.0000 init_ok=True causal_ok=False
+[T018_untied_6L384_ctrl] FINAL feasible=False val_bpb=None speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

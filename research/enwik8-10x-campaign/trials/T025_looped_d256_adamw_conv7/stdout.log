@@ -1,0 +1,2 @@
+[T025_looped_d256_adamw_conv7] arch=looped params=2,562,700 step0_bpb=8.0000 init_ok=True causal_ok=False
+[T025_looped_d256_adamw_conv7] FINAL feasible=False val_bpb=None speedup_vs_gpt2=Nonex (interp=Nonex) speedup_vs_tinytrans=Nonex

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T029_looped_d256_1x4_curr",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.8376917601563036, speedup_vs_gpt2=9.86x (interp 11.61x), speedup_vs_tinytrans=14.32x, tok/s=5737.5, params=2561932",
+  "suspected_cause": "Combines Stage 1 winner (looped progressive unrolling) with untied lm_head & M1 Pro compute-optimal d=256."
+}

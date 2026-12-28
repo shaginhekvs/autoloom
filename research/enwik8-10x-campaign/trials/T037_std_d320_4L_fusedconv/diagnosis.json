@@ -1,0 +1,9 @@
+{
+  "trial_id": "T037_std_d320_4L_fusedconv",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.3075624741613865, speedup_vs_gpt2=44.28x (interp 56.02x), speedup_vs_tinytrans=58.88x, tok/s=21085.8, params=5089162",
+  "suspected_cause": "Higher representational width should push 60s val_bpb well below 2.0 while staying >30x faster than GPT-2."
+}

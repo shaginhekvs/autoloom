@@ -1,0 +1,16 @@
+[T037_std_d320_4L_fusedconv] arch=standard params=5,089,162 step0_bpb=8.0259 init_ok=True causal_ok=True
+[T037_std_d320_4L_fusedconv] t=   1.0s step=   10 sl=128 L=None tok=   20,480 val_bpb=5.1007 tok/s=19,553
+[T037_std_d320_4L_fusedconv] t=   2.0s step=   22 sl=128 L=None tok=   45,056 val_bpb=3.8626 tok/s=22,423
+[T037_std_d320_4L_fusedconv] t=   3.1s step=   34 sl=128 L=None tok=   69,632 val_bpb=3.4352 tok/s=22,770
+[T037_std_d320_4L_fusedconv] t=   4.1s step=   42 sl=128 L=None tok=   86,016 val_bpb=3.3165 tok/s=21,154
+[T037_std_d320_4L_fusedconv] t=   5.1s step=   50 sl=128 L=None tok=  102,400 val_bpb=3.1889 tok/s=20,050
+[T037_std_d320_4L_fusedconv] t=   7.6s step=   71 sl=256 L=None tok=  167,936 val_bpb=2.9452 tok/s=21,988
+[T037_std_d320_4L_fusedconv] t=  10.1s step=   83 sl=256 L=None tok=  217,088 val_bpb=2.8294 tok/s=21,451
+[T037_std_d320_4L_fusedconv] t=  12.6s step=   98 sl=256 L=None tok=  278,528 val_bpb=2.7456 tok/s=22,106
+[T037_std_d320_4L_fusedconv] t=  15.1s step=  105 sl=256 L=None tok=  307,200 val_bpb=2.7388 tok/s=20,399
+[T037_std_d320_4L_fusedconv] t=  18.1s step=  115 sl=512 L=None tok=  389,120 val_bpb=2.6408 tok/s=21,455
+[T037_std_d320_4L_fusedconv] t=  25.4s step=  132 sl=512 L=None tok=  528,384 val_bpb=2.5719 tok/s=20,778
+[T037_std_d320_4L_fusedconv] t=  35.2s step=  159 sl=512 L=None tok=  749,568 val_bpb=2.4839 tok/s=21,284
+[T037_std_d320_4L_fusedconv] t=  45.3s step=  186 sl=512 L=None tok=  970,752 val_bpb=2.4323 tok/s=21,439
+[T037_std_d320_4L_fusedconv] t=  60.0s step=  222 sl=512 L=None tok=1,265,664 val_bpb=2.3076 tok/s=21,086
+[T037_std_d320_4L_fusedconv] FINAL feasible=True val_bpb=2.3076 speedup_vs_gpt2=44.28x (interp=56.02x) speedup_vs_tinytrans=58.88x

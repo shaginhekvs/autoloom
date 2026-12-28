@@ -1,0 +1,5 @@
+{
+  "verdict": "provisional-winner",
+  "promote_incumbent": true,
+  "reason": "Improved frontier: speedup_vs_gpt2=17.79x (interp 20.63x), val_bpb=2.2702 (vs GPT-2 3.4169)"
+}

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T012_arch_relu2_vres_unet",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=4.204754680395126, speedup_vs_gpt2=0.0x (interp 0.0x), speedup_vs_tinytrans=0.0x, tok/s=20480.2, params=10721295",
+  "suspected_cause": "ReLU^2 is faster and sparser; value/x0/U-Net skips improve gradient flow from step 1."
+}

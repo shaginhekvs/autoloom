@@ -1,0 +1,9 @@
+{
+  "trial_id": "T033_looped_d256_adamw_conv7",
+  "family": "optimizer-dynamics",
+  "optimization_target": "training_harness",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.298585250740871, speedup_vs_gpt2=17.91x (interp 19.28x), speedup_vs_tinytrans=17.91x, tok/s=38515.6, params=2562700",
+  "suspected_cause": "Eliminates Newton-Schulz overhead to test if pure high-LR AdamW + QK-Norm is faster in wall-clock for compact looped models."
+}

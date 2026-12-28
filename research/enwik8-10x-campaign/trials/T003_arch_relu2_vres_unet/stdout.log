@@ -1,0 +1,1 @@
+[T003_arch_relu2_vres_unet] arch=standard params=10,721,295 step0_bpb=23.6884 init_ok=False causal_ok=True

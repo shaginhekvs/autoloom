@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py", line 385, in <module>
+    main()
+  File "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/candidates/run_mlx_trial.py", line 379, in main
+    print(f"[{res['label']}] FINAL val_bpb={res.get('final_val_bpb'):.4f} "
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

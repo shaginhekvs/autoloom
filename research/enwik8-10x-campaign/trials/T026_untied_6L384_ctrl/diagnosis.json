@@ -1,0 +1,9 @@
+{
+  "trial_id": "T026_untied_6L384_ctrl",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.270160767948255, speedup_vs_gpt2=17.79x (interp 20.63x), speedup_vs_tinytrans=23.64x, tok/s=21115.9, params=11715855",
+  "suspected_cause": "Restores 19.6x stronger output-layer gradients from step 0 while keeping exact 8.0000 step-0 BPB."
+}

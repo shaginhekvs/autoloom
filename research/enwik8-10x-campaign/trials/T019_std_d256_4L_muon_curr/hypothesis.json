@@ -1,0 +1,92 @@
+{
+  "reserved_at": "2026-12-24T17:29:53Z",
+  "trial_id": "T019_std_d256_4L_muon_curr",
+  "parent_ids": [
+    "T018_untied_6L384_ctrl",
+    "T016_curr_seq_ramp"
+  ],
+  "optimization_target": "artifact",
+  "family": "crossover-evolution",
+  "hypothesis": "Compute-optimal 4L/256d Standard + Causal Conv + ReLU^2 + ValueRes + U-Net + untied lm_head + Muon(ns=3) + fast early seq curriculum (128@16->256@16->512@16).",
+  "mechanism": "High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s.",
+  "counterexample": "Smaller 3.3M model may plateau worse at 60s than 6L/384d.",
+  "model_config": {
+    "arch_type": "standard",
+    "vocab_size": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "mlp_ratio": 4.0,
+    "mlp_act": "relu2",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "tie_embeddings": false,
+    "logit_cap": 30.0,
+    "use_conv": true,
+    "conv_kernel": 4,
+    "value_residual": true,
+    "x0_residual": true,
+    "unet_skips": true,
+    "n_prelude": 1,
+    "n_loop_layers": 1,
+    "n_loops": 4,
+    "n_coda": 1,
+    "loop_input_inject": true,
+    "loop_step_emb": true,
+    "dtype": "bfloat16"
+  },
+  "train_config": {
+    "seed": 1337,
+    "budget_seconds": 60.0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "use_muon": true,
+    "lr_adam": 0.004,
+    "lr_muon": 0.03,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "muon_momentum": 0.95,
+    "ns_steps": 3,
+    "weight_decay": 0.02,
+    "grad_clip": 1.0,
+    "z_loss_coef": 0.0001,
+    "schedule": "wsd",
+    "warmup_frac": 0.03,
+    "cooldown_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "seq_curriculum": [
+      [
+        0.0,
+        128,
+        16
+      ],
+      [
+        0.12,
+        256,
+        16
+      ],
+      [
+        0.3,
+        512,
+        16
+      ]
+    ],
+    "loop_curriculum": [],
+    "use_compile": true,
+    "eval_marks": [
+      1.5,
+      3.0,
+      5.0,
+      7.5,
+      10.0,
+      12.5,
+      15.0,
+      18.0,
+      25.0,
+      35.0,
+      45.0,
+      60.0
+    ]
+  }
+}

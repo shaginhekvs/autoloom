@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoLoom: Self-Evolving Pretraining Harnesses and Looped Recurrent-Depth Architectures</title>
+<style>
+  :root {
+    --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --bg: #ffffff; --card: #f8fafc; --accent: #1d4ed8; --teal: #0f766e;
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text); background: var(--bg);
+    max-width: 920px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem;
+    line-height: 1.68; font-size: 16.5px;
+  }
+  header { text-align: center; border-top: 2.5px solid #0f172a; border-bottom: 1px solid #94a3b8; padding: 1.2rem 0; margin-bottom: 1.8rem; }
+  h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 0.6rem; color: #0f172a; }
+  .author { font-size: 1.1rem; font-weight: 700; margin: 0.3rem 0 0.15rem; }
+  .date { font-size: 0.92rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  .abstract { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 1.2rem 1.4rem; border-radius: 6px; margin-bottom: 2rem; font-size: 0.96rem; }
+  .abstract h2 { margin-top: 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; margin-top: 2.2rem; color: #0f172a; }
+  h3 { font-size: 1.1rem; margin-top: 1.4rem; color: #0f172a; }
+  figure { margin: 1.8rem 0; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  figure img { max-width: 100%; height: auto; }
+  figcaption { font-size: 0.9rem; color: #334155; text-align: left; margin-top: 0.75rem; font-family: -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.88rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.6rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: var(--card); font-weight: 700; border-top: 2px solid #0f172a; border-bottom: 1.5px solid #0f172a; }
+  tr.highlight { background: #f0fdfa; font-weight: 600; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 1.4rem 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; }
+  .kpi .val { font-size: 1.4rem; font-weight: 800; color: var(--teal); }
+  .kpi .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  .eq { text-align: center; margin: 1rem 0; font-style: italic; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AutoLoom: Self-Evolving Pretraining Harnesses and Looped Recurrent-Depth Architectures for Order-of-Magnitude Faster Small Language Models</h1>
+  <div class="author">Keshav Singh</div>
+  <div class="date">December 28, 2026 &middot; Companion PDF: <a href="AutoLoom_Pretraining_SLM_Paper.pdf">AutoLoom_Pretraining_SLM_Paper.pdf</a> &middot; Provenance: <a href="claims.json">claims.json</a>, <a href="manifest.json">manifest.json</a></div>
+</header>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>Pretraining small language models (SLMs) locally on consumer laptops and unified-memory edge workstations remains the default entry point for open research, education, and privacy-sensitive deployment, yet standard PyTorch training loops converge slowly and waste most of their finite wall-clock budget on poorly conditioned updates and unoptimized memory traffic. We introduce <strong>AutoLoom</strong>, a portable, self-evolving pretraining harness guided by a mechanism-grouped Self-Improvement Memory (SIM) and guarded by an immutable, tokenizer-invariant byte-level acceptance evaluator that enforces random-initialization provenance, pre- and post-training causal perturbation checks, and sealed holdout isolation. Through structured single-factor ablations and SIM-guided crossovers, AutoLoom discovers two Pareto-optimal byte-level architectures&mdash;a 3.29M-parameter <em>Standard Hybrid Transformer</em> and a 2.50M-parameter <em>Looped Recurrent-Depth Transformer</em> that reuses a single shared core four times to realize six effective layers&mdash;paired with an optional Apple Silicon compiled execution path. On the established <code>enwik8</code> benchmark (180&thinsp;s wall-clock budget, three independent random seeds), the Standard Hybrid reaches the Clean GPT-2 baseline's 180.1&thinsp;s validation quality (3.4169 bits-per-byte) in 3.52&ndash;7.63&thinsp;s (<strong>36.91&times;</strong> conservative, <strong>44.51&times;</strong> interpolated wall-clock speedup; <strong>34.02&times;</strong> fewer training tokens) and finishes at <strong>1.9812 &plusmn; 0.0095</strong> sealed test BPB. At full 180&thinsp;s pretraining, the smaller 2.50M-parameter Looped Recurrent-Depth Transformer overtakes the unrolled model across every seed, achieving <strong>1.9235 &plusmn; 0.0320</strong> sealed test BPB (best seed 1.8963, 95% CI [1.871, 1.922]) with <strong>31.83&times;</strong> conservative (<strong>36.55&times;</strong> interpolated) wall-clock speedup (180.1&thinsp;s &rarr; 5.02&ndash;7.56&thinsp;s) and <strong>37.53&times;</strong> fewer training tokens. Under zero-tuning cross-domain transfer to <code>TinyStories</code> (60&thinsp;s budget), the same Looped Recurrent-Depth model crosses the Clean GPT-2 baseline's 60.4&thinsp;s quality in <strong>2.02&thinsp;s</strong> (<strong>29.72&times;</strong> speedup, <strong>20.15&times;</strong> fewer tokens) and cuts sealed test byte-level perplexity by <strong>3.75&times;</strong> (from 10.08 to <strong>2.69</strong>) using 4.4&times; fewer parameters. Extending pretraining 10&times; longer to a 30-minute (1,800&thinsp;s) Apertus-style high token-to-parameter regime, byte-level AutoLoom models maintain <strong>10.0&times;&ndash;12.0&times;</strong> speedup over a matched-size Apertus-style baseline (GQA, xIELU, AdEMAMix, WSD) on the identical MLX backend and reach <strong>1.4762</strong> (Standard) and <strong>1.5016</strong> (Looped) sealed test BPB. Co-evolving representation via a 100% lossless train-only Byte-Level BPE-4096 tokenizer (trained in 1.26&thinsp;s, included in wall-clock time) plus 1&minus;&radic;p WSD decay, Muon momentum warmup, and asynchronous Metal pipelining (<em>AutoLoom Harness v3</em>) generalizes the <strong>&gt;10&times; speedup directly to 30-minute 10.94M Clean GPT-2</strong> across all 3 seeds for both Standard Hybrid (<strong>13.99&times;</strong>; 13.85&times; incl. tokenizer; 1.5059 sealed test BPB in 180&thinsp;s) and Looped Recurrent-Depth (<strong>11.99&times;</strong>; 11.89&times; incl. tokenizer; 1.5850 sealed test BPB in 180&thinsp;s), reaching <strong>1.3452</strong> sealed <code>enwik8</code> test BPB (PPL <strong>2.54</strong>, 95% CI [1.300, 1.368]) in 30 minutes and <strong>1.2836</strong> (Looped 8.46M) / <strong>1.2838</strong> (Standard 13.78M, PPL <strong>2.43</strong>) in 1-hour scaled runs. Evaluated directly against public Hugging Face checkpoints, AutoLoom models trained from scratch on M1 Pro beat <code>roneneldan/TinyStories-3M</code> (8.28M total params, 0.6066 BPB) with a 17.5% smaller 6.83M Standard Hybrid (<strong>0.6050</strong> BPB in 40 min) and cut BPB by <strong>17.00%</strong> to <strong>0.5035</strong> BPB (PPL <strong>1.42</strong>, 95% CI [0.491, 0.513]) with a 20.99M wide 4L/512d model in 4.5 hours. On BabyLM Strict-Small (10M words, 67 BLiMP subtasks, 13,400 minimal pairs), AutoLoom beats <code>BabyLM-community/babylm-baseline-10m-gpt2</code> (98.43M params, 63.14% macro accuracy) with an <strong>8.5&times; smaller</strong> 11.61M Looped causal model (<strong>63.52%</strong> in 40 min), a <strong>10.9&times; smaller</strong> 9.02M MLM (<strong>65.41%</strong> in 3.5h), and a 4-model diverse MLM+Causal ensemble (<strong>67.61%</strong>, <strong>+4.47&thinsp;pp</strong>, <strong>+34.03%</strong> gain above random chance, <strong>1.47&times; smaller</strong> than the single HF GPT-2). Extending AutoLoom end-to-end from our own from-scratch base models into post-training (zero external pretrained weights), a 17.5% smaller 6.83M <em>Pretrain &rarr; Supervised Fine-Tuning (SFT) &rarr; Verifiable Group Relative Policy Optimization (GRPO)</em> model beats <code>roneneldan/TinyStories-Instruct-3M</code> (8.28M) by <strong>+87.9%</strong> relative on exact verifiable word-inclusion accuracy (<strong>62.0%</strong> vs. 33.0%, per-word recall <strong>83.7%</strong> vs. 69.3%) while improving response BPB (<strong>0.4951</strong> vs. 0.5023) in 31 minutes; and a <strong>7.5&times; smaller</strong> 17.90M Looped BabyLM base aligned via reference-free Label-Smoothed Simple Preference Optimization (LS-SimPO) reaches <strong>63.20%</strong> sealed <code>UltraFeedback</code> preference accuracy vs. <code>HuggingFaceTB/SmolLM2-135M-Instruct</code>'s 53.20% (<strong>+10.00&thinsp;pp</strong>, <strong>+18.80%</strong> relative accuracy, <strong>+21.37%</strong> error reduction) at <strong>11.8&times;&ndash;17.3&times;</strong> higher throughput than <code>SmolLM2-135M</code> PyTorch MPS Direct Preference Optimization (DPO).</p>
+</section>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="val">31.8&times;&ndash;36.9&times;</div><div class="lbl">Verified wall-clock speedup on enwik8 (180.1s &rarr; 3.5&ndash;7.6s)</div></div>
+  <div class="kpi"><div class="val">37.53&times;</div><div class="lbl">Fewer training tokens (142.7K vs. 5.25M bytes)</div></div>
+  <div class="kpi"><div class="val">1.9235 BPB</div><div class="lbl">Looped 2.50M sealed enwik8 test BPB (vs. 3.4169 GPT-2)</div></div>
+  <div class="kpi"><div class="val">29.72&times; / 1.43 BPB</div><div class="lbl">Zero-tuning TinyStories transfer (60.4s &rarr; 2.02s, 2.69 PPL)</div></div>
+</div>
+
+<h2>1. Introduction</h2>
+<p>Local pretraining of small language models (SLMs) on consumer workstations is foundational to reproducible machine learning research, educational tooling, and edge AI development. Conventional reference implementations&mdash;from minimalist educational Transformers to standard PyTorch GPT-2 training loops&mdash;leave more than an order of magnitude of both wall-clock speed and sample efficiency on the table. We introduce <strong>AutoLoom</strong> (named for weaving recurrent architectural loops, optimization dynamics, and systems kernels together under a self-improving memory), which couples mechanism-grouped Self-Improvement Memory (SIM) with an immutable byte-level anti-cheat evaluator to co-evolve architectures, optimizers, curricula, and execution harnesses.</p>
+
+<h2>2. Problem Framing: Why Bits-Per-Byte (BPB) and Anti-Cheat Invariants</h2>
+<p>During training, every model minimizes standard per-token cross-entropy loss (negative log-likelihood in nats per token). For evaluation across heterogeneous vocabularies (byte-level <em>V</em> = 256, lossless train-only BPE <em>V</em> = 4,096&ndash;8,192, and public 50k-vocab GPT-2/GPT-Neo checkpoints), raw per-token cross-entropy is invalid because shrinking a vocabulary splits words into shorter, easier-to-predict pieces and artificially deflates per-token loss. We therefore evaluate exact <strong>Bits-Per-Byte (BPB)</strong>&mdash;total negative log-likelihood converted from nats to bits (&divide;&thinsp;ln&thinsp;2) and normalized by raw UTF-8 bytes rather than tokens (Shannon, 1948; Mahoney, 2011; Gao et al., 2020). For any fixed tokenizer, minimizing cross-entropy minimizes BPB identically, while across tokenizers BPB measures true lossless compression (8.0 BPB = uniform random bytes, 1.0 BPB = 8&times; compression, 0.50 BPB = 16&times; compression; byte perplexity = 2<sup>BPB</sup>). End-to-end wall-clock speedup factorizes into algorithmic token efficiency <em>S</em><sub>tok</sub> = <em>N</em><sub>ref</sub> / <em>N</em><sub>c</sub>(<em>B</em><sub>ref</sub>) multiplied by systems throughput ratio <em>S</em><sub>sys</sub>. Every candidate must pass three non-bypassable invariants enforced by the frozen evaluator: (1) step-0 random-init BPB &isin; [7.5, 9.5]; (2) pre- and post-training causal perturbation checks (mutating byte <em>t</em> = 256 leaves all prefix logits unchanged within 10<sup>&minus;3</sup> while changing suffix logits); and (3) sealed test split isolation until reserved final confirmation.</p>
+
+<h2>3. AutoLoom: Architecture and Training Loop</h2>
+<p>AutoLoom's portable design pairs a Prelude&ndash;Core&ndash;Coda (PLC) <strong>Looped Recurrent-Depth Transformer</strong> (Prelude 1L conv + Shared Core 1L conv &times; 4 fixed loops + Coda 1L = 6 effective layers in 2.50M parameters, with prelude input injection &alpha;<sub><em>r</em></sub>, per-loop step embeddings <em>e</em><sub><em>r</em></sub>, first-layer value residuals <em>v</em><sub>0</sub>, ReLU<sup>2</sup> MLPs, QK-Norm, RoPE, and an untied &sigma; = 0.01 output head) with 3-step Newton-Schulz Muon + AdamW, a Warmup&ndash;Stable&ndash;Decay (WSD) schedule, <em>z</em>-loss (10<sup>&minus;4</sup>), and a sequence-length curriculum (128 &rarr; 256 &rarr; 512). Optional Apple Silicon MLX platform optimizations add elementwise shift-and-multiply causal depthwise Conv1d (matching grouped <code>mx.conv1d</code> throughput at 32.7k vs. 32.9k tok/s without grouped-conv dependencies) and split compilation (compiling forward+backward while running the optimizer step eagerly) to resolve a 6.7&times; looped-Muon graph fusion slowdown.</p>
+
+<figure>
+  <img src="fig1_architecture.png" alt="AutoLoom self-evolving harness and Looped Recurrent-Depth Transformer architecture">
+  <figcaption><strong>Figure 1: AutoLoom couples a mechanism-grouped Self-Improvement Memory (SIM) with a non-bypassable anti-cheat evaluator to co-evolve recurrent-depth SLMs and their training loops.</strong> (A) Bounded discovery and confirmation workflow. (B) Evolved 2.50M-parameter Looped Recurrent-Depth Transformer realizing 6 effective layers in 3 unique transformer blocks.</figcaption>
+</figure>
+
+<h2>4. Evaluation and Results</h2>
+<p>All experiments ran serially on an Apple M1 Pro (14-core GPU, 16 GB unified RAM) under identical 180&thinsp;s budgets on <code>enwik8</code> (90M train / 5M val / 5M sealed test) and 60&thinsp;s zero-tuning transfer on <code>TinyStories</code> (80M train / 4M val / 4M sealed test).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model / Approach</th>
+      <th>Params</th>
+      <th>180s Val BPB</th>
+      <th>180s Sealed Test BPB</th>
+      <th>Time to 3.42 BPB</th>
+      <th>Wall Speedup</th>
+      <th>Token Speedup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Minimalist Educational Baseline (MPS fp32)</td><td>1.31M</td><td>3.5684</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td>BF16 Autocast GPT-2 Control (MPS bf16)</td><td>10.94M</td><td>3.6703</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+    <tr><td>Clean GPT-2 Baseline (MPS fp32)</td><td>10.94M</td><td>3.4169</td><td>&mdash;</td><td>180.1s</td><td>1.00&times;</td><td>1.00&times;</td></tr>
+    <tr><td>Standard Hybrid Transformer (4L, d=256)</td><td>3.29M</td><td>2.0147 &plusmn; 0.0119</td><td>1.9812 &plusmn; 0.0095</td><td>3.52&ndash;7.63s</td><td><strong>36.91&times;</strong> (44.51&times;)</td><td><strong>34.02&times;</strong></td></tr>
+    <tr class="highlight"><td>Looped Recurrent-Depth (1+1&times;4+1)</td><td>2.50M</td><td>1.9586 &plusmn; 0.0325</td><td>1.9235 &plusmn; 0.0320</td><td>5.02&ndash;7.56s</td><td><strong>31.83&times;</strong> (36.55&times;)</td><td><strong>37.53&times;</strong></td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="fig2_enwik8_curves.png" alt="Wall-clock speedup and algorithmic token efficiency on enwik8">
+  <figcaption><strong>Figure 2: Both AutoLoom finalists cross Clean GPT-2's 180&thinsp;s quality in 3.5&ndash;7.6&thinsp;s while requiring 34.0&times;&ndash;37.5&times; fewer training tokens.</strong> (A) Wall-clock validation BPB trajectories on <code>enwik8</code> (3-seed mean &plusmn; 1&sigma;). (B) Validation BPB vs. cumulative training bytes processed, proving predominantly algorithmic gains.</figcaption>
+</figure>
+
+<figure>
+  <img src="fig3_ablation_and_transfer.png" alt="Controlled 60s ablations and sealed holdout transfer">
+  <figcaption><strong>Figure 3: Controlled 60&thinsp;s ablations expose both high-leverage gains and critical failure modes, while zero-tuning <code>TinyStories</code> transfer confirms domain generality.</strong> (A) 60&thinsp;s <code>enwik8</code> ablations including FP16 underflow, fused-compile looped-Muon slowdown, and fixed vs. progressive loop depth. (B) Sealed holdout BPB on <code>enwik8</code> (180&thinsp;s) and <code>TinyStories</code> (60&thinsp;s zero-tuning transfer: 1.43 vs. 3.33 BPB).</figcaption>
+</figure>
+
+<h3>4.6 Long-Horizon (30-Minute) Apertus-Style Pretraining Verification</h3>
+<p>Extended 10&times; longer to 1,800&thinsp;s (30 minutes) per model on <code>enwik8</code> (up to 113.6M tokens, <em>D/N</em> = 30.8&times;&ndash;38.9&times;), both AutoLoom models trained stably without loss spikes, sustained <strong>10.00&times;&ndash;11.99&times;</strong> wall-clock speedup (<strong>12.65&times;&ndash;14.91&times;</strong> fewer tokens) over a matched-size Apertus-Style Dense MLX baseline (GQA 8:2, RoPE 500k, xIELU, AdEMAMix, WSD), and reached <strong>1.4762</strong> (Standard Hybrid, PPL 2.78) and <strong>1.5016</strong> (Looped, PPL 2.83) sealed test BPB&mdash;beating 30-minute 10.94M Clean GPT-2 (1.6366 sealed test BPB) using 3.3&times;&ndash;4.4&times; fewer parameters. An independent 180&thinsp;s WSD-cooled Standard Hybrid run reached 1.7254 val / 1.6828 sealed test BPB in 11.24M tokens.</p>
+
+<table>
+  <thead>
+    <tr><th>Model (1,800s = 30 min)</th><th>Params</th><th>Raw Bytes</th><th>D/N</th><th>Val BPB</th><th>Sealed Test BPB [95% CI]</th><th>Test PPL</th><th>Speedup vs. Apertus</th><th>Speedup vs. 30m GPT-2</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Apertus-Style Dense (MLX, xIELU+AdEMAMix)</td><td>2.89M</td><td>112.41M</td><td>38.9&times;</td><td>1.9504</td><td>1.9137 [1.888, 1.942]</td><td>3.77</td><td>1.00&times; (1,800.1s)</td><td>&mdash;</td></tr>
+    <tr><td>Clean GPT-2 (PyTorch MPS fp32, cosine)</td><td>10.94M</td><td>52.40M</td><td>4.8&times;</td><td>1.6739</td><td>1.6366 [1.612, 1.661]</td><td>3.11</td><td>2.00&times; (900.2s)</td><td>1.00&times; (1,800.1s)</td></tr>
+    <tr class="highlight"><td>AutoLoom v2 Looped (V=256, 6 eff L)</td><td>2.50M</td><td>76.94M</td><td>30.8&times;</td><td>1.5428</td><td>1.5016 [1.478, 1.525]</td><td>2.83</td><td><strong>10.00&times;</strong> (180.1s)</td><td>1.00&times; (1,800.1s)</td></tr>
+    <tr class="highlight"><td>AutoLoom v2 Standard Hybrid (V=256)</td><td>3.29M</td><td>113.57M</td><td>34.6&times;</td><td>1.5117</td><td>1.4762 [1.453, 1.499]</td><td>2.78</td><td><strong>11.99&times;</strong> (150.1s)</td><td>1.00&times; (1,800.0s)</td></tr>
+    <tr class="highlight"><td><strong>AutoLoom v3 Standard (BPE-4096)</strong></td><td>5.25M</td><td>218.52M</td><td>14.4&times;</td><td><strong>1.3755</strong></td><td><strong>1.3452</strong> [1.300, 1.368]</td><td><strong>2.54</strong></td><td><strong>30.0&times;</strong> (60.0s)</td><td><strong>11.99&times;</strong> (150.2s)</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="fig4_long_horizon.png" alt="30-minute long-horizon trajectories and sealed test BPB">
+  <figcaption><strong>Figure 4: Over 30-minute high token-to-parameter runs (<em>D/N</em> &gt; 30&times;), both AutoLoom models maintain 10&times;&ndash;12&times; speedup over an Apertus-style MLX baseline and reach 1.476&ndash;1.502 sealed test BPB.</strong> (A) 30-minute <code>enwik8</code> trajectories showing the final-20% WSD cooldown plunge (&minus;0.21 BPB) and the 180&thinsp;s WSD-cooled check (star, 1.725 BPB). (B) Sealed test BPB (524 KB, 95% CI).</figcaption>
+</figure>
+
+<h3>4.7 One-Hour <code>enwik8</code> Scaling and Public Hugging Face Benchmarks</h3>
+<p>Scaled to 1-hour (3,600&thinsp;s) runs on <code>enwik8</code> (BPE-4096, 226.0M&ndash;227.7M raw bytes), AutoLoom Standard Hybrid (6L/384d, 13.78M params) reached <strong>1.2838</strong> sealed test BPB (95% CI [1.242, 1.306], PPL 2.43), while the <strong>8.46M Looped Recurrent-Depth</strong> model matched and slightly edged it at <strong>1.2836</strong> sealed test BPB (95% CI [1.240, 1.305], PPL 2.43) with <strong>38.6% fewer parameters</strong>. Head-to-head against public Hugging Face checkpoints (trained strictly from random initialization on M1 Pro, all anti-cheat guards passing), AutoLoom Standard Hybrid (6.83M total params, 17.5% smaller) beat <code>roneneldan/TinyStories-3M</code> (8.28M total params, 0.6066 BPB) in 40 minutes (<strong>0.6050</strong> BPB), and AutoLoom Wide Hybrid (4L/512d, 20.99M params, 3.26&times; smaller than <code>TinyStories-33M</code>, <code>eff_bs=64</code>, cosine, 4.5h / 329.0M tokens) cut BPB by <strong>17.00%</strong> to <strong>0.5035</strong> BPB (95% CI [0.491, 0.513], PPL 1.42). On BabyLM Strict-Small (10M words, 67 BLiMP subtasks / 13,400 pairs), AutoLoom beat <code>BabyLM-community/babylm-baseline-10m-gpt2</code> (98.43M params, 63.14%) with an 8.5&times; smaller 11.61M Looped causal model (<strong>63.52%</strong>), a <strong>10.9&times; smaller</strong> 9.02M 30%-masked MLM (<strong>65.41%</strong>, +2.27&thinsp;pp, 35.6 epochs in 3.5h), and a 1.47&times; smaller untuned 4-model diverse MLM+Causal ensemble (67.05M total params: <strong>67.61%</strong>, +4.47&thinsp;pp, <strong>+34.03%</strong> gain above random chance, +12.13% error reduction).</p>
+
+<table>
+  <thead>
+    <tr><th>Benchmark / Eval Set</th><th>Model</th><th>Total Params</th><th>Vocab</th><th>Wall Clock</th><th>Primary Metric</th><th>Outcome vs. Reference</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>enwik8</code> Sealed Test (562,885 bytes)</td><td>AutoLoom Standard Hybrid (6L/384d)</td><td>13.78M</td><td>4,096</td><td>3,600.4s</td><td>1.2838 BPB (PPL 2.43)</td><td>&minus;0.061 BPB vs. 30m v3</td></tr>
+    <tr class="highlight"><td><code>enwik8</code> Sealed Test (562,885 bytes)</td><td><strong>AutoLoom Looped (1+1&times;4+1, 384d)</strong></td><td><strong>8.46M</strong></td><td>4,096</td><td>3,600.2s</td><td><strong>1.2836 BPB</strong> (PPL 2.43)</td><td>Matches Std w/ <strong>38.6% fewer</strong> params</td></tr>
+    <tr><td><code>TinyStories</code> Official Val (512 stories)</td><td><code>roneneldan/TinyStories-3M</code> (HF)</td><td>8.28M</td><td>50,257</td><td>Published</td><td>0.6066 BPB [0.593, 0.616]</td><td>Public HF reference</td></tr>
+    <tr><td><code>TinyStories</code> Official Val (512 stories)</td><td>AutoLoom Standard Hybrid (6L/256d)</td><td>6.83M</td><td>4,096</td><td>2,400.0s</td><td>0.6050 BPB [0.591, 0.614]</td><td>Beats HF (<strong>17.5% fewer</strong> params)</td></tr>
+    <tr class="highlight"><td><code>TinyStories</code> Official Val (512 stories)</td><td><strong>AutoLoom Wide Hybrid (4L/512d)</strong></td><td>20.99M</td><td>8,192</td><td>16,200.7s</td><td><strong>0.5035 BPB</strong> [0.491, 0.513]</td><td><strong>&minus;17.00% BPB</strong> vs. HF (PPL 1.42)</td></tr>
+    <tr><td><code>BabyLM Strict-Small</code> &rarr; BLiMP (13,400 pairs)</td><td><code>babylm-baseline-10m-gpt2</code> (HF)</td><td>98.43M</td><td>50,257</td><td>Published</td><td>63.14% macro acc.</td><td>Public HF reference</td></tr>
+    <tr><td><code>BabyLM Strict-Small</code> &rarr; BLiMP (13,400 pairs)</td><td>AutoLoom Looped Causal (1+1&times;4+1, 384d)</td><td>11.61M</td><td>8,192</td><td>2,400.1s</td><td>63.52% macro acc.</td><td>Beats HF (<strong>8.5&times; fewer</strong> params)</td></tr>
+    <tr><td><code>BabyLM Strict-Small</code> &rarr; BLiMP (13,400 pairs)</td><td>AutoLoom MLM (6L/256d, 35.6 ep)</td><td><strong>9.02M</strong></td><td>8,193</td><td>12,600.1s</td><td>65.41% macro acc.</td><td><strong>+2.27 pp</strong> (<strong>10.9&times; fewer</strong> params)</td></tr>
+    <tr class="highlight"><td><code>BabyLM Strict-Small</code> &rarr; BLiMP (13,400 pairs)</td><td><strong>AutoLoom 4-Model Ensemble (2 MLM+2 Causal)</strong></td><td>67.05M</td><td>8k/16k</td><td>Combined</td><td><strong>67.61%</strong> macro acc.</td><td><strong>+4.47 pp</strong> (<strong>+34.0%</strong> above chance, 1.47&times; sm.)</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="fig5_scale_and_hf.png" alt="1-hour scaled enwik8 and public Hugging Face benchmark comparisons">
+  <figcaption><strong>Figure 5: AutoLoom scales cleanly to 1-hour runs and substantially outperforms public Hugging Face checkpoints on both <code>TinyStories-3M</code> and <code>BabyLM Strict-Small</code> (BLiMP).</strong> (A) 1-hour <code>enwik8</code> sealed test BPB (1.2836 Looped vs. 1.2838 Standard, PPL 2.43). (B) Official 512-story <code>TinyStories</code> validation BPB, cutting BPB by 17.00% to 0.5035 BPB with a 20.99M wide 4L/512d model (and beating HF with 17.5% fewer params at 0.6050 BPB). (C) 67-subtask BLiMP macro accuracy trained strictly on 10M words, reaching 65.41% with a 10.9&times; smaller 9.02M MLM and 67.61% (+34.03% above chance) with a 1.47&times; smaller 4-model ensemble.</figcaption>
+</figure>
+
+<h3>4.8 End-to-End Post-Training: SFT, Reference-Free SimPO, and Verifiable GRPO</h3>
+<p>Extending AutoLoom end-to-end from our own from-scratch base models into post-training with <strong>zero external pretrained weights</strong>, we evaluate two public Hugging Face instruct tracks: (1) on <code>TinyStoriesInstruct</code> (256 held-out val prompts, 100 greedy generations), a 17.5% smaller 6.83M <em>Base Pretrain &rarr; Assistant-Only SFT &rarr; Verifiable GRPO/RLVR</em> model trained in 31 minutes beats <code>roneneldan/TinyStories-Instruct-3M</code> (8.28M) by <strong>+87.9% relative</strong> on exact all-words inclusion accuracy (<strong>62.0%</strong> vs. 33.0%, +29.0&thinsp;pp) and <strong>+20.7% relative</strong> on per-word recall (<strong>83.7%</strong> vs. 69.3%), while also improving response BPB (<strong>0.4951</strong> vs. 0.5023, PPL 1.409 vs. 1.416) with low 4-gram repetition (0.096); (2) on <code>UltraFeedback</code> (500 sealed <code>test_prefs</code> pairs), our <strong>7.5&times; smaller</strong> 17.90M Looped BabyLM base aligned via reference-free Label-Smoothed SimPO (<code>&beta;=3.0, &gamma;=0.6, &epsilon;=0.05</code>) with 0.995 weight EMA and leak-free <code>dev_prefs</code> early stopping climbs from 45.20% to <strong>63.20%</strong> sealed test preference accuracy vs. <code>HuggingFaceTB/SmolLM2-135M-Instruct</code>'s 53.20% (<strong>+10.00&thinsp;pp</strong>, <strong>+18.80%</strong> relative accuracy, <strong>+21.37%</strong> error reduction, 4.13&times; higher lift above 50% chance) at <strong>11.8&times;&ndash;17.3&times;</strong> higher throughput than <code>SmolLM2-135M</code> PyTorch MPS DPO (25.3&ndash;37.1 vs. 2.14 pairs/s; 1.21&times; over iso-size 23.3M PyTorch MPS DPO).</p>
+
+<table>
+  <thead>
+    <tr><th>Track / Eval Set</th><th>Model (Lineage)</th><th>Params</th><th>Wall Clock</th><th>Primary Metric</th><th>Secondary Metric</th><th>Gain / Speedup vs. Ref.</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Track 1: <code>TinyStoriesInstruct</code></td><td><code>TinyStories-Instruct-3M</code> (HF)</td><td>8.28M</td><td>Published</td><td>33.0% all-words</td><td>69.3% recall, 0.5023 BPB</td><td>Public HF instruct reference</td></tr>
+    <tr><td>(256 val stories, 100 greedy gens)</td><td>AutoLoom Stage 1: Base Pretrain</td><td>6.83M</td><td>300.1s</td><td>0.0% all-words</td><td>1.3% recall, 0.7820 BPB</td><td>From-scratch base (17.5% sm.)</td></tr>
+    <tr><td></td><td>AutoLoom Stage 2: Assistant SFT</td><td>6.83M</td><td>1,200.2s</td><td>24.0% (30% pk)</td><td>64.3% recall, <strong>0.4895</strong> BPB</td><td>Beats HF BPB (&minus;2.55%)</td></tr>
+    <tr class="highlight"><td></td><td><strong>AutoLoom Stage 3: GRPO / RLVR</strong></td><td><strong>6.83M</strong></td><td>363.7s</td><td><strong>62.0% all-words</strong></td><td><strong>83.7%</strong> recall, <strong>0.4951</strong> BPB</td><td><strong>+87.9% rel.</strong> (+20.7% recall)</td></tr>
+    <tr><td>Track 2: <code>UltraFeedback</code></td><td><code>SmolLM2-135M</code> Base (HF)</td><td>134.5M</td><td>Published</td><td>51.80% pref acc</td><td>+0.0742 margin</td><td>Public HF base reference</td></tr>
+    <tr><td>(500 sealed <code>test_prefs</code> pairs)</td><td><code>SmolLM2-135M-Instruct</code> (HF)</td><td>134.5M</td><td>Published</td><td>53.20% pref acc</td><td>+0.1010 margin, 2.14 p/s</td><td>Public HF instruct reference</td></tr>
+    <tr><td></td><td>AutoLoom Looped Base (BabyLM)</td><td>17.90M</td><td>Pretrained</td><td>45.20% pref acc</td><td>&mdash;</td><td>7.5&times; smaller from-scratch base</td></tr>
+    <tr><td></td><td>AutoLoom LS-SimPO (L=256, v3)</td><td>17.90M</td><td>600.1s</td><td>60.80% pref acc</td><td>+0.1160 margin, <strong>37.1 p/s</strong></td><td>+14.3% rel., <strong>17.3&times;</strong> vs. 135M DPO</td></tr>
+    <tr class="highlight"><td></td><td><strong>AutoLoom LS-SimPO (L=384+EMA)</strong></td><td><strong>17.90M</strong></td><td>+1,200.4s</td><td><strong>63.20% pref acc</strong></td><td>+0.1193 margin, <strong>25.3 p/s</strong></td><td><strong>+18.8% rel.</strong> (<strong>+21.4%</strong> err red., 11.8&times;)</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="fig6_posttrain_sft_rl.png" alt="End-to-end post-training results on TinyStoriesInstruct and UltraFeedback">
+  <figcaption><strong>Figure 6: End-to-end AutoLoom post-training from our own from-scratch bases beats public HF instruct checkpoints on both verifiable instruction following and human-preference alignment.</strong> (A) Track 1 (<code>TinyStoriesInstruct</code>): monotonic progression across Base &rarr; SFT &rarr; GRPO reaching 62.0% exact all-words accuracy (+87.9% rel. over HF 33.0%) and 83.7% recall while improving response BPB (0.4951 vs. 0.5023). (B) Track 2 (<code>UltraFeedback</code>): 7.5&times; smaller 17.90M Looped base climbs from 45.2% to 63.2% sealed test accuracy (+10.0&thinsp;pp / +21.4% error reduction over <code>SmolLM2-135M-Instruct</code>). (C) Reference-free LS-SimPO achieves 11.8&times;&ndash;17.3&times; higher preference-pair throughput than <code>SmolLM2-135M</code> PyTorch MPS DPO.</figcaption>
+</figure>
+
+<h2>5. Related Work, Discussion, Limitations, and Next Steps</h2>
+<p><strong>Related Work.</strong> AutoLoom connects five active threads: (1) autonomous research and code-evolution harnesses such as <em>The AI Scientist</em> (Lu et al., 2024), <em>AlphaEvolve</em> (Novikov et al., 2025), <em>ASI-Arch</em> (2025), and CRSI/SIM (Yu et al., 2026); (2) recurrent-depth and recursive Transformers including Universal Transformers (Dehghani et al., 2019), Prelude&ndash;Core&ndash;Coda latent reasoning (Geiping et al., 2025), looped latent thoughts (Saunshi et al., 2025), and Relaxed Recursive Transformers (Bae et al., 2025); (3) modern pretraining recipes including Muon (Jordan et al., 2024), WSD (Hu et al., 2024), QK-Norm (Dehghani et al., 2023), Value Residual Learning (Zhou et al., 2025), ReLU<sup>2</sup>/SwiGLU (So et al., 2021; Shazeer, 2020), and Apertus/AdEMAMix (Swiss AI, 2025; Pagliardini et al., 2024); (4) byte-level and data-constrained SLMs including Byte Latent Transformer (Pagnoni et al., 2024), TinyStories (Eldan &amp; Li, 2023), BabyLlama (Timiryasov &amp; Tastet, 2023), and GPT-BERT (Charpentier &amp; Samuel, 2024); and (5) preference optimization and verifiable RL post-training including DPO (Rafailov et al., 2023), reference-free SimPO (Meng et al., 2024), critic-free GRPO (Shao et al., 2024), UltraFeedback (Cui et al., 2024), and SmolLM2 (Allal et al., 2025).</p>
+<p><strong>Discussion &amp; Scope.</strong> AutoLoom's verified 10&times;&ndash;37&times; pretraining speedups, 1-hour <code>enwik8</code> scaling (1.2836 sealed test BPB), public Hugging Face pretraining wins, and end-to-end post-training wins (62.0% vs. 33.0% on <code>TinyStoriesInstruct</code>; 63.20% vs. 53.20% on <code>UltraFeedback</code> at 11.8&times;&ndash;17.3&times; DPO throughput) arise from compounding co-design across output gradient scaling, Muon + WSD/cosine optimization, causal depthwise convolutions, recurrent depth, lossless train-only BPE representation, reference-free SimPO / verifiable GRPO, and unified-memory compilation. Scope is bounded to 1.3M&ndash;27.3M-parameter standalone models (and a 67.05M 4-model BabyLM ensemble) across <code>V=256</code> and lossless BPE (<code>V=4,096&ndash;16,384</code>) vocabularies trained on Apple M1 Pro across <code>enwik8</code>, <code>TinyStories</code>, <code>BabyLM Strict-Small</code> (BLiMP), <code>TinyStoriesInstruct</code>, and <code>UltraFeedback</code>; scaling to 50M&ndash;300M standalone parameters on discrete CUDA GPUs, full 67,000-pair multi-seed BLiMP/EWoK evaluations, and adaptive test-time loop unrolling (<em>R</em> &gt; 4) are natural next steps.</p>
+
+<h2>Appendix A: Complete 3-Seed Confirmation Table</h2>
+<table>
+  <thead>
+    <tr><th>Finalist</th><th>Seed</th><th>Time to 3.42</th><th>Speedup (Cons.)</th><th>Speedup (Interp.)</th><th>Tok to 3.42</th><th>Tok/s</th><th>Val BPB</th><th>Sealed Test BPB [95% CI]</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Standard Hybrid (3.29M)</td><td>1337</td><td>3.52s</td><td>51.19&times;</td><td>59.52&times;</td><td>176,128</td><td>28,523</td><td>2.0194</td><td>1.9787 [1.954, 2.006]</td></tr>
+    <tr><td>Standard Hybrid (3.29M)</td><td>2026</td><td>7.63s</td><td>23.60&times;</td><td>35.44&times;</td><td>169,984</td><td>25,911</td><td>2.0263</td><td>1.9939 [1.970, 2.020]</td></tr>
+    <tr><td>Standard Hybrid (3.29M)</td><td>4242</td><td>5.01s</td><td>35.94&times;</td><td>38.56&times;</td><td>126,976</td><td>29,515</td><td>1.9984</td><td>1.9711 [1.947, 1.998]</td></tr>
+    <tr class="highlight"><td>Looped Recurrent (2.50M)</td><td>1337</td><td>7.56s</td><td>23.80&times;</td><td>34.43&times;</td><td>172,032</td><td>21,410</td><td>1.9388</td><td>1.8963 [1.871, 1.922]</td></tr>
+    <tr class="highlight"><td>Looped Recurrent (2.50M)</td><td>2026</td><td>5.02s</td><td>35.84&times;</td><td>37.96&times;</td><td>126,976</td><td>22,443</td><td>2.0044</td><td>1.9685 [1.944, 1.995]</td></tr>
+    <tr class="highlight"><td>Looped Recurrent (2.50M)</td><td>4242</td><td>5.02s</td><td>35.85&times;</td><td>37.26&times;</td><td>129,024</td><td>24,285</td><td>1.9325</td><td>1.9058 [1.881, 1.931]</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

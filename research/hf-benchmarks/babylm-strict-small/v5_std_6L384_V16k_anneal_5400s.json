@@ -1,0 +1,142 @@
+{
+  "label": "v5_std_6L384_V16k_anneal_5400s",
+  "params": 23217423,
+  "vocab_size": 16384,
+  "dropout": 0.1,
+  "train_seconds": 5400.39,
+  "tokens_seen": 94773248,
+  "epochs": 5.81,
+  "guards": {
+    "init": {
+      "step0_nll_nats": 9.698,
+      "expected_uniform_nats": 9.7041,
+      "passed": true
+    },
+    "causal_pre": {
+      "guard": "causality_check_bpe",
+      "cut_position": 128,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 0.6396484375,
+      "passed": true
+    },
+    "causal_post": {
+      "guard": "causality_check_bpe",
+      "cut_position": 128,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 8.554394721984863,
+      "passed": true
+    }
+  },
+  "blimp": {
+    "num_subtasks": 67,
+    "total_pairs": 13400,
+    "macro_accuracy": 0.6413,
+    "micro_accuracy": 0.6413,
+    "per_task": {
+      "adjunct_island": 0.635,
+      "anaphor_gender_agreement": 0.69,
+      "anaphor_number_agreement": 0.81,
+      "animate_subject_passive": 0.675,
+      "animate_subject_trans": 0.725,
+      "causative": 0.585,
+      "complex_NP_island": 0.495,
+      "coordinate_structure_constraint_complex_left_branch": 0.36,
+      "coordinate_structure_constraint_object_extraction": 0.53,
+      "determiner_noun_agreement_1": 0.855,
+      "determiner_noun_agreement_2": 0.855,
+      "determiner_noun_agreement_irregular_1": 0.65,
+      "determiner_noun_agreement_irregular_2": 0.75,
+      "determiner_noun_agreement_with_adj_2": 0.845,
+      "determiner_noun_agreement_with_adj_irregular_1": 0.705,
+      "determiner_noun_agreement_with_adj_irregular_2": 0.73,
+      "determiner_noun_agreement_with_adjective_1": 0.755,
+      "distractor_agreement_relational_noun": 0.36,
+      "distractor_agreement_relative_clause": 0.39,
+      "drop_argument": 0.735,
+      "ellipsis_n_bar_1": 0.48,
+      "ellipsis_n_bar_2": 0.735,
+      "existential_there_object_raising": 0.68,
+      "existential_there_quantifiers_1": 0.97,
+      "existential_there_quantifiers_2": 0.57,
+      "existential_there_subject_raising": 0.705,
+      "expletive_it_object_raising": 0.63,
+      "inchoative": 0.355,
+      "intransitive": 0.55,
+      "irregular_past_participle_adjectives": 0.555,
+      "irregular_past_participle_verbs": 0.845,
+      "irregular_plural_subject_verb_agreement_1": 0.705,
+      "irregular_plural_subject_verb_agreement_2": 0.81,
+      "left_branch_island_echo_question": 0.37,
+      "left_branch_island_simple_question": 0.42,
+      "matrix_question_npi_licensor_present": 0.19,
+      "npi_present_1": 0.53,
+      "npi_present_2": 0.52,
+      "only_npi_licensor_present": 0.92,
+      "only_npi_scope": 0.685,
+      "passive_1": 0.74,
+      "passive_2": 0.705,
+      "principle_A_c_command": 0.485,
+      "principle_A_case_1": 0.995,
+      "principle_A_case_2": 0.68,
+      "principle_A_domain_1": 0.895,
+      "principle_A_domain_2": 0.55,
+      "principle_A_domain_3": 0.52,
+      "principle_A_reconstruction": 0.45,
+      "regular_plural_subject_verb_agreement_1": 0.755,
+      "regular_plural_subject_verb_agreement_2": 0.645,
+      "sentential_negation_npi_licensor_present": 0.995,
+      "sentential_negation_npi_scope": 0.46,
+      "sentential_subject_island": 0.48,
+      "superlative_quantifiers_1": 0.725,
+      "superlative_quantifiers_2": 0.775,
+      "tough_vs_raising_1": 0.315,
+      "tough_vs_raising_2": 0.775,
+      "transitive": 0.645,
+      "wh_island": 0.535,
+      "wh_questions_object_gap": 0.615,
+      "wh_questions_subject_gap": 0.785,
+      "wh_questions_subject_gap_long_distance": 0.835,
+      "wh_vs_that_no_gap": 0.905,
+      "wh_vs_that_no_gap_long_distance": 0.905,
+      "wh_vs_that_with_gap": 0.305,
+      "wh_vs_that_with_gap_long_distance": 0.135
+    }
+  },
+  "hf_target_macro_acc": 0.6314,
+  "rel_acc_gain_pct": 1.57,
+  "rel_err_reduction_pct": 2.69,
+  "beat_20pct_rel_acc": false,
+  "beat_20pct_err_red": false,
+  "curve": [
+    {
+      "t": 900.0,
+      "epochs": 0.96,
+      "blimp40": 0.5996
+    },
+    {
+      "t": 1800.4,
+      "epochs": 1.93,
+      "blimp40": 0.6209
+    },
+    {
+      "t": 2700.4,
+      "epochs": 2.89,
+      "blimp40": 0.6354
+    },
+    {
+      "t": 3600.2,
+      "epochs": 3.86,
+      "blimp40": 0.6336
+    },
+    {
+      "t": 4500.1,
+      "epochs": 4.83,
+      "blimp40": 0.6522
+    },
+    {
+      "t": 5400.4,
+      "epochs": 5.81,
+      "blimp40": 0.6563
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T039_looped_d320_1x4_splitopt",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.345108710229397, speedup_vs_gpt2=17.86x (interp 18.76x), speedup_vs_tinytrans=17.86x, tok/s=18907.0, params=3859276",
+  "suspected_cause": "Combines wider d=320 capacity with parameter-efficient 1x4 recurrent depth and fixed fast Muon compilation."
+}

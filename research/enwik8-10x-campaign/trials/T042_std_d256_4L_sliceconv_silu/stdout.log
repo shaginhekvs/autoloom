@@ -1,0 +1,16 @@
+[T042_std_d256_4L_sliceconv_silu] arch=standard params=3,285,002 step0_bpb=8.0282 init_ok=True causal_ok=True
+[T042_std_d256_4L_sliceconv_silu] t=   1.0s step=   10 sl=128 L=None tok=   20,480 val_bpb=4.7711 tok/s=19,837
+[T042_std_d256_4L_sliceconv_silu] t=   2.0s step=   36 sl=128 L=None tok=   73,728 val_bpb=3.4219 tok/s=36,750
+[T042_std_d256_4L_sliceconv_silu] t=   3.0s step=   63 sl=128 L=None tok=  129,024 val_bpb=3.1148 tok/s=42,710
+[T042_std_d256_4L_sliceconv_silu] t=   4.0s step=   89 sl=128 L=None tok=  182,272 val_bpb=2.9613 tok/s=45,488
+[T042_std_d256_4L_sliceconv_silu] t=   5.0s step=  115 sl=128 L=None tok=  235,520 val_bpb=2.9080 tok/s=46,930
+[T042_std_d256_4L_sliceconv_silu] t=   7.6s step=  165 sl=256 L=None tok=  387,072 val_bpb=2.7112 tok/s=51,220
+[T042_std_d256_4L_sliceconv_silu] t=  10.0s step=  204 sl=256 L=None tok=  546,816 val_bpb=2.6361 tok/s=54,427
+[T042_std_d256_4L_sliceconv_silu] t=  12.5s step=  242 sl=256 L=None tok=  702,464 val_bpb=2.5874 tok/s=56,160
+[T042_std_d256_4L_sliceconv_silu] t=  15.1s step=  275 sl=256 L=None tok=  837,632 val_bpb=2.5518 tok/s=55,509
+[T042_std_d256_4L_sliceconv_silu] t=  18.1s step=  286 sl=512 L=None tok=  927,744 val_bpb=2.4715 tok/s=51,132
+[T042_std_d256_4L_sliceconv_silu] t=  25.4s step=  314 sl=512 L=None tok=1,157,120 val_bpb=2.4117 tok/s=45,581
+[T042_std_d256_4L_sliceconv_silu] t=  35.2s step=  338 sl=512 L=None tok=1,353,728 val_bpb=2.3739 tok/s=38,513
+[T042_std_d256_4L_sliceconv_silu] t=  45.2s step=  373 sl=512 L=None tok=1,640,448 val_bpb=2.3584 tok/s=36,317
+[T042_std_d256_4L_sliceconv_silu] t=  60.2s step=  413 sl=512 L=None tok=1,968,128 val_bpb=2.2472 tok/s=32,666
+[T042_std_d256_4L_sliceconv_silu] FINAL feasible=True val_bpb=2.2472 speedup_vs_gpt2=59.6x (interp=89.0x) speedup_vs_tinytrans=89.76x

@@ -1,0 +1,9 @@
+{
+  "trial_id": "T032_std_d192_6L_conv7",
+  "family": "architecture-inductive-bias",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.3664369916077703, speedup_vs_gpt2=23.82x (interp 27.22x), speedup_vs_tinytrans=23.82x, tok/s=20779.2, params=2986191",
+  "suspected_cause": "kernel=7 captures full English words/XML tags directly in local conv; 192d runs very fast on M1 Pro."
+}

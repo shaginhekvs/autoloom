@@ -1,0 +1,16 @@
+[C046_std_hybrid_finalist_s4242] arch=standard params=3,285,002 step0_bpb=8.0514 init_ok=True causal_ok=True
+[C046_std_hybrid_finalist_s4242] t=   1.5s step=   19 sl=128 L=None tok=   38,912 val_bpb=5.3480 tok/s=25,362
+[C046_std_hybrid_finalist_s4242] t=   2.5s step=   27 sl=128 L=None tok=   55,296 val_bpb=4.4992 tok/s=22,032
+[C046_std_hybrid_finalist_s4242] t=   3.6s step=   40 sl=128 L=None tok=   81,920 val_bpb=3.8068 tok/s=23,073
+[C046_std_hybrid_finalist_s4242] t=   5.0s step=   62 sl=128 L=None tok=  126,976 val_bpb=3.2986 tok/s=25,344
+[C046_std_hybrid_finalist_s4242] t=   7.5s step=  103 sl=128 L=None tok=  210,944 val_bpb=3.0163 tok/s=28,003
+[C046_std_hybrid_finalist_s4242] t=  10.0s step=  125 sl=256 L=None tok=  268,288 val_bpb=2.8804 tok/s=26,782
+[C046_std_hybrid_finalist_s4242] t=  15.0s step=  161 sl=256 L=None tok=  415,744 val_bpb=2.7272 tok/s=27,660
+[C046_std_hybrid_finalist_s4242] t=  20.1s step=  198 sl=256 L=None tok=  567,296 val_bpb=2.6430 tok/s=28,238
+[C046_std_hybrid_finalist_s4242] t=  30.1s step=  237 sl=512 L=None tok=  841,728 val_bpb=2.5069 tok/s=27,959
+[C046_std_hybrid_finalist_s4242] t=  60.2s step=  338 sl=512 L=None tok=1,669,120 val_bpb=2.3731 tok/s=27,727
+[C046_std_hybrid_finalist_s4242] t=  90.1s step=  451 sl=512 L=None tok=2,594,816 val_bpb=2.2891 tok/s=28,802
+[C046_std_hybrid_finalist_s4242] t= 120.0s step=  564 sl=512 L=None tok=3,520,512 val_bpb=2.2393 tok/s=29,337
+[C046_std_hybrid_finalist_s4242] t= 150.1s step=  674 sl=512 L=None tok=4,421,632 val_bpb=2.1443 tok/s=29,462
+[C046_std_hybrid_finalist_s4242] t= 180.1s step=  783 sl=512 L=None tok=5,314,560 val_bpb=2.0102 tok/s=29,515
+[C046_std_hybrid_finalist_s4242] FINAL feasible=True val_bpb=1.9984 speedup_vs_gpt2=35.94x (interp=38.56x) speedup_vs_tinytrans=35.94x

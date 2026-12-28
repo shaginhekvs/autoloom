@@ -1,0 +1,96 @@
+{
+  "reserved_at": "2026-12-24T18:22:10Z",
+  "trial_id": "C049_looped_plc_finalist_s4242",
+  "parent_ids": [
+    "T043_looped_d256_1x4_sliceconv_fixedL"
+  ],
+  "optimization_target": "artifact",
+  "family": "looping-architectures",
+  "hypothesis": "Independent 180s sealed-test confirmation (looped_plc_finalist, seed=4242): Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr.",
+  "mechanism": "Finalist 2 (Looped Recurrent-Depth): 2.50M params, Prelude(1L conv) + Shared Core(1L conv x 4 loops) + Coda(1L) = 6 eff layers, Fixed L=4 + compile_split_opt + Muon(ns=3) + WSD + SeqCurr.",
+  "counterexample": "Could fail if discovery overfit seed=1337 or val windows.",
+  "model_config": {
+    "arch_type": "looped",
+    "vocab_size": 256,
+    "d_model": 256,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_kv_head": 4,
+    "mlp_ratio": 4.0,
+    "mlp_act": "relu2",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "tie_embeddings": false,
+    "logit_cap": 30.0,
+    "use_conv": true,
+    "conv_kernel": 4,
+    "conv_gated": false,
+    "conv_in_core": true,
+    "value_residual": true,
+    "x0_residual": true,
+    "unet_skips": true,
+    "n_prelude": 1,
+    "n_loop_layers": 1,
+    "n_loops": 4,
+    "n_coda": 1,
+    "loop_input_inject": true,
+    "loop_step_emb": true,
+    "dtype": "bfloat16"
+  },
+  "train_config": {
+    "seed": 4242,
+    "budget_seconds": 180.0,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "use_muon": true,
+    "lr_adam": 0.004,
+    "lr_muon": 0.035,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "muon_momentum": 0.95,
+    "ns_steps": 3,
+    "weight_decay": 0.02,
+    "grad_clip": 1.0,
+    "z_loss_coef": 0.0001,
+    "schedule": "wsd",
+    "warmup_frac": 0.03,
+    "cooldown_frac": 0.25,
+    "min_lr_ratio": 0.05,
+    "seq_curriculum": [
+      [
+        0.0,
+        128,
+        16
+      ],
+      [
+        0.05,
+        256,
+        16
+      ],
+      [
+        0.12,
+        512,
+        16
+      ]
+    ],
+    "loop_curriculum": [],
+    "use_compile": true,
+    "compile_split_opt": true,
+    "eval_marks": [
+      1.5,
+      2.5,
+      3.5,
+      5.0,
+      7.5,
+      10.0,
+      15.0,
+      20.0,
+      30.0,
+      60.0,
+      90.0,
+      120.0,
+      150.0,
+      180.0
+    ]
+  }
+}

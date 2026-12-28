@@ -1,0 +1,124 @@
+{
+  "trials_used": 49,
+  "trials_reserved": 0,
+  "confirmation_used": 6,
+  "incumbent": "looped_plc_finalist",
+  "archive": [
+    {
+      "trial_id": "T034_std_d256_4L_fusedconv_silu",
+      "verdict": "provisional-winner",
+      "family": "systems-throughput",
+      "final_val_bpb": 2.2418933098670095,
+      "time_to_gpt2_bpb_s": 3.02,
+      "speedup_vs_gpt2": 59.62,
+      "speedup_vs_tinytrans": 88.39,
+      "tokens_per_sec": 32895.0,
+      "params": 3285002,
+      "summary": "Improved frontier: speedup_vs_gpt2=59.62x (interp 83.43x), val_bpb=2.2419 (vs GPT-2 3.4169)"
+    },
+    {
+      "trial_id": "T042_std_d256_4L_sliceconv_silu",
+      "verdict": "archived-promising",
+      "family": "crossover-evolution",
+      "final_val_bpb": 2.2472467264160514,
+      "time_to_gpt2_bpb_s": 3.021,
+      "speedup_vs_gpt2": 59.6,
+      "speedup_vs_tinytrans": 89.76,
+      "tokens_per_sec": 32666.1,
+      "params": 3285002,
+      "summary": "Did not beat frontier: speedup_vs_gpt2=59.60x, val_bpb=2.2472"
+    },
+    {
+      "trial_id": "C044_std_hybrid_finalist_s1337",
+      "verdict": "verified",
+      "family": "crossover-evolution",
+      "final_val_bpb": 2.019431009335676,
+      "time_to_gpt2_bpb_s": 3.517,
+      "speedup_vs_gpt2": 51.19,
+      "speedup_vs_tinytrans": 51.19,
+      "tokens_per_sec": 28522.5,
+      "params": 3285002,
+      "summary": "Confirmed 51.19x (interp 59.52x) vs GPT-2, val_bpb=2.0194"
+    },
+    {
+      "trial_id": "T035_std_d256_4L_fusedconv_gated",
+      "verdict": "archived-promising",
+      "family": "architecture-inductive-bias",
+      "final_val_bpb": 2.250444579636678,
+      "time_to_gpt2_bpb_s": 4.01,
+      "speedup_vs_gpt2": 44.9,
+      "speedup_vs_tinytrans": 58.44,
+      "tokens_per_sec": 28408.8,
+      "params": 3547146,
+      "summary": "Did not beat frontier: speedup_vs_gpt2=44.90x, val_bpb=2.2504"
+    },
+    {
+      "trial_id": "T041_looped_d256_1x4_fixedL",
+      "verdict": "archived-promising",
+      "family": "looping-architectures",
+      "final_val_bpb": 2.32989101507701,
+      "time_to_gpt2_bpb_s": 4.011,
+      "speedup_vs_gpt2": 44.89,
+      "speedup_vs_tinytrans": 59.27,
+      "tokens_per_sec": 21444.7,
+      "params": 2497676,
+      "summary": "Did not beat frontier: speedup_vs_gpt2=44.89x, val_bpb=2.3299"
+    },
+    {
+      "trial_id": "T036_std_d256_4L_gqa_bsramp",
+      "verdict": "archived-promising",
+      "family": "curriculum-scheduling",
+      "final_val_bpb": 2.3594974908046424,
+      "time_to_gpt2_bpb_s": 4.019,
+      "speedup_vs_gpt2": 44.8,
+      "speedup_vs_tinytrans": 59.72,
+      "tokens_per_sec": 22648.7,
+      "params": 2891530,
+      "summary": "Did not beat frontier: speedup_vs_gpt2=44.80x, val_bpb=2.3595"
+    },
+    {
+      "trial_id": "T043_looped_d256_1x4_sliceconv_fixedL",
+      "verdict": "archived-promising",
+      "family": "looping-architectures",
+      "final_val_bpb": 2.3822438423521817,
+      "time_to_gpt2_bpb_s": 4.057,
+      "speedup_vs_gpt2": 44.38,
+      "speedup_vs_tinytrans": 44.38,
+      "tokens_per_sec": 17733.6,
+      "params": 2497676,
+      "summary": "Did not beat frontier: speedup_vs_gpt2=44.38x, val_bpb=2.3822"
+    },
+    {
+      "trial_id": "T037_std_d320_4L_fusedconv",
+      "verdict": "archived-promising",
+      "family": "architecture-inductive-bias",
+      "final_val_bpb": 2.3075624741613865,
+      "time_to_gpt2_bpb_s": 4.066,
+      "speedup_vs_gpt2": 44.28,
+      "speedup_vs_tinytrans": 58.88,
+      "tokens_per_sec": 21085.8,
+      "params": 5089162,
+      "summary": "Did not beat frontier: speedup_vs_gpt2=44.28x, val_bpb=2.3076"
+    }
+  ],
+  "goal_status": "verified",
+  "stop_reason": "goal_achieved_and_confirmed",
+  "baselines": {
+    "tinytransformer_orig": {
+      "final_val_bpb": 3.5684122862294316,
+      "train_seconds": 180.051,
+      "tokens_per_sec": 100210.1,
+      "params": 1314560
+    },
+    "gpt2_clean": {
+      "final_val_bpb": 3.4168752124533057,
+      "train_seconds": 180.052,
+      "tokens_per_sec": 29164.3,
+      "params": 10942464
+    }
+  },
+  "best_speedup_vs_gpt2": 59.62,
+  "best_speedup_vs_tinytrans": 89.76,
+  "best_val_bpb": 1.9325399699155241,
+  "pareto_co_incumbent": "std_hybrid_finalist"
+}

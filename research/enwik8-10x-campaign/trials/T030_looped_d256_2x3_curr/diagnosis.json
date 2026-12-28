@@ -1,0 +1,9 @@
+{
+  "trial_id": "T030_looped_d256_2x3_curr",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.916163225658238, speedup_vs_gpt2=3.97x (interp 4.63x), speedup_vs_tinytrans=5.12x, tok/s=6296.7, params=3349005",
+  "suspected_cause": "2-layer shared recurrent core gives richer attention+MLP composition per loop iteration than 1-layer core."
+}

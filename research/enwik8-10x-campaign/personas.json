@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "mode": "suggested-specialists",
+  "roles": [
+    {
+      "id": "planner",
+      "specialty": "self-evolving research methodology (SIM / CRSI)",
+      "responsibility": "Rank falsifiable hypotheses across architecture, looping depth, optimizer, curriculum, and systems using Self-Improvement Memory (SIM) failure/success clusters",
+      "questions": ["What mechanism explains the last gain or failure?", "What is the cheapest discriminating trial?"],
+      "required_evidence": ["baselines", "sim_memory.json", "prior trial diagnoses"],
+      "forbidden": ["change user goals or weaken anti-cheat guards"]
+    },
+    {
+      "id": "proposer",
+      "specialty": "ML systems, pretraining optimization, and looping/hybrid LM architectures",
+      "responsibility": "Implement clean, isolated candidate models and training harnesses from random initialization",
+      "questions": ["Which single factor or explicit crossover is changing?", "Does it preserve strict causality and random init?"],
+      "required_evidence": ["candidate code", "parameter count", "causality and random-init guard pass"],
+      "forbidden": ["edit evaluator/eval_frozen.py", "access enwik8_test.bin during discovery", "load pretrained weights"]
+    },
+    {
+      "id": "skeptic",
+      "specialty": "anti-cheat auditor and experimental rigor",
+      "responsibility": "Audit for data leakage, causal mask bugs, timing confounders, tokenizer/metric gaming, and overfitting to dev windows",
+      "questions": ["Could speedup come from skipping work or weaker eval?", "Does the gain hold on sealed test and fresh seeds?"],
+      "required_evidence": ["raw guard outputs", "wall-clock accounting", "multi-seed and sealed-test confirmation"],
+      "forbidden": ["rewrite measurements", "waive failed guards"]
+    },
+    {
+      "id": "evaluator",
+      "specialty": "frozen benchmark measurement",
+      "responsibility": "Run evaluator/eval_frozen.py unchanged and report BPB with 95% bootstrap CIs and exact time-to-target speedup",
+      "questions": ["Did all hard guards pass?", "What is the exact speedup vs Baseline A and Baseline B?"],
+      "required_evidence": ["evaluator_sha256", "splits_manifest.json", "raw JSON results"],
+      "forbidden": ["edit candidate", "modify scoring rule after outcomes"]
+    }
+  ]
+}

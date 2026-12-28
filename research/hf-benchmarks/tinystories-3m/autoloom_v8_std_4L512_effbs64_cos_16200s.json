@@ -1,0 +1,98 @@
+{
+  "label": "autoloom_v8_std_4L512_effbs64_cos_16200s",
+  "params": 20987402,
+  "vocab_size": 8192,
+  "train_seconds": 16200.67,
+  "tokens_seen": 329007104,
+  "guards": {
+    "init": {
+      "step0_bpb": 3.0953,
+      "passed": true
+    },
+    "causal_pre": {
+      "guard": "causality_check_bpe",
+      "cut_position": 41,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 0.853515625,
+      "passed": true
+    },
+    "causal_post": {
+      "guard": "causality_check_bpe",
+      "cut_position": 41,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 13.305309295654297,
+      "passed": true
+    }
+  },
+  "eval_512_official_val": {
+    "bpb": 0.5034506272519014,
+    "bpb_ci95": [
+      0.49145224599181164,
+      0.5131769759382067
+    ],
+    "byte_perplexity": 1.4176001161894947,
+    "num_stories": 512,
+    "total_predicted_bytes": 404877
+  },
+  "hf_target_bpb": 0.6065903255888173,
+  "target_20pct_bpb": 0.4853,
+  "pct_lower_bpb_vs_hf": 17.0,
+  "beat_20pct_hf_tinystories_3m": false,
+  "curve": [
+    {
+      "t": 600.1,
+      "tokens_seen": 12140544,
+      "val128_bpb": 0.7466593821658137
+    },
+    {
+      "t": 1200.3,
+      "tokens_seen": 24330240,
+      "val128_bpb": 0.6704945454537887
+    },
+    {
+      "t": 1800.7,
+      "tokens_seen": 36487168,
+      "val128_bpb": 0.6433456725068253
+    },
+    {
+      "t": 3600.7,
+      "tokens_seen": 72925184,
+      "val128_bpb": 0.6082657067648164
+    },
+    {
+      "t": 5400.1,
+      "tokens_seen": 109363200,
+      "val128_bpb": 0.5884357795609639
+    },
+    {
+      "t": 7200.7,
+      "tokens_seen": 145833984,
+      "val128_bpb": 0.5684430516050758
+    },
+    {
+      "t": 9000.3,
+      "tokens_seen": 182304768,
+      "val128_bpb": 0.5507549874047205
+    },
+    {
+      "t": 10800.1,
+      "tokens_seen": 218775552,
+      "val128_bpb": 0.5358019834500685
+    },
+    {
+      "t": 12600.3,
+      "tokens_seen": 255262720,
+      "val128_bpb": 0.5213643726833006
+    },
+    {
+      "t": 14400.7,
+      "tokens_seen": 291913728,
+      "val128_bpb": 0.5120259655061965
+    },
+    {
+      "t": 16200.7,
+      "tokens_seen": 329007104,
+      "val128_bpb": 0.5079672316639877
+    }
+  ]
+}

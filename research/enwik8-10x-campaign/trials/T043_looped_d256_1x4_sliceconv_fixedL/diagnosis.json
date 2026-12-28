@@ -1,0 +1,9 @@
+{
+  "trial_id": "T043_looped_d256_1x4_sliceconv_fixedL",
+  "family": "looping-architectures",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.3822438423521817, speedup_vs_gpt2=44.38x (interp 45.85x), speedup_vs_tinytrans=44.38x, tok/s=17733.6, params=2497676",
+  "suspected_cause": "Brings the 1.7x slice-conv speedup to the winning Looped Fixed-L=4 architecture."
+}

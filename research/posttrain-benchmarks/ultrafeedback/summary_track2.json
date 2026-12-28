@@ -1,0 +1,121 @@
+{
+  "hf_smollm2_135m_instruct": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "params": 134515008,
+    "arch": {
+      "n_layer": 30,
+      "d_model": 576,
+      "n_head": 9,
+      "n_kv_head": 3,
+      "intermediate_size": 1536,
+      "vocab_size": 49152,
+      "rope_theta": 10000.0,
+      "tie_word_embeddings": true
+    },
+    "num_pairs": 500,
+    "pref_acc_length_norm": 0.532,
+    "pref_acc_raw_sum": 0.53,
+    "mean_logp_margin": 0.101
+  },
+  "pytorch_mps_dpo_speed": {
+    "backend": "PyTorch MPS fp32 DPO (policy + ref)",
+    "params": 23328768,
+    "batch_size": 16,
+    "seq_len": 256,
+    "elapsed_s": 120.25,
+    "steps": 230,
+    "pairs_seen": 3680,
+    "pairs_per_sec": 30.6
+  },
+  "autoloom_simpo": {
+    "label": "autoloom_e2e_looped_18M_simpo_600s",
+    "base_checkpoint": "research/hf-benchmarks/babylm-strict-small/checkpoints_v5/teacher_looped.safetensors",
+    "params": 17902092,
+    "train_seconds": 600.18,
+    "pairs_seen": 20704,
+    "pairs_per_sec": 34.5,
+    "throughput_speedup_vs_pytorch_mps_dpo": 1.13,
+    "guards": {
+      "causal_pre": {
+        "guard": "causality_check_bpe",
+        "cut_position": 64,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 18.460559844970703,
+        "passed": true
+      },
+      "causal_post": {
+        "guard": "causality_check_bpe",
+        "cut_position": 64,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 16.19443130493164,
+        "passed": true
+      }
+    },
+    "base_eval": {
+      "num_pairs": 500,
+      "pref_acc_length_norm": 0.452,
+      "pref_acc_raw_sum": 0.51,
+      "mean_logp_margin": -0.2085
+    },
+    "final_eval": {
+      "num_pairs": 500,
+      "pref_acc_length_norm": 0.512,
+      "pref_acc_raw_sum": 0.508,
+      "mean_logp_margin": 0.0994
+    },
+    "hf_smollm2_instruct_acc": 0.532,
+    "rel_acc_gain_pct": -3.76,
+    "rel_err_reduction_pct": -4.27,
+    "beat_20pct_rel_acc": false,
+    "curve": [
+      {
+        "t": 60.3,
+        "pairs_seen": 2016,
+        "pairs_per_sec": 33.4,
+        "loss": 2.7306,
+        "pref_acc": 0.524,
+        "margin": 0.0585
+      },
+      {
+        "t": 120.2,
+        "pairs_seen": 3744,
+        "pairs_per_sec": 31.1,
+        "loss": 2.34,
+        "pref_acc": 0.506,
+        "margin": 0.012
+      },
+      {
+        "t": 240.2,
+        "pairs_seen": 7936,
+        "pairs_per_sec": 33.0,
+        "loss": 2.2861,
+        "pref_acc": 0.546,
+        "margin": 0.0733
+      },
+      {
+        "t": 360.5,
+        "pairs_seen": 12096,
+        "pairs_per_sec": 33.5,
+        "loss": 2.3999,
+        "pref_acc": 0.538,
+        "margin": 0.1142
+      },
+      {
+        "t": 480.7,
+        "pairs_seen": 16256,
+        "pairs_per_sec": 33.8,
+        "loss": 2.2199,
+        "pref_acc": 0.538,
+        "margin": 0.0991
+      },
+      {
+        "t": 600.2,
+        "pairs_seen": 20704,
+        "pairs_per_sec": 34.5,
+        "loss": 2.1953,
+        "pref_acc": 0.512,
+        "margin": 0.0994
+      }
+    ]
+  }
+}

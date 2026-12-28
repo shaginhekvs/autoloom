@@ -1,0 +1,9 @@
+{
+  "trial_id": "T027_std_d256_4L_muon_curr",
+  "family": "crossover-evolution",
+  "optimization_target": "artifact",
+  "criterion_status": "passed",
+  "failure_category": "none",
+  "observation": "val_bpb=2.0861146082170308, speedup_vs_gpt2=36.0x (interp 53.63x), speedup_vs_tinytrans=59.38x, tok/s=55539.5, params=3547146",
+  "suspected_cause": "High step rate (~50 steps/s early) + 3.5x M1 Pro throughput + Muon/Conv inductive bias crosses 3.4169 BPB in <10s."
+}

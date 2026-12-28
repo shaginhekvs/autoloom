@@ -1,0 +1,102 @@
+{
+  "label": "v4_looped_18M_L384_ema_1200s",
+  "init_checkpoint": "research/posttrain-benchmarks/ultrafeedback/v3_looped_18M_ls_simpo_600s_best.safetensors",
+  "params": 17902092,
+  "train_seconds_v4": 1200.38,
+  "pairs_seen_v4": 30312,
+  "pairs_per_sec_L384": 25.25,
+  "speedup_vs_smollm2_135m_mps_dpo": 11.8,
+  "guards": {
+    "causal_pre": {
+      "guard": "causality_check_bpe",
+      "cut_position": 64,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 3.459127426147461,
+      "passed": true
+    },
+    "causal_post": {
+      "guard": "causality_check_bpe",
+      "cut_position": 64,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 4.567954063415527,
+      "passed": true
+    }
+  },
+  "best_dev_pref_acc": 0.65,
+  "sealed_test_eval": {
+    "num_pairs": 500,
+    "pref_acc_length_norm": 0.632,
+    "pref_acc_raw_sum": 0.518,
+    "mean_logp_margin": 0.1193
+  },
+  "hf_smollm2_instruct_acc": 0.532,
+  "rel_acc_gain_pct": 18.8,
+  "rel_err_reduction_pct": 21.37,
+  "beat_20pct_rel_acc": false,
+  "curve": [
+    {
+      "t": 150.2,
+      "pairs_seen": 3756,
+      "pairs_per_sec": 25.0,
+      "loss": 1.1353,
+      "dev_pref_acc": 0.624,
+      "dev_margin": 0.141
+    },
+    {
+      "t": 300.1,
+      "pairs_seen": 7548,
+      "pairs_per_sec": 25.2,
+      "loss": 1.1257,
+      "dev_pref_acc": 0.63,
+      "dev_margin": 0.137
+    },
+    {
+      "t": 450.1,
+      "pairs_seen": 11340,
+      "pairs_per_sec": 25.2,
+      "loss": 1.1299,
+      "dev_pref_acc": 0.626,
+      "dev_margin": 0.1389
+    },
+    {
+      "t": 600.4,
+      "pairs_seen": 15144,
+      "pairs_per_sec": 25.2,
+      "loss": 1.0679,
+      "dev_pref_acc": 0.632,
+      "dev_margin": 0.1483
+    },
+    {
+      "t": 750.3,
+      "pairs_seen": 18936,
+      "pairs_per_sec": 25.2,
+      "loss": 0.8362,
+      "dev_pref_acc": 0.65,
+      "dev_margin": 0.1583
+    },
+    {
+      "t": 900.2,
+      "pairs_seen": 22728,
+      "pairs_per_sec": 25.2,
+      "loss": 0.6837,
+      "dev_pref_acc": 0.646,
+      "dev_margin": 0.1544
+    },
+    {
+      "t": 1050.1,
+      "pairs_seen": 26520,
+      "pairs_per_sec": 25.3,
+      "loss": 0.9245,
+      "dev_pref_acc": 0.638,
+      "dev_margin": 0.1677
+    },
+    {
+      "t": 1200.4,
+      "pairs_seen": 30312,
+      "pairs_per_sec": 25.3,
+      "loss": 0.7744,
+      "dev_pref_acc": 0.638,
+      "dev_margin": 0.1619
+    }
+  ]
+}

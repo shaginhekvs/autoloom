@@ -1,0 +1,163 @@
+{
+  "hf_tinystories_instruct_3m": {
+    "model_id": "roneneldan/TinyStories-Instruct-3M",
+    "params": 8278400,
+    "num_eval_stories": 256,
+    "response_bpb": 0.5023,
+    "response_ppl": 1.4164,
+    "n_gen": 100,
+    "exact_all_words_acc": 0.33,
+    "per_word_recall": 0.6933
+  },
+  "pytorch_mps_sft_speed": {
+    "backend": "PyTorch MPS fp32 SFT (6L/256d)",
+    "params": 6934528,
+    "batch_size": 16,
+    "seq_len": 384,
+    "elapsed_s": 120.03,
+    "steps": 895,
+    "examples_seen": 14320,
+    "examples_per_sec": 119.3,
+    "tokens_per_sec": 45691.5
+  },
+  "autoloom_e2e_6L256_6.8M": {
+    "params": 6827788,
+    "param_reduction_vs_hf_pct": 17.52,
+    "guards": {
+      "causal_pre": {
+        "guard": "causality_check_bpe",
+        "cut_position": 64,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 0.534423828125,
+        "passed": true
+      },
+      "causal_post": {
+        "guard": "causality_check_bpe",
+        "cut_position": 64,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 14.186471939086914,
+        "passed": true
+      }
+    },
+    "stage1_base_pretrain": {
+      "seconds": 300.1,
+      "tokens": 13332480,
+      "eval": {
+        "num_eval_stories": 256,
+        "response_bpb": 0.782,
+        "response_ppl": 1.7195,
+        "n_gen": 100,
+        "exact_all_words_acc": 0.0,
+        "per_word_recall": 0.0133,
+        "mean_gen_words": 118.3,
+        "mean_4gram_rep": 0.0708
+      }
+    },
+    "stage2_sft": {
+      "seconds": 1200.2,
+      "examples": 133344,
+      "examples_per_sec": 111.1,
+      "sft_speedup_vs_pytorch_mps": 0.93,
+      "eval": {
+        "num_eval_stories": 256,
+        "response_bpb": 0.4895,
+        "response_ppl": 1.4039,
+        "n_gen": 100,
+        "exact_all_words_acc": 0.24,
+        "per_word_recall": 0.6433,
+        "mean_gen_words": 96.9,
+        "mean_4gram_rep": 0.0433
+      },
+      "curve": [
+        {
+          "t": 300.3,
+          "ex_s": 111.3,
+          "bpb": 0.5846,
+          "all_words": 0.12,
+          "recall": 0.4967
+        },
+        {
+          "t": 600.2,
+          "ex_s": 111.2,
+          "bpb": 0.5348,
+          "all_words": 0.26,
+          "recall": 0.6233
+        },
+        {
+          "t": 900.1,
+          "ex_s": 111.1,
+          "bpb": 0.5021,
+          "all_words": 0.3,
+          "recall": 0.6767
+        },
+        {
+          "t": 1200.2,
+          "ex_s": 111.1,
+          "bpb": 0.4895,
+          "all_words": 0.24,
+          "recall": 0.6433
+        }
+      ]
+    },
+    "stage3_grpo": {
+      "seconds": 363.7,
+      "steps": 69,
+      "rollouts": 1656,
+      "eval": {
+        "num_eval_stories": 256,
+        "response_bpb": 0.4951,
+        "response_ppl": 1.4094,
+        "n_gen": 100,
+        "exact_all_words_acc": 0.62,
+        "per_word_recall": 0.8367,
+        "mean_gen_words": 114.1,
+        "mean_4gram_rep": 0.0956
+      },
+      "curve": [
+        {
+          "t": 120.5,
+          "rollouts": 504,
+          "mean_r": 0.46,
+          "num_eval_stories": 256,
+          "response_bpb": 0.4916,
+          "response_ppl": 1.406,
+          "n_gen": 100,
+          "exact_all_words_acc": 0.41,
+          "per_word_recall": 0.7467,
+          "mean_gen_words": 110.2,
+          "mean_4gram_rep": 0.0932
+        },
+        {
+          "t": 242.4,
+          "rollouts": 1104,
+          "mean_r": 0.56,
+          "num_eval_stories": 256,
+          "response_bpb": 0.4947,
+          "response_ppl": 1.409,
+          "n_gen": 100,
+          "exact_all_words_acc": 0.51,
+          "per_word_recall": 0.8033,
+          "mean_gen_words": 114.0,
+          "mean_4gram_rep": 0.1065
+        },
+        {
+          "t": 363.7,
+          "rollouts": 1656,
+          "mean_r": 0.479,
+          "num_eval_stories": 256,
+          "response_bpb": 0.4951,
+          "response_ppl": 1.4094,
+          "n_gen": 100,
+          "exact_all_words_acc": 0.62,
+          "per_word_recall": 0.8367,
+          "mean_gen_words": 114.1,
+          "mean_4gram_rep": 0.0956
+        }
+      ]
+    },
+    "rel_exact_all_words_gain_pct": 87.88,
+    "rel_per_word_recall_gain_pct": 20.68,
+    "response_bpb_delta_pct": -1.43,
+    "beat_20pct_exact_all_words": true
+  }
+}
