@@ -1,6 +1,9 @@
 {
   "schema_version": 1,
   "manuscript": "AutoLoom: Self-Evolving Pretraining Harnesses and Looped Recurrent-Depth Architectures for Order-of-Magnitude Faster Small Language Models",
+  "github_repo": "https://github.com/shaginhekvs/autoloom",
+  "huggingface_checkpoints": "https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints",
+  "project_website": "https://shaginhekvs.github.io/autoloom/",
   "evaluator_sha256": "964d22a6d9dce38ff75208ab1af8b2c967c819b0920bd28509a62d5d3a087f14",
   "splits_manifest": "data/splits_manifest.json",
   "claims": [

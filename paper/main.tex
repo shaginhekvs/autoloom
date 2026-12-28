@@ -39,7 +39,7 @@
 {\LARGE\bfseries AutoLoom: Self-Evolving Pretraining Harnesses and Looped Recurrent-Depth Architectures for Order-of-Magnitude Faster Small Language Models}\par\vspace{0.55em}
 \noindent\rule{\textwidth}{0.5pt}\par\vspace{0.75em}
 {\large\bfseries Keshav Singh}\par\vspace{0.25em}
-{\small\today}\par\vspace{0.9em}
+{\small\today\quad$\cdot$\quad\href{https://github.com/shaginhekvs/autoloom}{Code (GitHub)}\quad$\cdot$\quad\href{https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints}{Checkpoints (Hugging Face)}\quad$\cdot$\quad\href{https://shaginhekvs.github.io/autoloom/}{Project Website}}\par\vspace{0.9em}
 \end{center}
 
 \begin{abstract}
@@ -372,7 +372,7 @@ Track 2: \texttt{UltraFeedback} & \texttt{SmolLM2-135M} Base (HF) & 134.5M & Pub
 \section*{Impact Statement}
 \paragraph{Broader Impact.} Making language model pretraining 10$\times$--37$\times$ faster and up to 10.9$\times$ more parameter-efficient on consumer laptops lowers the barrier to reproducible foundational AI research for independent researchers, students, and resource-constrained laboratories, while reducing energy consumption per experiment.
 
-\paragraph{Experimental Design Boundaries.} All models were trained strictly from random initialization on public text and instruction/preference benchmarks (\texttt{enwik8}, \texttt{TinyStories}, \texttt{BabyLM Strict-Small}, \texttt{TinyStoriesInstruct}, and \texttt{UltraFeedback}) with cryptographic split verification, verified lossless train-only tokenizers, leak-free dev selection, and automated pre-/post-training causality checks. No external pretrained weights were imported for any AutoLoom model, no external paid compute was provisioned, and no human-subject data was used. Results should be interpreted strictly within the verified small-model, local-workstation scope documented above.
+\paragraph{Experimental Design Boundaries and Artifact Availability.} All models were trained strictly from random initialization on public text and instruction/preference benchmarks (\texttt{enwik8}, \texttt{TinyStories}, \texttt{BabyLM Strict-Small}, \texttt{TinyStoriesInstruct}, and \texttt{UltraFeedback}) with cryptographic split verification, verified lossless train-only tokenizers, leak-free dev selection, and automated pre-/post-training causality checks. No external pretrained weights were imported for any AutoLoom model, no external paid compute was provisioned, and no human-subject data was used. All source code, immutable JSON evaluation logs, and verified \texttt{.safetensors} checkpoints are publicly released at \url{https://github.com/shaginhekvs/autoloom} and \url{https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints}. Results should be interpreted strictly within the verified small-model, local-workstation scope documented above.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

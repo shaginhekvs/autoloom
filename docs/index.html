@@ -606,6 +606,9 @@ pip install mlx torch tokenizers datasets transformers numpy matplotlib
 
 python evaluator/prepare_data.py        # Immutable enwik8 90M/5M/5M splits + SHA-256
 python baselines/run_gpt2_clean_baseline.py  # Pinned Clean GPT-2 baseline (180s)</code></pre>
+    <h4>Download Pretrained &amp; Post-Trained Checkpoints (Hugging Face)</h4>
+    <pre><code>pip install huggingface_hub
+hf download shaginhekvs/autoloom-slm-checkpoints --local-dir ./autoloom-checkpoints</code></pre>
     <h4>Run Pretraining Confirmation &amp; End-to-End Post-Training</h4>
     <pre><code>python harness/run_confirmation.py                     # 3-seed sealed enwik8 confirmation
 python posttrain/evolve_tinystories_instruct_grpo.py   # From-scratch Base -&gt; SFT -&gt; GRPO
