@@ -2,7 +2,7 @@
   "engine": "tectonic",
   "pages": 17,
   "pdf_path": "paper/AutoLoom_Pretraining_SLM_Paper.pdf",
-  "pdf_sha256": "f76f8207545a0c600e7974a8753d50a57883bd7db7819d94be35f0508622a66b",
-  "size_bytes": 588966,
+  "pdf_sha256": "b882d8f03bcb63153fcc2f8c875110f0389fe8599007afc310850450874cc737",
+  "size_bytes": 588958,
   "figures": 7
 }

@@ -456,7 +456,7 @@
     <div class="sec-head">
       <span class="sec-eyebrow">Verified Evidence</span>
       <h2>Visual Benchmarks &amp; Architecture Diagrams</h2>
-      <p class="sec-sub">All 6 publication figures are generated directly from immutable JSON logs under <code>research/</code> and independently audited to 0 CRITICAL / 0 MAJOR parity findings.</p>
+      <p class="sec-sub">All 7 publication figures are generated directly from immutable JSON logs under <code>research/</code> and independently audited to 0 CRITICAL / 0 MAJOR parity findings.</p>
     </div>
     <div class="gallery-tabs">
       <button class="g-tab active" data-fig="v4">v4 Frontier (WSP / DAPO / DiffAttn)</button>
@@ -503,7 +503,7 @@
     <div>
       <a href="https://github.com/shaginhekvs/autoloom" target="_blank">GitHub</a> &middot;
       <a href="https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints" target="_blank">Hugging Face Checkpoints</a> &middot;
-      <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/AutoLoom_Pretraining_SLM_Paper.pdf" target="_blank">Research Paper (15-Page PDF)</a> &middot;
+      <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/AutoLoom_Pretraining_SLM_Paper.pdf" target="_blank">Research Paper (17-Page PDF)</a> &middot;
       <a href="https://github.com/shaginhekvs/autoloom/blob/main/paper/claims.json" target="_blank">Claim Provenance</a>
     </div>
   </div>
@@ -627,7 +627,7 @@ python posttrain/evolve_ultrafeedback_simpo_v3.py      # From-scratch Looped -&g
       <li><strong>Layer 3 — Models &amp; Optimizers (<code>candidates/</code>):</strong> <code>mlx_architectures.py</code> (Standard Hybrid + Looped Prelude–Core–Coda <code>ByteLM</code>), <code>mlx_optimizers.py</code> (<code>HybridMuonAdamW</code> + AdEMAMix), and <code>run_mlx_trial.py</code>.</li>
       <li><strong>Layer 4 — Self-Evolving Harness (<code>harness/</code>):</strong> <code>sim_memory.py</code>, Stage 1–7 discovery/evolution scripts, 3-seed confirmation, 30-min Apertus runs, lossless BPE-4096 Harness v3, and 2-hour scaling.</li>
       <li><strong>Layer 5 — Public HF Pretraining &amp; Post-Training (<code>benchmarks/</code>, <code>posttrain/</code>):</strong> Head-to-head runs vs. <code>TinyStories-3M</code>, <code>babylm-baseline-10m-gpt2</code>, <code>TinyStories-Instruct-3M</code> (SFT+GRPO), and <code>SmolLM2-135M-Instruct</code> (LS-SimPO).</li>
-      <li><strong>Layer 6 — Immutable Evidence &amp; Paper (<code>research/</code>, <code>paper/</code>):</strong> Raw JSON logs, 6 figure generators, 15-page compiled PDF (36 citations), HTML export, and <code>claims.json</code> provenance.</li>
+      <li><strong>Layer 6 — Immutable Evidence &amp; Paper (<code>research/</code>, <code>paper/</code>):</strong> Raw JSON logs, 7 figure generators, 17-page compiled PDF (44 citations), HTML export, and <code>claims.json</code> provenance.</li>
     </ul>`,
 
   benchmarks: `<h3>Complete Verified Benchmark Summary</h3>
@@ -641,8 +641,10 @@ python posttrain/evolve_ultrafeedback_simpo_v3.py      # From-scratch Looped -&g
         <tr><td><code>enwik8</code> (1 hr scaled)</td><td>AutoLoom Std 6L/384d (13.78M)</td><td>Looped 1+1×4+1 (384d)</td><td>8.46M (−38.6%)</td><td><strong>1.2836 BPB</strong> (matches 1.2838 Std, PPL 2.43)</td></tr>
         <tr><td><code>TinyStories-3M</code> (HF Val)</td><td><code>TinyStories-3M</code> (8.28M, 0.6066)</td><td>Wide Hybrid 4L/512d</td><td>20.99M</td><td><strong>0.5035 BPB</strong> (<strong>−17.00%</strong>; 0.6050 at 6.83M)</td></tr>
         <tr><td><code>BabyLM 10M</code> → BLiMP</td><td><code>babylm-10m-gpt2</code> (98.4M, 63.14%)</td><td>4-Model MLM+Causal</td><td>67.05M (−32%)</td><td><strong>67.61%</strong> (+4.47 pp, +34.0% above chance; 65.41% at 9.02M)</td></tr>
-        <tr><td><code>TinyStoriesInstruct</code></td><td><code>TinyStories-Instruct-3M</code> (8.28M, 33%)</td><td>E2E Pretrain→SFT→GRPO</td><td>6.83M (−17.5%)</td><td><strong>62.0%</strong> all-words (<strong>+87.9% rel.</strong>), 0.4951 BPB</td></tr>
+        <tr><td><code>TinyStoriesInstruct</code></td><td><code>TinyStories-Instruct-3M</code> (8.28M, 33%)</td><td>E2E Pretrain→SFT→DAPO / Soup</td><td>6.83M (−17.5%)</td><td><strong>73.0%</strong> DAPO (<strong>2.21×</strong> HF, 90% recall); <strong>72.0%</strong> Soup @ 0.4947 BPB</td></tr>
         <tr><td><code>UltraFeedback</code> (500 sealed)</td><td><code>SmolLM2-135M-Instruct</code> (134.5M, 53.2%)</td><td>E2E Looped LS-SimPO</td><td>17.90M (7.5× sm.)</td><td><strong>63.20%</strong> (<strong>+10.0 pp</strong>, +21.4% err red., <strong>11.8×–17.3×</strong> DPO speed)</td></tr>
+        <tr><td><code>enwik8</code> v4 (180 s, V=256)</td><td>Std Hybrid (3.29M, 1.9787 BPB)</td><td>Std + Differential Attention</td><td>3.29M</td><td><strong>1.7721 BPB</strong> (−0.207 BPB, 43.5k tok/s); DeltaNet 3:1 @ <strong>51.0k tok/s</strong></td></tr>
+        <tr><td>Algorithmic WSP (Add16/Par64/Dyck1)</td><td><code>SmolLM2-135M-Instruct</code> (0%/49%/51%)</td><td>Compiled WSP Looped</td><td><strong>522–1,099</strong></td><td><strong>100% / 100% / 100%</strong> (<strong>122k–258k× sm.</strong>, <strong>444–844× faster</strong>, 0 grad steps)</td></tr>
       </tbody>
     </table>
     </div>`,
@@ -657,11 +659,12 @@ python posttrain/evolve_ultrafeedback_simpo_v3.py      # From-scratch Looped -&g
     </ul>`,
 
   repro: `<h3>Reproducing Figures, Paper &amp; Provenance</h3>
-    <p>Every number in the 15-page paper traces back to raw JSON files in <code>research/</code> and is indexed in <code>paper/claims.json</code> and <code>paper/manifest.json</code>:</p>
+    <p>Every number in the 17-page paper traces back to raw JSON files in <code>research/</code> and is indexed in <code>paper/claims.json</code> and <code>paper/manifest.json</code>:</p>
     <pre><code>cd paper
 python generate_figures.py            # Figures 1–5 from research/ JSONs
 python generate_fig6_posttrain.py     # Figure 6 from posttrain JSONs
-tectonic -X compile main.tex          # Compiles 15-page PDF (36 citations)</code></pre>
+python generate_fig7_v4_frontier.py   # Figure 7 from v4 frontier JSONs
+tectonic -X compile main.tex          # Compiles 17-page PDF (44 citations)</code></pre>
     <p>All AutoLoom models train strictly from random initialization with verified pre-/post-training causal perturbation guards and zero validation/test leakage.</p>`
 };
 

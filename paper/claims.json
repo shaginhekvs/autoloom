@@ -151,6 +151,7 @@
       "status": "verified",
       "sources": [
         "research/enwik8-10x-campaign/novel_archs_v4/summary_novel_archs_v4.json",
+        "research/enwik8-10x-campaign/trials/C044_std_hybrid_finalist_s1337/raw_results.json",
         "research/enwik8-10x-campaign/novel_archs_v4/v4_std_diffattn.json",
         "research/enwik8-10x-campaign/novel_archs_v4/v4_std_mhc2.json",
         "research/enwik8-10x-campaign/novel_archs_v4/v4_std_deltanet31.json",
@@ -168,7 +169,7 @@
     },
     {
       "id": "C16_direct_weight_space_programming",
-      "statement": "Analytically compiled pure neural WSP Looped Transformers (522-1,099 params, 0.43-8.43ms compile, 0 gradient steps) achieve 100.0% exact accuracy on 16-digit addition, 64-bit parity, and Dyck-1 (L<=32) vs 0.0%/49.0%/51.0% for 134.5M SmolLM2-135M-Instruct (122k-257k x smaller, 443-842x faster inference)",
+      "statement": "Analytically compiled pure neural WSP Looped Transformers (522-1,099 params, 0.43-8.43ms compile, 0 gradient steps) achieve 100.0% exact accuracy on 16-digit addition, 64-bit parity, and Dyck-1 (L<=32) vs 0.0%/49.0%/51.0% for 134.5M SmolLM2-135M-Instruct (122k-258k x smaller, 444-844x faster inference)",
       "status": "verified",
       "sources": [
         "research/wsp-benchmarks/summary_wsp_vs_hf.json",

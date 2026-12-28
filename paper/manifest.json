@@ -81,6 +81,8 @@
       "png": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/paper/fig7_v4_frontier.png",
       "sources": [
         "research/enwik8-10x-campaign/novel_archs_v4/summary_novel_archs_v4.json",
+        "research/enwik8-10x-campaign/trials/C044_std_hybrid_finalist_s1337/raw_results.json",
+        "research/enwik8-10x-campaign/trials/C047_looped_plc_finalist_s1337/raw_results.json",
         "research/posttrain-benchmarks/lambert_rlvr_suite/summary_lambert_rlvr.json",
         "research/wsp-benchmarks/summary_wsp_vs_hf.json",
         "research/posttrain-benchmarks/hf_posttrain_baselines.json"

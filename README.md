@@ -141,8 +141,8 @@ python posttrain/evolve_tinystories_instruct_grpo.py
 python posttrain/evolve_ultrafeedback_simpo_v3.py
 python posttrain/evolve_ultrafeedback_simpo_v4.py
 
-# 7. Regenerate all 6 figures and compile the PDF
-cd paper && python generate_figures.py && python generate_fig6_posttrain.py && tectonic -X compile main.tex
+# 7. Regenerate all 7 figures and compile the 17-page PDF
+cd paper && python generate_figures.py && python generate_fig6_posttrain.py && python generate_fig7_v4_frontier.py && tectonic -X compile main.tex
 ```
 
 ### End-to-End Post-Training (`posttrain/`)
@@ -153,4 +153,4 @@ cd paper && python generate_figures.py && python generate_fig6_posttrain.py && t
 ### AutoLoom v4 Frontier Extensions (`candidates/weight_space_compiler.py`, `posttrain/rlhf_algorithms.py`)
 - **2025–2026 Novel Architectures (`harness/bench_novel_archs_v4.py`):** Differential Attention (`1.7721` sealed 180 s `enwik8` test BPB, `-0.207 BPB` vs. Standard Hybrid), Manifold-Constrained Hyper-Connections `mHC-2` (`1.8336`), Gated DeltaNet 3:1 (`1.8714` at `51.0k tok/s`), and Looped+DiffAttn (`1.8903`, `43.3×` interp speedup).
 - **Nathan Lambert 4-Way RLVR Suite (`posttrain/bench_lambert_rlvr_suite.py`):** Controlled 360 s comparison of GRPO (`56%`), Dr. GRPO (`48%`, best `0.4931` BPB / `0.062` rep), GSPO (`69%`), **DAPO** (**`73.0%`** exact all-words = `2.21×` HF, `90.0%` recall, `0.4991` BPB), and **Top-3 Weight-Space Model Souping** (**`72.0%`**, `0.4947` BPB, zero extra inference cost).
-- **Direct Weight-Space Programming (`candidates/weight_space_compiler.py`, `benchmarks/bench_wsp_vs_hf_slms.py`):** Analytically compiles `522–1,099`-param pure neural Looped Transformers in `<9 ms` (`0` grad steps) scoring **`100.0%`** on 16-digit addition, 64-bit parity, and Dyck-1 (`L≤32`) vs. `0% / 49% / 51%` for `134.5M` `SmolLM2-135M-Instruct` (`122k×–257k×` smaller, `443×–842×` faster).
+- **Direct Weight-Space Programming (`candidates/weight_space_compiler.py`, `benchmarks/bench_wsp_vs_hf_slms.py`):** Analytically compiles `522–1,099`-param pure neural Looped Transformers in `<9 ms` (`0` grad steps) scoring **`100.0%`** on 16-digit addition, 64-bit parity, and Dyck-1 (`L≤32`) vs. `0% / 49% / 51%` for `134.5M` `SmolLM2-135M-Instruct` (`122k×–258k×` smaller, `444×–844×` faster).
