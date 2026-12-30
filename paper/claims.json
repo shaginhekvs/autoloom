@@ -175,6 +175,24 @@
         "research/wsp-benchmarks/summary_wsp_vs_hf.json",
         "candidates/weight_space_compiler.py"
       ]
+    },
+    {
+      "id": "C17_official_rewardbench_2985",
+      "statement": "On official RewardBench (allenai/reward-bench, all 2,985 pairs across 23 subsets), from-scratch AutoLoom LS-SimPO models beat 134.5M SmolLM2-135M-Instruct (Overall 51.02, Chat 55.59, Reasoning 58.63): 17.90M Looped scores 51.83 (Chat 75.14, Reasoning 59.78), 23.22M Std scores 51.48 (Chat 79.05), and 41.12M 2-Model Ensemble scores 52.68 (Chat 80.17, Reasoning 60.05)",
+      "status": "verified",
+      "sources": [
+        "research/leaderboards/rewardbench_official_summary.json",
+        "benchmarks/eval_rewardbench_official.py"
+      ]
+    },
+    {
+      "id": "C18_official_blimp_67k",
+      "statement": "On official Full BLiMP (nyu-mll/blimp, all 67 subtasks x 1,000 = 67,000 minimal pairs, BabyLM Strict-Small 10M words), AutoLoom 4-Model Ensemble (67.05M, 1.47x smaller) achieves 67.78% macro accuracy (+1.82 pp over 98.43M BabyLM-community/babylm-baseline-10m-gpt2 at 65.96%), with standalone 9.02M MLM (10.9x smaller) at 65.24%",
+      "status": "verified",
+      "sources": [
+        "research/leaderboards/babylm_full_67k_blimp.json",
+        "benchmarks/eval_babylm_full_67k.py"
+      ]
     }
   ]
 }

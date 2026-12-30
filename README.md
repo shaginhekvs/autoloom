@@ -154,3 +154,21 @@ cd paper && python generate_figures.py && python generate_fig6_posttrain.py && p
 - **2025–2026 Novel Architectures (`harness/bench_novel_archs_v4.py`):** Differential Attention (`1.7721` sealed 180 s `enwik8` test BPB, `-0.207 BPB` vs. Standard Hybrid), Manifold-Constrained Hyper-Connections `mHC-2` (`1.8336`), Gated DeltaNet 3:1 (`1.8714` at `51.0k tok/s`), and Looped+DiffAttn (`1.8903`, `43.3×` interp speedup).
 - **Nathan Lambert 4-Way RLVR Suite (`posttrain/bench_lambert_rlvr_suite.py`):** Controlled 360 s comparison of GRPO (`56%`), Dr. GRPO (`48%`, best `0.4931` BPB / `0.062` rep), GSPO (`69%`), **DAPO** (**`73.0%`** exact all-words = `2.21×` HF, `90.0%` recall, `0.4991` BPB), and **Top-3 Weight-Space Model Souping** (**`72.0%`**, `0.4947` BPB, zero extra inference cost).
 - **Direct Weight-Space Programming (`candidates/weight_space_compiler.py`, `benchmarks/bench_wsp_vs_hf_slms.py`):** Analytically compiles `522–1,099`-param pure neural Looped Transformers in `<9 ms` (`0` grad steps) scoring **`100.0%`** on 16-digit addition, 64-bit parity, and Dyck-1 (`L≤32`) vs. `0% / 49% / 51%` for `134.5M` `SmolLM2-135M-Instruct` (`122k×–258k×` smaller, `444×–844×` faster).
+
+### Official Public Leaderboard Standings (`research/leaderboards/`)
+
+#### 1. Official RewardBench (`allenai/reward-bench`, all 2,985 pairs across 23 subsets)
+| Model | Params | Overall | Chat | Chat Hard | Safety | Reasoning |
+|---|---:|---:|---:|---:|---:|---:|
+| `HuggingFaceTB/SmolLM2-135M-Instruct` (HF, 2T tok) | 134.5M | 51.02 | 55.59 | **43.86** | **46.02** | 58.63 |
+| AutoLoom Std LS-SimPO (from-scratch, 5.8× sm.) | 23.22M | 51.48 | 79.05 | 35.31 | 33.98 | 57.58 |
+| AutoLoom Looped LS-SimPO (from-scratch, 7.5× sm.) | **17.90M** | 51.83 | 75.14 | 37.28 | 35.12 | 59.78 |
+| **AutoLoom 2-Model Ensemble (3.27× sm.)** | **41.12M** | **52.68** | **80.17** | 35.96 | 34.55 | **60.05** |
+
+#### 2. Official Full BLiMP (`nyu-mll/blimp`, all 67 subtasks × 1,000 = 67,000 minimal pairs, BabyLM Strict-Small 10M words)
+| Model | Params | Ratio vs. HF | Full 67k BLiMP Macro Acc |
+|---|---:|---:|---:|
+| `BabyLM-community/babylm-baseline-10m-gpt2` (HF) | 98.43M | 1.00× | 65.96% |
+| AutoLoom Looped Causal (`teacher_looped`) | 17.90M | 5.5× smaller | 64.97% |
+| AutoLoom MLM (`v8_mlm_6L256_V8k`) | **9.02M** | **10.9× smaller** | 65.24% |
+| **AutoLoom 4-Model Ensemble (2 MLM + 2 Causal)** | **67.05M** | **1.47× smaller** | **67.78%** (**+1.82 pp**) |

@@ -488,6 +488,7 @@
           <button class="doc-btn active" data-doc="quickstart">Getting Started</button>
           <button class="doc-btn" data-doc="layers">6-Layer Repo Map</button>
           <button class="doc-btn" data-doc="benchmarks">Full Benchmark Table</button>
+          <button class="doc-btn" data-doc="leaderboards">Public Leaderboards</button>
           <button class="doc-btn" data-doc="glossary">Core Concepts (BPB, SimPO, GRPO)</button>
           <button class="doc-btn" data-doc="repro">Reproducing Everything</button>
         </div>
@@ -645,6 +646,32 @@ python posttrain/evolve_ultrafeedback_simpo_v3.py      # From-scratch Looped -&g
         <tr><td><code>UltraFeedback</code> (500 sealed)</td><td><code>SmolLM2-135M-Instruct</code> (134.5M, 53.2%)</td><td>E2E Looped LS-SimPO</td><td>17.90M (7.5× sm.)</td><td><strong>63.20%</strong> (<strong>+10.0 pp</strong>, +21.4% err red., <strong>11.8×–17.3×</strong> DPO speed)</td></tr>
         <tr><td><code>enwik8</code> v4 (180 s, V=256)</td><td>Std Hybrid (3.29M, 1.9787 BPB)</td><td>Std + Differential Attention</td><td>3.29M</td><td><strong>1.7721 BPB</strong> (−0.207 BPB, 43.5k tok/s); DeltaNet 3:1 @ <strong>51.0k tok/s</strong></td></tr>
         <tr><td>Algorithmic WSP (Add16/Par64/Dyck1)</td><td><code>SmolLM2-135M-Instruct</code> (0%/49%/51%)</td><td>Compiled WSP Looped</td><td><strong>522–1,099</strong></td><td><strong>100% / 100% / 100%</strong> (<strong>122k–258k× sm.</strong>, <strong>444–844× faster</strong>, 0 grad steps)</td></tr>
+      </tbody>
+    </table>
+    </div>`,
+
+  leaderboards: `<h3>Official Public Leaderboard Standings</h3>
+    <h4>1. Official RewardBench (<code>allenai/reward-bench</code>, all 2,985 pairs across 23 subsets)</h4>
+    <div class="table-scroll">
+    <table class="bench-table">
+      <thead><tr><th>Model</th><th>Params</th><th>Overall</th><th>Chat</th><th>Chat Hard</th><th>Safety</th><th>Reasoning</th></tr></thead>
+      <tbody>
+        <tr><td><code>SmolLM2-135M-Instruct</code> (HF, 2T tok)</td><td>134.5M</td><td>51.02</td><td>55.59</td><td><strong>43.86</strong></td><td><strong>46.02</strong></td><td>58.63</td></tr>
+        <tr><td>AutoLoom Std LS-SimPO (5.8× sm.)</td><td>23.22M</td><td>51.48</td><td>79.05</td><td>35.31</td><td>33.98</td><td>57.58</td></tr>
+        <tr><td>AutoLoom Looped LS-SimPO (7.5× sm.)</td><td><strong>17.90M</strong></td><td>51.83</td><td>75.14</td><td>37.28</td><td>35.12</td><td>59.78</td></tr>
+        <tr><td><strong>AutoLoom 2-Model Ensemble (3.27× sm.)</strong></td><td><strong>41.12M</strong></td><td><strong>52.68</strong></td><td><strong>80.17</strong></td><td>35.96</td><td>34.55</td><td><strong>60.05</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4>2. Official Full BLiMP (<code>nyu-mll/blimp</code>, 67,000 minimal pairs, BabyLM Strict-Small 10M words)</h4>
+    <div class="table-scroll">
+    <table class="bench-table">
+      <thead><tr><th>Model</th><th>Params</th><th>Size vs. HF</th><th>Full 67k BLiMP Macro Acc</th></tr></thead>
+      <tbody>
+        <tr><td><code>babylm-baseline-10m-gpt2</code> (HF)</td><td>98.43M</td><td>1.00×</td><td>65.96%</td></tr>
+        <tr><td>AutoLoom Looped Causal</td><td>17.90M</td><td>5.5× smaller</td><td>64.97%</td></tr>
+        <tr><td>AutoLoom MLM (<code>v8_mlm</code>)</td><td><strong>9.02M</strong></td><td><strong>10.9× smaller</strong></td><td>65.24%</td></tr>
+        <tr><td><strong>AutoLoom 4-Model Ensemble</strong></td><td><strong>67.05M</strong></td><td><strong>1.47× smaller</strong></td><td><strong>67.78% (+1.82 pp)</strong></td></tr>
       </tbody>
     </table>
     </div>`,

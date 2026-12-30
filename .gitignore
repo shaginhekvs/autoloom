@@ -20,6 +20,7 @@ data/tinystories/
 data/tinystories_hf/*.bin
 data/babylm_10m/*.bin
 data/babylm_10m/*.npy
+data/babylm_10m/blimp_67tasks_full_67k.json
 data/posttrain/*.npz
 data/posttrain/ts_instruct_train_prompts.json
 data/bpe_train_tmp.txt
