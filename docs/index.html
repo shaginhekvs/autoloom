@@ -674,7 +674,22 @@ python posttrain/evolve_ultrafeedback_simpo_v3.py      # From-scratch Looped -&g
         <tr><td><strong>AutoLoom 4-Model Ensemble</strong></td><td><strong>67.05M</strong></td><td><strong>1.47× smaller</strong></td><td><strong>67.78% (+1.82 pp)</strong></td></tr>
       </tbody>
     </table>
-    </div>`,
+    </div>
+    <h4>3. Official EWoK-core (<code>ewok-core/ewok-core-1.0</code>, 8,748 minimal pairs across 11 world-knowledge domains)</h4>
+    <div class="table-scroll">
+    <table class="bench-table">
+      <thead><tr><th>Model</th><th>Params</th><th>Size vs. HF</th><th>Macro Acc</th><th>Micro Acc</th></tr></thead>
+      <tbody>
+        <tr><td><code>babylm-baseline-10m-gpt2</code> (HF)</td><td>98.43M</td><td>1.00×</td><td>49.13%</td><td>49.31%</td></tr>
+        <tr><td>AutoLoom MLM (<code>v8_mlm</code>)</td><td><strong>9.02M</strong></td><td><strong>10.9× smaller</strong></td><td>50.56%</td><td>50.75%</td></tr>
+        <tr><td>AutoLoom Std Causal</td><td>23.22M</td><td>4.2× smaller</td><td>51.15%</td><td>50.85%</td></tr>
+        <tr><td><strong>AutoLoom Looped Causal</strong></td><td><strong>17.90M</strong></td><td><strong>5.5× smaller</strong></td><td><strong>51.80% (+2.67 pp)</strong></td><td>51.42%</td></tr>
+        <tr><td>AutoLoom 4-Model Ensemble</td><td>67.05M</td><td>1.47× smaller</td><td>50.36%</td><td><strong>51.58% (+2.27 pp)</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h4>4. Official BabyLM 2026 Strict-Small Zero-Shot Suite (Validated <code>collate_preds</code> Submission)</h4>
+    <p>AutoLoom Causal 2-Model Ensemble (<code>41.12M</code>, 2.39× smaller than HF GPT-2): BLiMP Filtered <strong>66.45%</strong>, Supplement Filtered <strong>57.10%</strong> (74.28% micro), EWoK Filtered <strong>51.62%</strong>, COMPS <strong>52.15%</strong>, Entity Tracking 18.59%, Global PIQA 24.27% / 41.00%. <a href="https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints/blob/main/leaderboards/autoloom_babylm2026_strict_small_submission.json" target="_blank" rel="noopener">Download validated submission JSON (15.64 MB)</a> for <a href="https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026" target="_blank" rel="noopener">BabyLM-Leaderboard-2026</a>.</p>`,
 
   glossary: `<h3>Core Concepts Explained Simply</h3>
     <ul>

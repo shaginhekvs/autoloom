@@ -172,3 +172,22 @@ cd paper && python generate_figures.py && python generate_fig6_posttrain.py && p
 | AutoLoom Looped Causal (`teacher_looped`) | 17.90M | 5.5× smaller | 64.97% |
 | AutoLoom MLM (`v8_mlm_6L256_V8k`) | **9.02M** | **10.9× smaller** | 65.24% |
 | **AutoLoom 4-Model Ensemble (2 MLM + 2 Causal)** | **67.05M** | **1.47× smaller** | **67.78%** (**+1.82 pp**) |
+
+#### 3. Official EWoK-core (`ewok-core/ewok-core-1.0`, 4,374 items = 8,748 minimal pairs across 11 world-knowledge domains)
+| Model | Params | Ratio vs. HF | Macro Acc | Micro Acc |
+|---|---:|---:|---:|---:|
+| `BabyLM-community/babylm-baseline-10m-gpt2` (HF) | 98.43M | 1.00× | 49.13% | 49.31% |
+| AutoLoom MLM (`v8_mlm_6L256_V8k`) | **9.02M** | **10.9× smaller** | 50.56% | 50.75% |
+| AutoLoom Std Causal (`teacher_std`) | 23.22M | 4.2× smaller | 51.15% | 50.85% |
+| **AutoLoom Looped Causal (`teacher_looped`)** | **17.90M** | **5.5× smaller** | **51.80%** (**+2.67 pp**) | 51.42% |
+| AutoLoom 4-Model Ensemble (2 MLM + 2 Causal) | 67.05M | 1.47× smaller | 50.36% | **51.58%** (**+2.27 pp**) |
+
+#### 4. Official BabyLM 2026 Strict-Small Zero-Shot Suite (`babylm-org/babylm-eval` Validated Submission)
+Evaluated with the official `babylm-org/babylm-eval` data loaders and validated with `evaluation_pipeline.collate_preds` (AutoLoom Causal 2-Model Ensemble, `41.12M` params = `2.39×` smaller than HF GPT-2):
+- **BLiMP Filtered** (`59,875` pairs, 67 subtasks): **`66.45%`** macro (`66.38%` micro)
+- **BLiMP Supplement Filtered** (`5,218` pairs, 5 subtasks): **`57.10%`** macro (`74.28%` micro)
+- **EWoK Filtered** (`7,618` pairs, 11 domains): **`51.62%`** macro (`50.89%` micro)
+- **COMPS** (`91,028` pairs, 4 subsets): **`52.15%`** macro (`52.91%` micro)
+- **Entity Tracking** (`6,780` items, 18 subsets): `18.59%` macro (`18.35%` micro)
+- **Global PIQA** (`eng_latn`): `24.27%` parallel (4-way) / `41.00%` nonparallel (2-way)
+- **Ready-to-upload submission JSON (`15.64 MB`):** [`autoloom_babylm2026_strict_small_submission.json`](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints/blob/main/leaderboards/autoloom_babylm2026_strict_small_submission.json) → upload to [BabyLM-Leaderboard-2026](https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026).

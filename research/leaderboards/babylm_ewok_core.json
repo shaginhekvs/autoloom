@@ -1,0 +1,111 @@
+{
+  "benchmark": "Official EWoK-core (ewok-core/ewok-core-1.0, 4,374 items = 8,748 minimal pairs, 11 domains)",
+  "hf_babylm_10m_gpt2": {
+    "params": 98425344,
+    "macro_accuracy": 0.4913,
+    "micro_accuracy": 0.4931,
+    "per_domain": {
+      "agent-properties": 0.4982,
+      "material-dynamics": 0.4795,
+      "material-properties": 0.4798,
+      "physical-dynamics": 0.4533,
+      "physical-interactions": 0.5054,
+      "physical-relations": 0.5084,
+      "quantitative-properties": 0.5395,
+      "social-interactions": 0.4943,
+      "social-properties": 0.4865,
+      "social-relations": 0.4904,
+      "spatial-relations": 0.4694
+    }
+  },
+  "autoloom_mlm_9M": {
+    "params": 9016064,
+    "macro_accuracy": 0.5056,
+    "micro_accuracy": 0.5075,
+    "per_domain": {
+      "agent-properties": 0.4978,
+      "material-dynamics": 0.5372,
+      "material-properties": 0.5403,
+      "physical-dynamics": 0.4467,
+      "physical-interactions": 0.4929,
+      "physical-relations": 0.5036,
+      "quantitative-properties": 0.4947,
+      "social-interactions": 0.5457,
+      "social-properties": 0.5378,
+      "social-relations": 0.5013,
+      "spatial-relations": 0.4633
+    }
+  },
+  "autoloom_mlm_17M": {
+    "params": 16915200,
+    "macro_accuracy": 0.4856,
+    "micro_accuracy": 0.4993,
+    "per_domain": {
+      "agent-properties": 0.5089,
+      "material-dynamics": 0.5308,
+      "material-properties": 0.4315,
+      "physical-dynamics": 0.4533,
+      "physical-interactions": 0.4964,
+      "physical-relations": 0.5193,
+      "quantitative-properties": 0.4842,
+      "social-interactions": 0.4886,
+      "social-properties": 0.4865,
+      "social-relations": 0.4809,
+      "spatial-relations": 0.4612
+    }
+  },
+  "autoloom_looped_18M": {
+    "params": 17902092,
+    "macro_accuracy": 0.518,
+    "micro_accuracy": 0.5142,
+    "per_domain": {
+      "agent-properties": 0.508,
+      "material-dynamics": 0.5436,
+      "material-properties": 0.4839,
+      "physical-dynamics": 0.5867,
+      "physical-interactions": 0.5125,
+      "physical-relations": 0.4976,
+      "quantitative-properties": 0.5,
+      "social-interactions": 0.5,
+      "social-properties": 0.5514,
+      "social-relations": 0.4981,
+      "spatial-relations": 0.5163
+    }
+  },
+  "autoloom_std_23M": {
+    "params": 23217423,
+    "macro_accuracy": 0.5115,
+    "micro_accuracy": 0.5085,
+    "per_domain": {
+      "agent-properties": 0.5237,
+      "material-dynamics": 0.5115,
+      "material-properties": 0.5726,
+      "physical-dynamics": 0.5467,
+      "physical-interactions": 0.4911,
+      "physical-relations": 0.4831,
+      "quantitative-properties": 0.5026,
+      "social-interactions": 0.4571,
+      "social-properties": 0.5297,
+      "social-relations": 0.4962,
+      "spatial-relations": 0.5122
+    }
+  },
+  "autoloom_4model_ensemble_67M": {
+    "params": 67050779,
+    "macro_accuracy": 0.5036,
+    "micro_accuracy": 0.5158,
+    "per_domain": {
+      "agent-properties": 0.517,
+      "material-dynamics": 0.5519,
+      "material-properties": 0.4919,
+      "physical-dynamics": 0.4267,
+      "physical-interactions": 0.4964,
+      "physical-relations": 0.5241,
+      "quantitative-properties": 0.5079,
+      "social-interactions": 0.4829,
+      "social-properties": 0.5432,
+      "social-relations": 0.5019,
+      "spatial-relations": 0.4959
+    }
+  }
+}
