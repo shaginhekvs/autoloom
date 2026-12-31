@@ -1,0 +1,178 @@
+{
+  "arm1_diffattn_tied": {
+    "label": "arm1_diffattn_tied",
+    "params": 13769871,
+    "vocab_size": 8192,
+    "train_seconds": 360.12,
+    "steps": 804,
+    "tokens_seen": 6586368,
+    "epochs": 0.38,
+    "use_cclm": false,
+    "ewok_filtered_macro": 0.4991,
+    "ewok_filtered_micro": 0.5007,
+    "ewok_per_domain": {
+      "agent-properties": 0.4959,
+      "material-dynamics": 0.5636,
+      "material-properties": 0.5059,
+      "physical-dynamics": 0.4917,
+      "physical-interactions": 0.491,
+      "physical-relations": 0.5,
+      "quantitative-properties": 0.4618,
+      "social-interactions": 0.5102,
+      "social-properties": 0.5061,
+      "social-relations": 0.4948,
+      "spatial-relations": 0.4694
+    },
+    "blimp_fast_macro": 0.5491,
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/arm1_diffattn_tied.safetensors",
+    "guards": {
+      "causal_pre": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 0.37939453125,
+        "passed": true
+      },
+      "causal_post": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 5.043582916259766,
+        "passed": true
+      },
+      "init_nll": 9.0127
+    }
+  },
+  "arm2_looped_diffattn_mhc2": {
+    "label": "arm2_looped_diffattn_mhc2",
+    "params": 8461692,
+    "vocab_size": 8192,
+    "train_seconds": 360.6,
+    "steps": 470,
+    "tokens_seen": 3850240,
+    "epochs": 0.22,
+    "use_cclm": false,
+    "ewok_filtered_macro": 0.5088,
+    "ewok_filtered_micro": 0.5096,
+    "ewok_per_domain": {
+      "agent-properties": 0.5036,
+      "material-dynamics": 0.5597,
+      "material-properties": 0.5412,
+      "physical-dynamics": 0.4417,
+      "physical-interactions": 0.4946,
+      "physical-relations": 0.5024,
+      "quantitative-properties": 0.5032,
+      "social-interactions": 0.5136,
+      "social-properties": 0.5518,
+      "social-relations": 0.5052,
+      "spatial-relations": 0.4796
+    },
+    "blimp_fast_macro": 0.5363,
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/arm2_looped_diffattn_mhc2.safetensors",
+    "guards": {
+      "causal_pre": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 0.4345703125,
+        "passed": true
+      },
+      "causal_post": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 3.8766283988952637,
+        "passed": true
+      },
+      "init_nll": 9.0107
+    }
+  },
+  "arm3_diffattn_cclm": {
+    "label": "arm3_diffattn_cclm",
+    "params": 13769871,
+    "vocab_size": 8192,
+    "train_seconds": 360.51,
+    "steps": 472,
+    "tokens_seen": 3866624,
+    "epochs": 0.22,
+    "use_cclm": true,
+    "ewok_filtered_macro": 0.5035,
+    "ewok_filtered_micro": 0.5001,
+    "ewok_per_domain": {
+      "agent-properties": 0.505,
+      "material-dynamics": 0.5169,
+      "material-properties": 0.5588,
+      "physical-dynamics": 0.5083,
+      "physical-interactions": 0.4784,
+      "physical-relations": 0.4829,
+      "quantitative-properties": 0.5127,
+      "social-interactions": 0.4966,
+      "social-properties": 0.4787,
+      "social-relations": 0.4961,
+      "spatial-relations": 0.5041
+    },
+    "blimp_fast_macro": 0.5364,
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/arm3_diffattn_cclm.safetensors",
+    "guards": {
+      "causal_pre": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 0.37939453125,
+        "passed": true
+      },
+      "causal_post": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 4.038949012756348,
+        "passed": true
+      },
+      "init_nll": 9.0127
+    }
+  },
+  "arm4_stage2_cclm_looped18m": {
+    "label": "arm4_stage2_cclm_looped18m",
+    "params": 17902092,
+    "vocab_size": 16384,
+    "train_seconds": 240.28,
+    "steps": 456,
+    "tokens_seen": 1867776,
+    "epochs": 0.11,
+    "use_cclm": true,
+    "ewok_filtered_macro": 0.511,
+    "ewok_filtered_micro": 0.5087,
+    "ewok_per_domain": {
+      "agent-properties": 0.509,
+      "material-dynamics": 0.5091,
+      "material-properties": 0.5176,
+      "physical-dynamics": 0.5,
+      "physical-interactions": 0.5162,
+      "physical-relations": 0.511,
+      "quantitative-properties": 0.4968,
+      "social-interactions": 0.5068,
+      "social-properties": 0.5457,
+      "social-relations": 0.4981,
+      "spatial-relations": 0.5102
+    },
+    "blimp_fast_macro": 0.6484,
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/arm4_stage2_cclm_looped18m.safetensors",
+    "guards": {
+      "causal_pre": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 10.267269134521484,
+        "passed": true
+      },
+      "causal_post": {
+        "guard": "causality_check_bpe",
+        "cut_position": 128,
+        "prefix_max_abs_diff": 0.0,
+        "suffix_max_abs_diff": 9.206347465515137,
+        "passed": true
+      },
+      "init_nll": -1.0
+    }
+  }
+}

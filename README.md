@@ -191,3 +191,13 @@ Evaluated with the official `babylm-org/babylm-eval` data loaders and validated 
 - **Entity Tracking** (`6,780` items, 18 subsets): `18.59%` macro (`18.35%` micro)
 - **Global PIQA** (`eng_latn`): `24.27%` parallel (4-way) / `41.00%` nonparallel (2-way)
 - **Ready-to-upload submission JSON (`15.64 MB`):** [`autoloom_babylm2026_strict_small_submission.json`](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints/blob/main/leaderboards/autoloom_babylm2026_strict_small_submission.json) → upload to [BabyLM-Leaderboard-2026](https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026).
+
+#### 5. Official BabyLM 2026 Strict (`100M`-Word Track) Zero-Shot Suite & 7-Stage EWoK Scaling Study
+Continuing our `41.12M` AutoLoom Causal 2-Model Ensemble (`strict100m_looped18m` + `strict100m_std23m`) for 40 min (`+43M` prose tokens) on `BabyLM-2026-Strict` (`100M` words) lifts nearly every official zero-shot metric simultaneously (validated via `collate_preds.py --track strict`):
+- **BLiMP Filtered** (`59,875` pairs): **`68.14%`** macro (`+1.69 pp` over Strict-Small)
+- **BLiMP Supplement Filtered** (`5,218` pairs): `55.59%` macro / **`78.23%`** micro (`+3.95 pp` micro)
+- **EWoK Filtered** (`7,618` pairs): **`53.48%`** macro (`+1.86 pp` over Strict-Small; `53.51%` after `+86M` `Cosmopedia-v2 + FineWeb-Edu` tokens)
+- **COMPS** (`91,028` pairs): **`52.53%`** macro / `53.53%` micro (`+0.38 pp`)
+- **Entity Tracking** (`6,780` items): **`20.43%`** macro (`+1.84 pp`)
+- **Global PIQA** (`eng_latn`): `22.33%` parallel / **`45.00%`** nonparallel (`+4.00 pp`)
+- **Ready-to-upload Strict (100M) submission JSON (`15.63 MB`):** [`autoloom_babylm2026_strict_100m_submission.json`](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints/blob/main/leaderboards/autoloom_babylm2026_strict_100m_submission.json) → upload to [BabyLM-Leaderboard-2026](https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026) (`Strict` track).

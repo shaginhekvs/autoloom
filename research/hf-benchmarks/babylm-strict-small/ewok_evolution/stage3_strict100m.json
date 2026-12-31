@@ -1,0 +1,134 @@
+{
+  "corpus": "BabyLM-community/BabyLM-2026-Strict (100M words)",
+  "strict100m_looped18m": {
+    "label": "strict100m_looped18m",
+    "params": 17902092,
+    "steps": 2679,
+    "tokens_seen": 21946368,
+    "train_seconds": 1200.27,
+    "init_ewok_macro": 0.5185,
+    "best_ewok_filtered_macro": 0.5292,
+    "best_ewok_filtered_micro": 0.523,
+    "ewok_per_domain": {
+      "agent-properties": 0.5086,
+      "material-dynamics": 0.5805,
+      "material-properties": 0.4765,
+      "physical-dynamics": 0.5333,
+      "physical-interactions": 0.5018,
+      "physical-relations": 0.5098,
+      "quantitative-properties": 0.5191,
+      "social-interactions": 0.5986,
+      "social-properties": 0.5488,
+      "social-relations": 0.5116,
+      "spatial-relations": 0.5327
+    },
+    "blimp_fast_macro": 0.6744,
+    "curve": [
+      {
+        "t_s": 0.0,
+        "tokens": 0,
+        "ewok_macro": 0.5185,
+        "ewok_micro": 0.508
+      },
+      {
+        "t_s": 300.1,
+        "tokens": 5636096,
+        "ewok_macro": 0.5101,
+        "ewok_micro": 0.5093
+      },
+      {
+        "t_s": 600.0,
+        "tokens": 11132928,
+        "ewok_macro": 0.5218,
+        "ewok_micro": 0.5154
+      },
+      {
+        "t_s": 900.2,
+        "tokens": 16637952,
+        "ewok_macro": 0.5282,
+        "ewok_micro": 0.5165
+      },
+      {
+        "t_s": 1200.3,
+        "tokens": 21946368,
+        "ewok_macro": 0.5292,
+        "ewok_micro": 0.523
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/strict100m_looped18m.safetensors"
+  },
+  "strict100m_std23m": {
+    "label": "strict100m_std23m",
+    "params": 23217423,
+    "steps": 2512,
+    "tokens_seen": 20578304,
+    "train_seconds": 1200.08,
+    "init_ewok_macro": 0.5154,
+    "best_ewok_filtered_macro": 0.5285,
+    "best_ewok_filtered_micro": 0.5185,
+    "ewok_per_domain": {
+      "agent-properties": 0.5014,
+      "material-dynamics": 0.5519,
+      "material-properties": 0.5353,
+      "physical-dynamics": 0.4833,
+      "physical-interactions": 0.4982,
+      "physical-relations": 0.5061,
+      "quantitative-properties": 0.6083,
+      "social-interactions": 0.5544,
+      "social-properties": 0.5488,
+      "social-relations": 0.511,
+      "spatial-relations": 0.5143
+    },
+    "blimp_fast_macro": 0.6713,
+    "curve": [
+      {
+        "t_s": 0.0,
+        "tokens": 0,
+        "ewok_macro": 0.5154,
+        "ewok_micro": 0.5113
+      },
+      {
+        "t_s": 300.4,
+        "tokens": 5185536,
+        "ewok_macro": 0.524,
+        "ewok_micro": 0.5131
+      },
+      {
+        "t_s": 600.2,
+        "tokens": 10207232,
+        "ewok_macro": 0.5264,
+        "ewok_micro": 0.5125
+      },
+      {
+        "t_s": 900.3,
+        "tokens": 15384576,
+        "ewok_macro": 0.5218,
+        "ewok_micro": 0.5112
+      },
+      {
+        "t_s": 1200.1,
+        "tokens": 20578304,
+        "ewok_macro": 0.5285,
+        "ewok_micro": 0.5185
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/strict100m_std23m.safetensors"
+  },
+  "ensemble_41M": {
+    "macro_accuracy": 0.5348,
+    "micro_accuracy": 0.5244,
+    "per_domain": {
+      "agent-properties": 0.5032,
+      "material-dynamics": 0.6234,
+      "material-properties": 0.5235,
+      "physical-dynamics": 0.525,
+      "physical-interactions": 0.4964,
+      "physical-relations": 0.5037,
+      "quantitative-properties": 0.5573,
+      "social-interactions": 0.5816,
+      "social-properties": 0.5366,
+      "social-relations": 0.5058,
+      "spatial-relations": 0.5265
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "status": "done",
+  "label": "v4_diffattn_35m",
+  "params": 34945177,
+  "non_emb_params": 26556569,
+  "steps": 14595,
+  "tokens_seen": 119562240,
+  "train_seconds": 14400.47,
+  "guards": {
+    "init_nll": 9.7009,
+    "causal_pre": {
+      "guard": "causality_check_bpe",
+      "cut_position": 128,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 0.441802978515625,
+      "passed": true
+    },
+    "causal_post": {
+      "guard": "causality_check_bpe",
+      "cut_position": 128,
+      "prefix_max_abs_diff": 0.0,
+      "suffix_max_abs_diff": 7.8376617431640625,
+      "passed": true
+    }
+  },
+  "best_ewok_filtered_macro": 0.5182,
+  "best_ewok_filtered_micro": 0.5054,
+  "ewok_per_domain": {
+    "agent-properties": 0.4977,
+    "material-dynamics": 0.4714,
+    "material-properties": 0.5118,
+    "physical-dynamics": 0.6083,
+    "physical-interactions": 0.4694,
+    "physical-relations": 0.5147,
+    "quantitative-properties": 0.551,
+    "social-interactions": 0.5408,
+    "social-properties": 0.5366,
+    "social-relations": 0.5174,
+    "spatial-relations": 0.4816
+  },
+  "blimp_fast_macro": 0.6222,
+  "ensemble3_ewok_filtered": {
+    "macro_accuracy": 0.5328,
+    "micro_accuracy": 0.521,
+    "per_domain": {
+      "agent-properties": 0.5014,
+      "material-dynamics": 0.5727,
+      "material-properties": 0.4941,
+      "physical-dynamics": 0.5917,
+      "physical-interactions": 0.4982,
+      "physical-relations": 0.5061,
+      "quantitative-properties": 0.5478,
+      "social-interactions": 0.534,
+      "social-properties": 0.5793,
+      "social-relations": 0.5174,
+      "spatial-relations": 0.5184
+    }
+  },
+  "curve": [
+    {
+      "t_s": 900.2,
+      "step": 906,
+      "tokens": 7421952,
+      "ewok_macro": 0.5069,
+      "ewok_micro": 0.4992
+    },
+    {
+      "t_s": 1800.6,
+      "step": 1821,
+      "tokens": 14917632,
+      "ewok_macro": 0.5049,
+      "ewok_micro": 0.5098
+    },
+    {
+      "t_s": 2700.9,
+      "step": 2736,
+      "tokens": 22413312,
+      "ewok_macro": 0.5011,
+      "ewok_micro": 0.4982
+    },
+    {
+      "t_s": 3600.9,
+      "step": 3648,
+      "tokens": 29884416,
+      "ewok_macro": 0.499,
+      "ewok_micro": 0.4941
+    },
+    {
+      "t_s": 4500.2,
+      "step": 4562,
+      "tokens": 37371904,
+      "ewok_macro": 0.5015,
+      "ewok_micro": 0.4953
+    },
+    {
+      "t_s": 5400.6,
+      "step": 5475,
+      "tokens": 44851200,
+      "ewok_macro": 0.5182,
+      "ewok_micro": 0.5054
+    },
+    {
+      "t_s": 6300.6,
+      "step": 6387,
+      "tokens": 52322304,
+      "ewok_macro": 0.4932,
+      "ewok_micro": 0.4925
+    },
+    {
+      "t_s": 7200.5,
+      "step": 7298,
+      "tokens": 59785216,
+      "ewok_macro": 0.4969,
+      "ewok_micro": 0.4928
+    },
+    {
+      "t_s": 8100.0,
+      "step": 8211,
+      "tokens": 67264512,
+      "ewok_macro": 0.5071,
+      "ewok_micro": 0.5097
+    },
+    {
+      "t_s": 9001.0,
+      "step": 9125,
+      "tokens": 74752000,
+      "ewok_macro": 0.5168,
+      "ewok_micro": 0.5087
+    },
+    {
+      "t_s": 9900.9,
+      "step": 10038,
+      "tokens": 82231296,
+      "ewok_macro": 0.5009,
+      "ewok_micro": 0.5005
+    },
+    {
+      "t_s": 10800.2,
+      "step": 10948,
+      "tokens": 89686016,
+      "ewok_macro": 0.5093,
+      "ewok_micro": 0.5085
+    },
+    {
+      "t_s": 11700.7,
+      "step": 11858,
+      "tokens": 97140736,
+      "ewok_macro": 0.4963,
+      "ewok_micro": 0.492
+    },
+    {
+      "t_s": 12600.7,
+      "step": 12773,
+      "tokens": 104636416,
+      "ewok_macro": 0.5118,
+      "ewok_micro": 0.5034
+    },
+    {
+      "t_s": 13500.4,
+      "step": 13685,
+      "tokens": 112107520,
+      "ewok_macro": 0.4981,
+      "ewok_micro": 0.4971
+    },
+    {
+      "t_s": 14400.5,
+      "step": 14595,
+      "tokens": 119562240,
+      "ewok_macro": 0.5008,
+      "ewok_micro": 0.4978
+    }
+  ],
+  "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/ewok_evolution/checkpoints/v4_diffattn_35m_best.safetensors"
+}
