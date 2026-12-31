@@ -1,0 +1,68 @@
+{
+  "model_name": "autoloom-strict-small-v2 (72.41M 4-Arch Strictly-10M Ensemble)",
+  "total_params": 72411877,
+  "backend": "causal",
+  "track": "strict-small",
+  "tasks": {
+    "blimp_filtered": {
+      "n_examples": 59875,
+      "n_subsets": 67,
+      "macro_accuracy": 0.6534,
+      "micro_accuracy": 0.6526,
+      "elapsed_s": 95.04
+    },
+    "supplement_filtered": {
+      "n_examples": 5218,
+      "n_subsets": 5,
+      "macro_accuracy": 0.572,
+      "micro_accuracy": 0.8041,
+      "elapsed_s": 18.88
+    },
+    "ewok_filtered": {
+      "n_examples": 7618,
+      "n_subsets": 11,
+      "macro_accuracy": 0.5257,
+      "micro_accuracy": 0.5172,
+      "elapsed_s": 47.96
+    },
+    "entity_tracking": {
+      "n_examples": 6780,
+      "n_subsets": 18,
+      "macro_accuracy": 0.1922,
+      "micro_accuracy": 0.1851,
+      "elapsed_s": 423.05
+    },
+    "comps": {
+      "n_examples": 91028,
+      "n_subsets": 4,
+      "macro_accuracy": 0.5208,
+      "micro_accuracy": 0.5281,
+      "elapsed_s": 190.22
+    },
+    "global_piqa_parallel": {
+      "n_examples": 103,
+      "n_subsets": 103,
+      "macro_accuracy": 0.2621,
+      "micro_accuracy": 0.2621,
+      "elapsed_s": 2.84
+    },
+    "global_piqa_nonparallel": {
+      "n_examples": 100,
+      "n_subsets": 100,
+      "macro_accuracy": 0.44,
+      "micro_accuracy": 0.44,
+      "elapsed_s": 3.97
+    }
+  },
+  "submission_json_path": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/leaderboards/autoloom_babylm2026_strict_small_v2_submission.json",
+  "submission_json_bytes": 15630898,
+  "populated_leaderboard_keys": [
+    "blimp",
+    "blimp_supplement",
+    "ewok",
+    "entity_tracking_filtered",
+    "comps",
+    "global_piqa_parallel",
+    "global_piqa_nonparallel"
+  ]
+}
