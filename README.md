@@ -190,7 +190,10 @@ Evaluated with the official `babylm-org/babylm-eval` data loaders and validated 
 - **COMPS** (`91,028` pairs, 4 subsets): **`52.15%`** macro (`52.91%` micro)
 - **Entity Tracking** (`6,780` items, 18 subsets): `18.59%` macro (`18.35%` micro)
 - **Global PIQA** (`eng_latn`): `24.27%` parallel (4-way) / `41.00%` nonparallel (2-way)
-- **Ready-to-upload submission JSON (`15.64 MB`):** [`autoloom_babylm2026_strict_small_submission.json`](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints/blob/main/leaderboards/autoloom_babylm2026_strict_small_submission.json) → upload to [BabyLM-Leaderboard-2026](https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026).
+- **Ready-to-upload 15-Task Strict-Small submission JSON (`16.69 MB`, 7 Zero-Shot + Reading + all 7 SuperGLUE, 100% `10M` words ONLY):** [`autoloom_babylm2026_strict_small_full15_submission.json`](https://huggingface.co/shaginhekvs/autoloom-slm-checkpoints/blob/main/leaderboards/autoloom_babylm2026_strict_small_full15_submission.json) → upload to [BabyLM-Leaderboard-2026](https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026) (`Strict-Small` track):
+  - **Zero-Shot (4-Arch Strictly-10M Ensemble, `72.41M`):** EWoK **`52.57%`** (`+3.44 pp` vs. `98.43M` HF GPT-2), BLiMP `65.34%`, Supplement `57.20%` (**`80.41%`** micro), COMPS `52.08%`, Entity Tracking `19.22%`, Global PIQA `26.21%` / `44.00%`
+  - **Human Reading Time (`1,726` items):** Eye-Tracking R² gain **`rt = 3.18%`** | Self-Paced Reading **`spr = 1.91%`**
+  - **(Super)GLUE Fine-Tuning (Strictly-10M Bidirectional AMLM `17.31M`, `61.15%` 7-task macro acc):** MRPC **`70.59%`** (`82.14%` F1), QQP **`70.23%`**, WSC **`65.38%`**, BoolQ **`64.04%`** (`78.06%` F1), RTE **`60.43%`**, MultiRC **`59.45%`**, MNLI `37.92%`
 
 #### 5. Official BabyLM 2026 Strict (`100M`-Word Track) Zero-Shot Suite & 7-Stage EWoK Scaling Study
 Continuing our `41.12M` AutoLoom Causal 2-Model Ensemble (`strict100m_looped18m` + `strict100m_std23m`) for 40 min (`+43M` prose tokens) on `BabyLM-2026-Strict` (`100M` words) lifts nearly every official zero-shot metric simultaneously (validated via `collate_preds.py --track strict`):

@@ -1,0 +1,75 @@
+{
+  "track": "BabyLM-2026-Strict-Small (10M words ONLY)",
+  "model_slug": "autoloom-strict-small-v2",
+  "reading": {
+    "rt": 0.03177,
+    "spr": 0.01909
+  },
+  "glue": {
+    "wsc": {
+      "n_valid": 52,
+      "accuracy": 0.6538,
+      "f1": 0.5,
+      "elapsed_s": 51.2
+    },
+    "rte": {
+      "n_valid": 139,
+      "accuracy": 0.6043,
+      "f1": 0.5528,
+      "elapsed_s": 151.2
+    },
+    "mrpc": {
+      "n_valid": 204,
+      "accuracy": 0.7059,
+      "f1": 0.8214,
+      "elapsed_s": 187.4
+    },
+    "boolq": {
+      "n_valid": 1635,
+      "accuracy": 0.6404,
+      "f1": 0.7806,
+      "elapsed_s": 497.8
+    },
+    "mnli": {
+      "n_valid": 4908,
+      "accuracy": 0.3792,
+      "f1": 0.3792,
+      "elapsed_s": 417.8
+    },
+    "qqp": {
+      "n_valid": 20215,
+      "accuracy": 0.7023,
+      "f1": 0.5861,
+      "elapsed_s": 490.6
+    },
+    "multirc": {
+      "n_valid": 2424,
+      "accuracy": 0.5945,
+      "f1": 0.146,
+      "elapsed_s": 504.0
+    }
+  },
+  "glue_macro_accuracy": 0.6115,
+  "submission_json_path": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/leaderboards/autoloom_babylm2026_strict_small_full15_submission.json",
+  "submission_json_bytes": 16694332,
+  "populated_top_keys": [
+    "blimp",
+    "blimp_supplement",
+    "ewok",
+    "entity_tracking_filtered",
+    "comps",
+    "global_piqa_parallel",
+    "global_piqa_nonparallel",
+    "reading",
+    "glue"
+  ],
+  "populated_glue_tasks": [
+    "boolq",
+    "mnli",
+    "mrpc",
+    "multirc",
+    "qqp",
+    "rte",
+    "wsc"
+  ]
+}
