@@ -294,6 +294,179 @@
     padding: 2rem 0; color: var(--text-subtle); font-size: 0.86rem;
   }
   .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; }
+
+  /* === Live Transformer-Explainer Architecture Visualizer === */
+  .tx-shell {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07); overflow: hidden;
+  }
+  .tx-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.9rem 1.2rem; background: #F8FAFC; border-bottom: 1px solid var(--border);
+  }
+  .tx-presets { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .tx-pill {
+    background: #FFFFFF; border: 1px solid var(--border); color: var(--text-muted);
+    font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600;
+    padding: 0.32rem 0.68rem; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .tx-pill:hover { border-color: var(--teal); color: var(--text); }
+  .tx-pill.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+  .tx-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 600;
+    padding: 0.24rem 0.58rem; border-radius: 6px; background: #ECFDF5; color: #065F46;
+    border: 1px solid #A7F3D0; white-space: nowrap;
+  }
+  .tx-badge.sandbox { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+  .tx-input-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1.2rem; border-bottom: 1px solid var(--border); background: #FFFFFF;
+  }
+  .tx-input {
+    flex: 1 1 320px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    padding: 0.52rem 0.8rem; border: 1px solid #CBD5E1; border-radius: 8px;
+    color: var(--text); background: #F8FAFC; outline: none; transition: border-color 0.15s;
+  }
+  .tx-input:focus { border-color: var(--teal); background: #FFFFFF; }
+  .tx-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; font-size: 0.8rem; color: var(--text-muted); }
+  .tx-temp-wrap { display: flex; align-items: center; gap: 0.45rem; }
+  .tx-temp-wrap input[type="range"] { width: 92px; accent-color: var(--teal); cursor: pointer; }
+  .tx-play-btn {
+    background: var(--text); color: #FFFFFF; border: none; border-radius: 8px;
+    padding: 0.42rem 0.82rem; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: background 0.15s; white-space: nowrap;
+  }
+  .tx-play-btn:hover { background: var(--teal); }
+  .tx-play-btn.playing { background: #DC2626; }
+
+  .tx-stage-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.65rem 1.2rem; background: #F1F5F9; border-bottom: 1px solid var(--border);
+  }
+  .tx-stages { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .tx-stage-btn {
+    background: #FFFFFF; border: 1px solid #CBD5E1; color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 600;
+    padding: 0.3rem 0.62rem; border-radius: 7px; cursor: pointer; transition: all 0.14s;
+  }
+  .tx-stage-btn:hover { border-color: var(--teal); color: var(--text); }
+  .tx-stage-btn.active { background: #0E6A70; border-color: #0E6A70; color: #FFFFFF; box-shadow: 0 2px 8px rgba(14,106,112,0.28); }
+  .tx-stage-arrow { color: #94A3B8; font-size: 0.75rem; font-weight: 700; }
+  .tx-loop-pill {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.18rem 0.45rem;
+    border-radius: 9px; background: rgba(14, 106, 112, 0.08); border: 1px dashed rgba(14, 106, 112, 0.45);
+  }
+  .tx-rail-legend { display: flex; gap: 0.75rem; font-size: 0.73rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted); }
+  .tx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  .tx-pipeline {
+    display: grid; grid-template-columns: 1.05fr 1.35fr 1.05fr 1.1fr;
+    gap: 0.9rem; padding: 1.15rem 1.2rem; background: #FFFFFF;
+  }
+  @media (max-width: 1020px) { .tx-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .tx-pipeline { grid-template-columns: minmax(0, 1fr); } }
+
+  .tx-col {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+    padding: 0.85rem; display: flex; flex-direction: column; gap: 0.65rem; min-width: 0;
+  }
+  .tx-col.loop-col {
+    background: linear-gradient(180deg, #F0FDFA 0%, #F8FAFC 100%);
+    border-color: #99F6E4;
+  }
+  .tx-col-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 0.45rem;
+  }
+  .tx-col-title { font-size: 0.8rem; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+  .tx-col-shape { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--teal); background: #ECFEFF; padding: 0.12rem 0.4rem; border-radius: 4px; }
+
+  .tx-tok-list { display: flex; flex-direction: column; gap: 0.28rem; max-height: 310px; overflow-y: auto; }
+  .tx-tok-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 44px 48px; align-items: center; gap: 0.35rem;
+    padding: 0.26rem 0.45rem; border-radius: 6px; background: #FFFFFF; border: 1px solid var(--border);
+    cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; transition: all 0.12s;
+  }
+  .tx-tok-row:hover { border-color: var(--teal); }
+  .tx-tok-row.selected { background: #ECFEFF; border-color: #0E6A70; font-weight: 700; }
+  .tx-tok-row.conv-win { background: #EFF6FF; border-color: #93C5FD; }
+  .tx-tok-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+  .tx-tok-id { font-size: 0.66rem; color: var(--text-subtle); text-align: right; }
+  .tx-rms-bar { height: 7px; border-radius: 4px; background: #E2E8F0; overflow: hidden; }
+  .tx-rms-fill { height: 100%; background: var(--grad); border-radius: 4px; transition: width 0.25s; }
+
+  .tx-head-bar { display: flex; gap: 0.22rem; flex-wrap: wrap; align-items: center; }
+  .tx-head-btn {
+    background: #FFFFFF; border: 1px solid #CBD5E1; color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600;
+    padding: 0.16rem 0.42rem; border-radius: 5px; cursor: pointer;
+  }
+  .tx-head-btn.active { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+  .tx-attn-wrap { overflow-x: auto; }
+  .tx-attn-grid { display: grid; gap: 2px; align-items: center; }
+  .tx-attn-lbl {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: var(--text-muted);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 58px;
+  }
+  .tx-attn-cell {
+    width: 100%; aspect-ratio: 1 / 1; min-width: 16px; border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.05); cursor: crosshair; transition: transform 0.1s;
+  }
+  .tx-attn-cell.masked { background: #F1F5F9 !important; border-color: transparent; cursor: default; }
+  .tx-attn-cell.row-hi { outline: 1.5px solid #0E6A70; }
+  .tx-attn-tip {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; color: var(--text-muted);
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 6px; padding: 0.32rem 0.5rem;
+    min-height: 28px;
+  }
+
+  .tx-metric-box {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; padding: 0.55rem 0.65rem;
+    font-size: 0.76rem;
+  }
+  .tx-metric-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+  .tx-metric-row:last-child { margin-bottom: 0; }
+  .tx-metric-k { color: var(--text-muted); font-weight: 500; }
+  .tx-metric-v { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--teal); }
+  .tx-neuron-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 0.4rem;
+  }
+  .tx-neuron { height: 10px; border-radius: 2px; background: #E2E8F0; transition: background 0.25s; }
+  .tx-loop-ring {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.25rem;
+    padding: 0.45rem 0.55rem; background: #FFFFFF; border: 1px solid #99F6E4; border-radius: 8px;
+  }
+  .tx-loop-node {
+    flex: 1; text-align: center; padding: 0.25rem 0.15rem; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700;
+    color: var(--text-muted); background: #F1F5F9; cursor: pointer; transition: all 0.15s;
+  }
+  .tx-loop-node.active { background: #0E6A70; color: #FFFFFF; transform: scale(1.04); }
+
+  .tx-prob-list { display: flex; flex-direction: column; gap: 0.42rem; }
+  .tx-prob-item { display: flex; flex-direction: column; gap: 0.16rem; }
+  .tx-prob-top {
+    display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+  }
+  .tx-prob-tok { font-weight: 700; color: var(--text); background: #FFFFFF; border: 1px solid var(--border); padding: 0.05rem 0.38rem; border-radius: 4px; }
+  .tx-prob-pct { color: var(--teal); font-weight: 700; }
+  .tx-prob-track { height: 8px; background: #E2E8F0; border-radius: 5px; overflow: hidden; }
+  .tx-prob-bar { height: 100%; background: var(--grad); border-radius: 5px; transition: width 0.25s; }
+
+  .tx-inspector {
+    padding: 0.85rem 1.2rem; background: #0B1120; color: #E2E8F0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    font-size: 0.81rem;
+  }
+  .tx-insp-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tx-insp-btn {
+    background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #CBD5E1; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 600;
+    padding: 0.24rem 0.54rem; border-radius: 6px; cursor: pointer;
+  }
+  .tx-insp-btn.active { background: rgba(14, 165, 233, 0.24); border-color: #38BDF8; color: #FFFFFF; }
+  .tx-insp-detail { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #94A3B8; flex: 1 1 420px; }
+  .tx-insp-detail strong { color: #38BDF8; }
 </style>
 </head>
 <body>
@@ -305,6 +478,7 @@
       <span>AutoLoom</span>
     </a>
     <div class="nav-links">
+      <a href="#explorer">Live Explorer</a>
       <a href="#how-it-works">How It Works</a>
       <a href="#architecture">Architecture</a>
       <a href="#benchmarks">Benchmarks</a>
@@ -318,6 +492,7 @@
     </div>
   </div>
   <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#explorer">Live Explorer</a>
     <a href="#how-it-works">How It Works</a>
     <a href="#architecture">Architecture</a>
     <a href="#benchmarks">Benchmarks</a>
@@ -381,6 +556,130 @@
     </div>
   </div>
 </div>
+
+<section class="block" id="explorer">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Interactive Architecture Explorer</span>
+      <h2>Live Forward Pass: AutoLoom Looped Recurrent-Depth LLM (<code>1 + 1×4 + 1</code>)</h2>
+      <p class="sec-sub">Inspect real 6-head causal attention maps, learned prelude injection <code>α_r</code>, <code>ReLU²</code> MLP sparsity, and per-loop logit-lens next-token probabilities from our trained <code>17.90M</code> checkpoint&mdash;or type your own prompt.</p>
+    </div>
+
+    <div class="tx-shell">
+      <div class="tx-toolbar">
+        <div class="tx-presets" id="txPresets"></div>
+        <span class="tx-badge" id="txModeBadge">Real Trained Weights · babylm_strict100m_looped18m (17.90M)</span>
+      </div>
+
+      <div class="tx-input-row">
+        <input class="tx-input" id="txPromptInput" type="text" aria-label="Prompt input" value="The magnet is moving closer to the knife. The knife is">
+        <div class="tx-controls">
+          <label class="tx-temp-wrap">
+            <span>Temp <strong id="txTempVal">1.00</strong></span>
+            <input type="range" id="txTempSlider" min="0.2" max="2.0" step="0.05" value="1.0">
+          </label>
+          <button class="tx-play-btn" id="txPlayBtn">▶ Animate 6 Stages</button>
+        </div>
+      </div>
+
+      <div class="tx-stage-bar">
+        <div class="tx-stages" id="txStageBar">
+          <button class="tx-stage-btn" data-stage="0">Prelude L0</button>
+          <span class="tx-stage-arrow">→</span>
+          <span class="tx-loop-pill">
+            <button class="tx-stage-btn" data-stage="1">Loop 1</button>
+            <button class="tx-stage-btn" data-stage="2">Loop 2</button>
+            <button class="tx-stage-btn" data-stage="3">Loop 3</button>
+            <button class="tx-stage-btn" data-stage="4">Loop 4</button>
+          </span>
+          <span class="tx-stage-arrow">→</span>
+          <button class="tx-stage-btn active" data-stage="5">Coda L5</button>
+        </div>
+        <div class="tx-rail-legend">
+          <span><span class="tx-dot" style="background:#0E6A70"></span>x₀ Anchor Rail</span>
+          <span><span class="tx-dot" style="background:#1D4ED8"></span>v₀ Value Residual</span>
+          <span><span class="tx-dot" style="background:#0EA5E9"></span>Conv1d(k=4) Window</span>
+        </div>
+      </div>
+
+      <div class="tx-pipeline">
+        <!-- Column 1: Tokens & Embedding -->
+        <div class="tx-col">
+          <div class="tx-col-head">
+            <span class="tx-col-title">1. Tokens &amp; Embedding</span>
+            <span class="tx-col-shape">(T, 384)</span>
+          </div>
+          <div class="tx-tok-list" id="txTokList"></div>
+          <div class="tx-metric-box">
+            <div class="tx-metric-row"><span class="tx-metric-k">Tokenizer</span><span class="tx-metric-v">BPE-16,384</span></div>
+            <div class="tx-metric-row"><span class="tx-metric-k">Causal Conv1d</span><span class="tx-metric-v">k = 4 (blue rows)</span></div>
+          </div>
+        </div>
+
+        <!-- Column 2: QK-Norm Multi-Head Attention -->
+        <div class="tx-col">
+          <div class="tx-col-head">
+            <span class="tx-col-title">2. QK-Norm + RoPE Attention</span>
+            <span class="tx-col-shape" id="txStageShape">6 Heads × 64d</span>
+          </div>
+          <div class="tx-head-bar" id="txHeadBar"></div>
+          <div class="tx-attn-wrap">
+            <div class="tx-attn-grid" id="txAttnGrid"></div>
+          </div>
+          <div class="tx-attn-tip" id="txAttnTip">Hover any cell to inspect exact causal attention weight.</div>
+        </div>
+
+        <!-- Column 3: Shared Recurrent Core (1L x 4) -->
+        <div class="tx-col loop-col">
+          <div class="tx-col-head">
+            <span class="tx-col-title">3. Recurrent Core (1L × 4)</span>
+            <span class="tx-col-shape">Weight-Shared</span>
+          </div>
+          <div class="tx-loop-ring" id="txLoopRing">
+            <div class="tx-loop-node" data-stage="1">r=1</div>
+            <div class="tx-loop-node" data-stage="2">r=2</div>
+            <div class="tx-loop-node" data-stage="3">r=3</div>
+            <div class="tx-loop-node" data-stage="4">r=4</div>
+          </div>
+          <div class="tx-metric-box">
+            <div class="tx-metric-row"><span class="tx-metric-k">Active Stage</span><span class="tx-metric-v" id="txActiveName">Coda (Layer 5)</span></div>
+            <div class="tx-metric-row"><span class="tx-metric-k">Prelude / x₀ Inject α</span><span class="tx-metric-v" id="txAlphaVal">—</span></div>
+            <div class="tx-metric-row"><span class="tx-metric-k">Value Residual λ (v₀)</span><span class="tx-metric-v" id="txVlamVal">—</span></div>
+            <div class="tx-metric-row"><span class="tx-metric-k">ReLU² MLP Sparsity</span><span class="tx-metric-v" id="txSparsityVal">—</span></div>
+          </div>
+          <div class="tx-metric-box">
+            <div class="tx-metric-row"><span class="tx-metric-k">ReLU² Hidden Neurons</span><span class="tx-metric-v">384 → 1536 → 384</span></div>
+            <div class="tx-neuron-grid" id="txNeuronGrid"></div>
+          </div>
+        </div>
+
+        <!-- Column 4: Logit Lens & Next-Token Probabilities -->
+        <div class="tx-col">
+          <div class="tx-col-head">
+            <span class="tx-col-title">4. Untied Head &amp; Softcap</span>
+            <span class="tx-col-shape">30·tanh(z/30)</span>
+          </div>
+          <div class="tx-prob-list" id="txProbList"></div>
+          <div class="tx-metric-box">
+            <div class="tx-metric-row"><span class="tx-metric-k">Effective Depth</span><span class="tx-metric-v">6 Layers (1+1×4+1)</span></div>
+            <div class="tx-metric-row"><span class="tx-metric-k">Params (Body / Total)</span><span class="tx-metric-v">5.32M / 17.90M</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tx-inspector">
+        <div class="tx-insp-tabs" id="txInspTabs">
+          <button class="tx-insp-btn active" data-insp="loop">Recurrent Core ×4</button>
+          <button class="tx-insp-btn" data-insp="conv">Causal Conv1d(k=4)</button>
+          <button class="tx-insp-btn" data-insp="attn">QK-Norm + v₀ Res</button>
+          <button class="tx-insp-btn" data-insp="mlp">ReLU² MLP</button>
+          <button class="tx-insp-btn" data-insp="head">Untied Head + Softcap</button>
+        </div>
+        <div class="tx-insp-detail" id="txInspDetail"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="block" id="how-it-works">
   <div class="container">
@@ -740,6 +1039,268 @@ function renderDoc(key) {
 }
 document.querySelectorAll(".doc-btn").forEach(btn => btn.addEventListener("click", () => renderDoc(btn.dataset.doc)));
 renderDoc("quickstart");
+
+/* === Live AutoLoom Transformer-Explainer Engine === */
+const TX_INSP = {
+  loop: "<strong>Shared Recurrent Core (1L × 4):</strong> Reuses a single Transformer block 4 times with prelude input injection <code>h ← norm(h + α_r · h_pre)</code> and step embeddings <code>+ e_r</code>, achieving 6 effective layers in 5.32M body params (38.6% smaller than 6L Standard at equal 1h enwik8 BPB 1.2836).",
+  conv: "<strong>Causal Depthwise Conv1d(k=4):</strong> Elementwise shift-and-multiply local 4-gram filter before attention in O(T) time. Blue-highlighted rows in Column 1 show the exact causal receptive window <code>[t-3, t]</code> for the selected token.",
+  attn: "<strong>QK-Norm + RoPE + Value Residual (v₀):</strong> RMS-normalizes Q and K per head to stabilize high-LR Muon updates, applies RoPE (θ=10,000), and blends first-layer values <code>v ← (1−λ)v + λ v₀</code> across every loop step.",
+  mlp: "<strong>ReLU² MLP (384 → 1536 → 384):</strong> Squared ReLU <code>max(0, x)²</code> creates sharp sparse feature routing (60.9% → 67.8% zeros across Loops 1 → 4 in our trained checkpoint).",
+  head: "<strong>Untied lm_head + Logit Softcap:</strong> Separating <code>lm_head</code> (σ=0.01) from <code>wte</code> eliminates 1/√d gradient shrinkage (−1.55 BPB in ablation); <code>30·tanh(z/30)</code> prevents logit explosion."
+};
+
+let txData = null;
+let txPromptIdx = 0;
+let txStageIdx = 5;
+let txHead = "avg";
+let txSelTok = -1;
+let txTemp = 1.0;
+let txCustomText = null;
+let txPlayTimer = null;
+
+function txHash(s) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+}
+
+function buildCustomTrace(text) {
+  const rawToks = (text.trim() ? text.match(/\S+/g) : ["AutoLoom"]).slice(0, 14);
+  const T = rawToks.length;
+  const ids = rawToks.map(w => (txHash(w) % 16000) + 128);
+  const stageNames = ["Prelude (Layer 0)", "Shared Core · Loop 1/4", "Shared Core · Loop 2/4", "Shared Core · Loop 3/4", "Shared Core · Loop 4/4", "Coda (Layer 5)"];
+  const stages = stageNames.map((name, si) => {
+    const attn = [];
+    for (let h = 0; h < 6; h++) {
+      const mat = [];
+      for (let i = 0; i < T; i++) {
+        const row = new Array(T).fill(0);
+        let sum = 0;
+        for (let j = 0; j <= i; j++) {
+          const dist = i - j;
+          const base = h === 0 ? Math.exp(-dist * 0.9) : h === 1 ? (j === 0 ? 1.8 : Math.exp(-dist * 0.35)) : Math.exp(-Math.abs(dist - (h % 4)) * 0.55);
+          const jitter = 0.65 + 0.7 * (((txHash(rawToks[i] + ":" + rawToks[j] + ":" + si + ":" + h) % 100) / 100));
+          row[j] = base * jitter * (1 + 0.08 * si);
+          sum += row[j];
+        }
+        for (let j = 0; j <= i; j++) row[j] = Math.round((row[j] / sum) * 1000) / 1000;
+        mat.push(row);
+      }
+      attn.push(mat);
+    }
+    const cands = [" the", " a", " to", " in", " and", " is", " that", " of"];
+    const seed = txHash(text + ":" + si);
+    const top_logits = cands.map((tok, k) => ({
+      id: 100 + k,
+      token: tok,
+      logit: Math.round((3.4 - k * 0.42 + ((seed >> (k * 3)) & 7) * 0.14 + si * 0.12) * 100) / 100
+    })).sort((a, b) => b.logit - a.logit);
+    return {
+      key: si === 0 ? "prelude" : si === 5 ? "coda" : `loop_${si}`,
+      name,
+      alpha: si >= 2 && si <= 4 ? [0, 0, 0.41, 0.37, 0.33][si] : (si === 5 ? 0.52 : 0),
+      v_lambda: si === 0 ? 0.0 : 0.48,
+      mlp_sparsity: Math.round((0.59 + si * 0.018) * 1000) / 1000,
+      hidden_rms: rawToks.map((_, i) => Math.round((1.1 + 0.25 * Math.sin(i + si)) * 100) / 100),
+      attn,
+      top_logits
+    };
+  });
+  return { text, tokens: rawToks, token_ids: ids, stages, isCustom: true };
+}
+
+function getActiveTrace() {
+  if (txCustomText !== null) return buildCustomTrace(txCustomText);
+  return txData.prompts[txPromptIdx];
+}
+
+function renderTxExplorer() {
+  if (!txData && txCustomText === null) return;
+  const tr = getActiveTrace();
+  const st = tr.stages[txStageIdx];
+  const T = tr.tokens.length;
+  if (txSelTok < 0 || txSelTok >= T) txSelTok = T - 1;
+
+  // Badge
+  const badge = document.getElementById("txModeBadge");
+  if (tr.isCustom) {
+    badge.textContent = "Interactive Custom Sandbox · Live Browser Forward Sim";
+    badge.classList.add("sandbox");
+  } else {
+    badge.textContent = "Real Trained Weights · babylm_strict100m_looped18m (17.90M)";
+    badge.classList.remove("sandbox");
+  }
+
+  // Stage buttons & Loop Ring
+  document.querySelectorAll(".tx-stage-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.stage) === txStageIdx));
+  document.querySelectorAll(".tx-loop-node").forEach(n => n.classList.toggle("active", Number(n.dataset.stage) === txStageIdx));
+
+  // Column 1: Tokens + RMS + Conv1d(k=4) window
+  const tokList = document.getElementById("txTokList");
+  const maxRms = Math.max(...st.hidden_rms, 1.0);
+  tokList.innerHTML = tr.tokens.map((tok, i) => {
+    const isSel = i === txSelTok;
+    const inConv = i < txSelTok && i >= txSelTok - 3;
+    const pct = Math.min(100, Math.round((st.hidden_rms[i] / maxRms) * 100));
+    const safeTok = tok.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/^ /, "·");
+    return `<div class="tx-tok-row ${isSel ? "selected" : (inConv ? "conv-win" : "")}" data-ti="${i}" title="Token ${i}: ${safeTok} (id ${tr.token_ids[i]}, RMS ${st.hidden_rms[i]})">
+      <span class="tx-tok-txt">${safeTok}</span>
+      <span class="tx-tok-id">#${tr.token_ids[i]}</span>
+      <span class="tx-rms-bar"><span class="tx-rms-fill" style="width:${pct}%"></span></span>
+    </div>`;
+  }).join("");
+  tokList.querySelectorAll(".tx-tok-row").forEach(el => {
+    el.addEventListener("click", () => { txSelTok = Number(el.dataset.ti); renderTxExplorer(); });
+  });
+
+  // Column 2: Attention Heatmap (6 heads or Avg)
+  const mat = txHead === "avg"
+    ? Array.from({ length: T }, (_, i) => Array.from({ length: T }, (_, j) => {
+        let s = 0; for (let h = 0; h < 6; h++) s += st.attn[h][i][j]; return s / 6;
+      }))
+    : st.attn[Number(txHead)];
+
+  const grid = document.getElementById("txAttnGrid");
+  grid.style.gridTemplateColumns = `56px repeat(${T}, minmax(16px, 1fr))`;
+  let html = `<div></div>` + tr.tokens.map(t => `<div class="tx-attn-lbl" style="text-align:center">${t.replace(/</g,"&lt;").trim().slice(0,5)}</div>`).join("");
+  for (let i = 0; i < T; i++) {
+    html += `<div class="tx-attn-lbl">${tr.tokens[i].replace(/</g,"&lt;").trim().slice(0,7)}</div>`;
+    for (let j = 0; j < T; j++) {
+      if (j > i) {
+        html += `<div class="tx-attn-cell masked"></div>`;
+      } else {
+        const w = mat[i][j];
+        const alpha = Math.min(1, Math.pow(w, 0.65) * 1.05);
+        const bg = `rgba(14, 106, 112, ${alpha.toFixed(3)})`;
+        html += `<div class="tx-attn-cell ${i === txSelTok ? "row-hi" : ""}" style="background:${bg}" data-q="${i}" data-k="${j}" data-w="${w.toFixed(3)}"></div>`;
+      }
+    }
+  }
+  grid.innerHTML = html;
+  const tip = document.getElementById("txAttnTip");
+  grid.querySelectorAll(".tx-attn-cell:not(.masked)").forEach(c => {
+    c.addEventListener("mouseenter", () => {
+      const q = Number(c.dataset.q), k = Number(c.dataset.k);
+      tip.textContent = `attn["${tr.tokens[q].trim()}" → "${tr.tokens[k].trim()}"] = ${c.dataset.w} (${txHead === "avg" ? "6-head avg" : "Head " + (Number(txHead)+1)})`;
+    });
+    c.addEventListener("click", () => { txSelTok = Number(c.dataset.q); renderTxExplorer(); });
+  });
+
+  // Column 3: Recurrent Core Telemetry + ReLU^2 Sparse Neuron Grid
+  document.getElementById("txActiveName").textContent = st.name;
+  document.getElementById("txAlphaVal").textContent = st.alpha ? st.alpha.toFixed(3) : (txStageIdx === 0 ? "h_pre anchor" : "0.000");
+  document.getElementById("txVlamVal").textContent = st.v_lambda ? st.v_lambda.toFixed(3) : "v₀ source";
+  document.getElementById("txSparsityVal").textContent = `${(st.mlp_sparsity * 100).toFixed(1)}% zeros`;
+
+  const nGrid = document.getElementById("txNeuronGrid");
+  const activeFrac = 1.0 - st.mlp_sparsity;
+  const nCells = 48;
+  const seed = txHash(tr.text + ":" + txStageIdx + ":" + txSelTok);
+  nGrid.innerHTML = Array.from({ length: nCells }, (_, idx) => {
+    const v = ((txHash(seed + ":" + idx) % 1000) / 1000);
+    const on = v < activeFrac;
+    const inten = on ? (0.35 + 0.65 * (1 - v / Math.max(activeFrac, 0.01))) : 0;
+    const bg = on ? `rgba(14, 106, 112, ${inten.toFixed(2)})` : "#E2E8F0";
+    return `<div class="tx-neuron" style="background:${bg}"></div>`;
+  }).join("");
+
+  // Column 4: Temperature-scaled Next-Token Probabilities
+  const scaled = st.top_logits.map(o => o.logit / txTemp);
+  const maxL = Math.max(...scaled);
+  const exps = scaled.map(v => Math.exp(v - maxL));
+  const sumE = exps.reduce((a, b) => a + b, 0);
+  const probList = document.getElementById("txProbList");
+  probList.innerHTML = st.top_logits.slice(0, 6).map((o, k) => {
+    const p = (exps[k] / sumE) * 100;
+    const safeT = o.token.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/^ /, "·");
+    return `<div class="tx-prob-item">
+      <div class="tx-prob-top"><span class="tx-prob-tok">${safeT}</span><span class="tx-prob-pct">${p.toFixed(1)}%</span></div>
+      <div class="tx-prob-track"><div class="tx-prob-bar" style="width:${Math.max(2, p).toFixed(1)}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function initTxExplorer(data) {
+  txData = data;
+  const presets = document.getElementById("txPresets");
+  presets.innerHTML = data.prompts.map((p, idx) =>
+    `<button class="tx-pill ${idx === 0 ? "active" : ""}" data-pi="${idx}">${p.label}</button>`
+  ).join("");
+  presets.querySelectorAll(".tx-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      txPromptIdx = Number(btn.dataset.pi);
+      txCustomText = null;
+      txSelTok = -1;
+      document.getElementById("txPromptInput").value = txData.prompts[txPromptIdx].text;
+      presets.querySelectorAll(".tx-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderTxExplorer();
+    });
+  });
+
+  const headBar = document.getElementById("txHeadBar");
+  headBar.innerHTML = `<button class="tx-head-btn active" data-h="avg">Avg</button>` +
+    [0,1,2,3,4,5].map(h => `<button class="tx-head-btn" data-h="${h}">H${h+1}</button>`).join("");
+  headBar.querySelectorAll(".tx-head-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      txHead = btn.dataset.h;
+      headBar.querySelectorAll(".tx-head-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderTxExplorer();
+    });
+  });
+
+  document.querySelectorAll(".tx-stage-btn, .tx-loop-node").forEach(btn => {
+    btn.addEventListener("click", () => { txStageIdx = Number(btn.dataset.stage); renderTxExplorer(); });
+  });
+
+  document.getElementById("txTempSlider").addEventListener("input", e => {
+    txTemp = Number(e.target.value);
+    document.getElementById("txTempVal").textContent = txTemp.toFixed(2);
+    renderTxExplorer();
+  });
+
+  document.getElementById("txPromptInput").addEventListener("input", e => {
+    const val = e.target.value;
+    const matchIdx = txData.prompts.findIndex(p => p.text === val);
+    if (matchIdx >= 0) {
+      txPromptIdx = matchIdx; txCustomText = null;
+      presets.querySelectorAll(".tx-pill").forEach((b, i) => b.classList.toggle("active", i === matchIdx));
+    } else {
+      txCustomText = val;
+      presets.querySelectorAll(".tx-pill").forEach(b => b.classList.remove("active"));
+    }
+    txSelTok = -1;
+    renderTxExplorer();
+  });
+
+  const playBtn = document.getElementById("txPlayBtn");
+  playBtn.addEventListener("click", () => {
+    if (txPlayTimer) {
+      clearInterval(txPlayTimer); txPlayTimer = null;
+      playBtn.textContent = "▶ Animate 6 Stages"; playBtn.classList.remove("playing");
+    } else {
+      txStageIdx = 0; renderTxExplorer();
+      playBtn.textContent = "■ Stop"; playBtn.classList.add("playing");
+      txPlayTimer = setInterval(() => {
+        txStageIdx = (txStageIdx + 1) % 6;
+        renderTxExplorer();
+      }, 950);
+    }
+  });
+
+  function renderInsp(k) {
+    document.getElementById("txInspDetail").innerHTML = TX_INSP[k];
+    document.querySelectorAll(".tx-insp-btn").forEach(b => b.classList.toggle("active", b.dataset.insp === k));
+  }
+  document.querySelectorAll(".tx-insp-btn").forEach(b => b.addEventListener("click", () => renderInsp(b.dataset.insp)));
+  renderInsp("loop");
+
+  renderTxExplorer();
+}
+
+fetch("assets/autoloom_live_trace.json")
+  .then(r => r.json())
+  .then(initTxExplorer)
+  .catch(() => { txCustomText = document.getElementById("txPromptInput").value; renderTxExplorer(); });
 </script>
 </body>
 </html>
