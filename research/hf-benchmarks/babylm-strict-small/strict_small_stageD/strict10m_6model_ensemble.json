@@ -1,0 +1,63 @@
+{
+  "track": "BabyLM-2026-Strict-Small (10M words ONLY)",
+  "total_params_6model": 98737785,
+  "per_model_params": {
+    "looped18m": 17902092,
+    "std23m": 23217423,
+    "diffattn17m": 16915599,
+    "deltanet14m": 14376763,
+    "mlm9m": 9016064,
+    "amlm17m": 17309844
+  },
+  "ens_causal4": {
+    "macro_accuracy": 0.5258,
+    "micro_accuracy": 0.5169,
+    "per_domain": {
+      "agent-properties": 0.5063,
+      "material-dynamics": 0.5558,
+      "material-properties": 0.5235,
+      "physical-dynamics": 0.55,
+      "physical-interactions": 0.5018,
+      "physical-relations": 0.4951,
+      "quantitative-properties": 0.535,
+      "social-interactions": 0.5408,
+      "social-properties": 0.5366,
+      "social-relations": 0.5103,
+      "spatial-relations": 0.5286
+    }
+  },
+  "ens_all6": {
+    "macro_accuracy": 0.5154,
+    "micro_accuracy": 0.5173,
+    "per_domain": {
+      "agent-properties": 0.5068,
+      "material-dynamics": 0.5377,
+      "material-properties": 0.4706,
+      "physical-dynamics": 0.4583,
+      "physical-interactions": 0.4982,
+      "physical-relations": 0.5293,
+      "quantitative-properties": 0.5478,
+      "social-interactions": 0.5374,
+      "social-properties": 0.5793,
+      "social-relations": 0.52,
+      "spatial-relations": 0.4837
+    }
+  },
+  "ens_weighted": {
+    "macro_accuracy": 0.5187,
+    "micro_accuracy": 0.5168,
+    "per_domain": {
+      "agent-properties": 0.5131,
+      "material-dynamics": 0.5506,
+      "material-properties": 0.4706,
+      "physical-dynamics": 0.5,
+      "physical-interactions": 0.5,
+      "physical-relations": 0.5122,
+      "quantitative-properties": 0.5573,
+      "social-interactions": 0.5238,
+      "social-properties": 0.5823,
+      "social-relations": 0.5045,
+      "spatial-relations": 0.4918
+    }
+  }
+}
