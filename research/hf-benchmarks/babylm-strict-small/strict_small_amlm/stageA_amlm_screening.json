@@ -1,0 +1,128 @@
+{
+  "a1_amlm_8L384_diffattn": {
+    "label": "a1_amlm_8L384_diffattn",
+    "params": 17311380,
+    "non_emb_params": 14165268,
+    "steps": 1402,
+    "tokens_seen": 8613888,
+    "epochs": 0.5,
+    "train_seconds": 600.05,
+    "step0_nll": 8.6169,
+    "ewok_filtered": {
+      "best_temp": 1.5,
+      "macro_accuracy": 0.5006,
+      "micro_accuracy": 0.4957,
+      "t1_macro_accuracy": 0.4998,
+      "per_temp": {
+        "0.5": 0.4971,
+        "1.0": 0.4998,
+        "1.5": 0.5006
+      },
+      "per_domain": {
+        "agent-properties": 0.4937,
+        "material-dynamics": 0.4831,
+        "material-properties": 0.4412,
+        "physical-dynamics": 0.5833,
+        "physical-interactions": 0.4928,
+        "physical-relations": 0.4976,
+        "quantitative-properties": 0.4936,
+        "social-interactions": 0.5272,
+        "social-properties": 0.5122,
+        "social-relations": 0.4987,
+        "spatial-relations": 0.4837
+      }
+    },
+    "curve": [
+      {
+        "t_s": 300.1,
+        "ep": 0.25,
+        "ewok_fast": 0.4964
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_amlm/checkpoints/a1_amlm_8L384_diffattn.safetensors"
+  },
+  "a2_amlm_looped_diffattn": {
+    "label": "a2_amlm_looped_diffattn",
+    "params": 10232589,
+    "non_emb_params": 7086477,
+    "steps": 1498,
+    "tokens_seen": 9203712,
+    "epochs": 0.53,
+    "train_seconds": 600.13,
+    "step0_nll": 8.6171,
+    "ewok_filtered": {
+      "best_temp": 0.5,
+      "macro_accuracy": 0.4869,
+      "micro_accuracy": 0.4887,
+      "t1_macro_accuracy": 0.4781,
+      "per_temp": {
+        "0.5": 0.4869,
+        "1.0": 0.4781,
+        "1.5": 0.4735
+      },
+      "per_domain": {
+        "agent-properties": 0.4959,
+        "material-dynamics": 0.4753,
+        "material-properties": 0.5176,
+        "physical-dynamics": 0.5083,
+        "physical-interactions": 0.4694,
+        "physical-relations": 0.4853,
+        "quantitative-properties": 0.5255,
+        "social-interactions": 0.5,
+        "social-properties": 0.4085,
+        "social-relations": 0.5032,
+        "spatial-relations": 0.4673
+      }
+    },
+    "curve": [
+      {
+        "t_s": 300.1,
+        "ep": 0.27,
+        "ewok_fast": 0.4682
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_amlm/checkpoints/a2_amlm_looped_diffattn.safetensors"
+  },
+  "a3_amlm_8L384_relu2": {
+    "label": "a3_amlm_8L384_relu2",
+    "params": 17309844,
+    "non_emb_params": 14163732,
+    "steps": 1700,
+    "tokens_seen": 10444800,
+    "epochs": 0.61,
+    "train_seconds": 600.18,
+    "step0_nll": 8.6207,
+    "ewok_filtered": {
+      "best_temp": 1.0,
+      "macro_accuracy": 0.5024,
+      "micro_accuracy": 0.5042,
+      "t1_macro_accuracy": 0.5024,
+      "per_temp": {
+        "0.5": 0.4975,
+        "1.0": 0.5024,
+        "1.5": 0.5
+      },
+      "per_domain": {
+        "agent-properties": 0.5032,
+        "material-dynamics": 0.5312,
+        "material-properties": 0.4412,
+        "physical-dynamics": 0.5,
+        "physical-interactions": 0.5198,
+        "physical-relations": 0.4951,
+        "quantitative-properties": 0.5,
+        "social-interactions": 0.5136,
+        "social-properties": 0.5457,
+        "social-relations": 0.4968,
+        "spatial-relations": 0.4796
+      }
+    },
+    "curve": [
+      {
+        "t_s": 300.0,
+        "ep": 0.3,
+        "ewok_fast": 0.5018
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_amlm/checkpoints/a3_amlm_8L384_relu2.safetensors"
+  }
+}

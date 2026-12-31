@@ -1,0 +1,147 @@
+{
+  "track": "BabyLM-2026-Strict-Small (10M words ONLY)",
+  "s1_mtp_diffattn_strict10m": {
+    "label": "s1_mtp_diffattn_strict10m",
+    "params": 16915599,
+    "tokens_seen": 18825216,
+    "train_seconds": 1200.04,
+    "ewok_filtered_macro": 0.5064,
+    "ewok_filtered_micro": 0.5113,
+    "ewok_per_domain": {
+      "agent-properties": 0.5,
+      "material-dynamics": 0.5779,
+      "material-properties": 0.5294,
+      "physical-dynamics": 0.4583,
+      "physical-interactions": 0.5018,
+      "physical-relations": 0.5159,
+      "quantitative-properties": 0.4904,
+      "social-interactions": 0.4932,
+      "social-properties": 0.5152,
+      "social-relations": 0.5168,
+      "spatial-relations": 0.4714
+    },
+    "blimp_fast_macro": 0.5971,
+    "curve": [
+      {
+        "t_s": 300.3,
+        "live": 0.5012,
+        "ema": 0.504
+      },
+      {
+        "t_s": 600.3,
+        "live": 0.4871,
+        "ema": 0.4922
+      },
+      {
+        "t_s": 900.2,
+        "live": 0.5064,
+        "ema": 0.5019
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_stageC/checkpoints/s1_mtp_diffattn_strict10m.safetensors"
+  },
+  "s2_prose_ema_looped18m": {
+    "label": "s2_prose_ema_looped18m",
+    "params": 17902092,
+    "tokens_seen": 16826368,
+    "train_seconds": 900.3,
+    "ewok_filtered_macro": 0.5203,
+    "ewok_filtered_micro": 0.5126,
+    "ewok_per_domain": {
+      "agent-properties": 0.5059,
+      "material-dynamics": 0.5273,
+      "material-properties": 0.5059,
+      "physical-dynamics": 0.525,
+      "physical-interactions": 0.5144,
+      "physical-relations": 0.5049,
+      "quantitative-properties": 0.5318,
+      "social-interactions": 0.5442,
+      "social-properties": 0.5549,
+      "social-relations": 0.5006,
+      "spatial-relations": 0.5082
+    },
+    "blimp_fast_macro": 0.6565,
+    "curve": [
+      {
+        "t_s": 300.2,
+        "live": 0.5182,
+        "ema": 0.5197
+      },
+      {
+        "t_s": 600.0,
+        "live": 0.5106,
+        "ema": 0.5149
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_stageC/checkpoints/s2_prose_ema_looped18m.safetensors"
+  },
+  "s3_prose_ema_std23m": {
+    "label": "s3_prose_ema_std23m",
+    "params": 23217423,
+    "tokens_seen": 16236544,
+    "train_seconds": 900.28,
+    "ewok_filtered_macro": 0.5207,
+    "ewok_filtered_micro": 0.5126,
+    "ewok_per_domain": {
+      "agent-properties": 0.5077,
+      "material-dynamics": 0.5403,
+      "material-properties": 0.5529,
+      "physical-dynamics": 0.5333,
+      "physical-interactions": 0.4892,
+      "physical-relations": 0.5012,
+      "quantitative-properties": 0.5287,
+      "social-interactions": 0.5374,
+      "social-properties": 0.5061,
+      "social-relations": 0.5026,
+      "spatial-relations": 0.5286
+    },
+    "blimp_fast_macro": 0.6437,
+    "curve": [
+      {
+        "t_s": 300.3,
+        "live": 0.5167,
+        "ema": 0.5156
+      },
+      {
+        "t_s": 600.2,
+        "live": 0.5159,
+        "ema": 0.5207
+      }
+    ],
+    "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_stageC/checkpoints/s3_prose_ema_std23m.safetensors"
+  },
+  "ensemble2_strict10m": {
+    "macro_accuracy": 0.5194,
+    "micro_accuracy": 0.5144,
+    "per_domain": {
+      "agent-properties": 0.5063,
+      "material-dynamics": 0.5584,
+      "material-properties": 0.5294,
+      "physical-dynamics": 0.5,
+      "physical-interactions": 0.5054,
+      "physical-relations": 0.4866,
+      "quantitative-properties": 0.5191,
+      "social-interactions": 0.534,
+      "social-properties": 0.5488,
+      "social-relations": 0.509,
+      "spatial-relations": 0.5163
+    }
+  },
+  "ensemble3_strict10m": {
+    "macro_accuracy": 0.5238,
+    "micro_accuracy": 0.5196,
+    "per_domain": {
+      "agent-properties": 0.51,
+      "material-dynamics": 0.5675,
+      "material-properties": 0.5059,
+      "physical-dynamics": 0.5083,
+      "physical-interactions": 0.518,
+      "physical-relations": 0.4927,
+      "quantitative-properties": 0.5255,
+      "social-interactions": 0.5476,
+      "social-properties": 0.5549,
+      "social-relations": 0.5129,
+      "spatial-relations": 0.5184
+    }
+  }
+}

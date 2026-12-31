@@ -1,0 +1,91 @@
+{
+  "status": "done",
+  "track": "BabyLM-2026-Strict-Small (10M words ONLY)",
+  "label": "b1_amlm_8L384_adamw_strict10m",
+  "params": 17309844,
+  "non_emb_params": 14163732,
+  "steps": 24496,
+  "tokens_seen": 200671232,
+  "epochs": 11.64,
+  "train_seconds": 9000.18,
+  "step0_nll": 8.6234,
+  "ewok_filtered": {
+    "best_temp": 0.5,
+    "macro_accuracy": 0.5069,
+    "micro_accuracy": 0.5008,
+    "t1_macro_accuracy": 0.498,
+    "per_temp": {
+      "0.5": 0.5069,
+      "1.0": 0.498,
+      "1.5": 0.4979
+    },
+    "per_domain": {
+      "agent-properties": 0.5005,
+      "material-dynamics": 0.4701,
+      "material-properties": 0.4647,
+      "physical-dynamics": 0.5667,
+      "physical-interactions": 0.518,
+      "physical-relations": 0.5,
+      "quantitative-properties": 0.5287,
+      "social-interactions": 0.5612,
+      "social-properties": 0.5061,
+      "social-relations": 0.5065,
+      "spatial-relations": 0.4531
+    }
+  },
+  "strict10m_ensemble3": {
+    "macro_accuracy": 0.4994,
+    "micro_accuracy": 0.5046,
+    "per_domain": {
+      "agent-properties": 0.5104,
+      "material-dynamics": 0.5377,
+      "material-properties": 0.5,
+      "physical-dynamics": 0.4417,
+      "physical-interactions": 0.4748,
+      "physical-relations": 0.4731,
+      "quantitative-properties": 0.5287,
+      "social-interactions": 0.483,
+      "social-properties": 0.5213,
+      "social-relations": 0.5039,
+      "spatial-relations": 0.5184
+    }
+  },
+  "curve": [
+    {
+      "t_s": 1200.2,
+      "ep": 1.6,
+      "ewok_fast": 0.4809
+    },
+    {
+      "t_s": 2400.3,
+      "ep": 3.13,
+      "ewok_fast": 0.4627
+    },
+    {
+      "t_s": 3600.1,
+      "ep": 4.66,
+      "ewok_fast": 0.47
+    },
+    {
+      "t_s": 4800.1,
+      "ep": 6.19,
+      "ewok_fast": 0.4864
+    },
+    {
+      "t_s": 6000.0,
+      "ep": 7.74,
+      "ewok_fast": 0.4573
+    },
+    {
+      "t_s": 7200.2,
+      "ep": 9.3,
+      "ewok_fast": 0.4791
+    },
+    {
+      "t_s": 8400.3,
+      "ep": 10.86,
+      "ewok_fast": 0.4764
+    }
+  ],
+  "checkpoint": "/Users/keshavsingh/Documents/CodingStuff/self-evolving-slm/research/hf-benchmarks/babylm-strict-small/strict_small_amlm/checkpoints/b1_amlm_8L384_adamw_strict10m.safetensors"
+}
